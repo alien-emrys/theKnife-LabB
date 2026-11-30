@@ -33,7 +33,7 @@ public class PannelloStile extends JPanel {
 	    // Dà al pulsante lo stile di TheKnife: font, scritta bianca,
 	    // sfondo del colore scelto, niente bordo e colore che cambia col mouse.
 	    protected static void stilePulsante(JButton pulsante, Color colore) {
-	        pulsante.setFont(new Font("Segoe UI Semibold", Font.BOLD, 20));
+	        pulsante.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 20));
 	        pulsante.setForeground(Color.WHITE);
 	        pulsante.setBackground(colore);
 	        // Prima si toglie lo sfondo disegnato da Java,
