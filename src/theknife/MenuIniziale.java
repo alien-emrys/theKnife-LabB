@@ -7,7 +7,7 @@ import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Font;
 
-public class MenuIniziale extends JPanel {
+public class MenuIniziale extends PannelloStile {
 
 	private static final long serialVersionUID = 1L;
 
