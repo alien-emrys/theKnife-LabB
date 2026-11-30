@@ -1,5 +1,7 @@
 package theknife;
 
+import java.net.URL;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -38,6 +40,13 @@ public class FinestraPrincipale extends JFrame {
         // Mette la finestra al centro dello schermo.
         setLocationRelativeTo(null);
         setResizable(false);
+        
+	     // Icona della finestra (in alto a sinistra e nella barra di Windows).
+	     // Se il file non c'e', resta l'icona normale di Java.
+	     URL percorsoLogo = FinestraPrincipale.class.getResource("/immagini/logo.png");
+	     if (percorsoLogo != null) {
+	         setIconImage(new ImageIcon(percorsoLogo).getImage());
+	     }
     }
 
     // Restituisce lo stub: le schermate lo usano per chiamare il server,
