@@ -88,6 +88,10 @@ public class MenuIniziale extends PannelloStile {
 		btnOspite.setBackground(new Color(0, 71, 64));
 		btnOspite.setBounds(483, 312, 220, 45);
 		pannelloPulsanti.add(btnOspite);
+		
+		animaPulsante(btnRegistrati);
+		animaPulsante(btnAccedi);
+		animaPulsante(btnOspite);
 
 	}
 }
