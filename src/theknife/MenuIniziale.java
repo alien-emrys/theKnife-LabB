@@ -34,7 +34,7 @@ public class MenuIniziale extends PannelloStile {
 			}
 		});
 		
-		btnRegistrati.setBounds(483, 100, 232, 45);
+		btnRegistrati.setBounds(477, 100, 232, 45);
 		stilePulsante(btnRegistrati, ARANCIONE);
 		pannelloPulsanti.add(btnRegistrati);
 		
@@ -44,7 +44,7 @@ public class MenuIniziale extends PannelloStile {
 			}
 		});
 		
-		btnAccedi.setBounds(483, 207, 232, 45);
+		btnAccedi.setBounds(477, 207, 232, 45);
 		stilePulsante(btnAccedi, VERDE);
 		pannelloPulsanti.add(btnAccedi);
 		
@@ -56,7 +56,7 @@ public class MenuIniziale extends PannelloStile {
 			}
 		});
 		
-		btnOspite.setBounds(483, 314, 232, 45);
+		btnOspite.setBounds(477, 320, 232, 45);
 		stilePulsante(btnOspite, VERDE);
 		pannelloPulsanti.add(btnOspite);
 

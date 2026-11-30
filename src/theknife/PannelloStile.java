@@ -25,27 +25,45 @@ public class PannelloStile extends JPanel {
             g.drawImage(SFONDO, 0, 0, getWidth(), getHeight(), this);
         }
     }
-    
-	 // I colori dei pulsanti, uguali in tutte le schermate.
-	    public static final Color VERDE = new Color(0x004740);
-	    public static final Color ARANCIONE = new Color(0xED351A);
+
+	 // Stile del titolo della schermata (per esempio "REGISTRAZIONE"):
+	 // grande, in grassetto e centrato.
+	 protected static void stileTitolo(JLabel titolo) {
+	     titolo.setFont(new Font("Segoe UI", Font.BOLD, 30));
+	     titolo.setHorizontalAlignment(SwingConstants.CENTER);
+	 }
 	
-	    // Dà al pulsante lo stile di TheKnife: font, scritta bianca,
-	    // sfondo del colore scelto, niente bordo e colore che cambia col mouse.
-	    protected static void stilePulsante(JButton pulsante, Color colore) {
-	        pulsante.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 20));
-	        pulsante.setForeground(Color.WHITE);
-	        pulsante.setBackground(colore);
-	        // Prima si toglie lo sfondo disegnato da Java,
-	        // poi si dice di colorare il pulsante con il colore scelto.
-	        pulsante.setContentAreaFilled(false);
-	        pulsante.setOpaque(true);
-	        // Bordo scuro: 1 pixel sopra, a sinistra e a destra, 4 pixel sotto.
-	        pulsante.setBorder(BorderFactory.createMatteBorder(1, 1, 4, 1, new Color(0, 0, 0, 100)));
-	        pulsante.setFocusPainted(false);
-	        // Va chiamato per ultimo, quando il colore è già impostato.
-	        animaPulsante(pulsante);
-	    }
+	 // Stile delle scritte accanto ai campi (per esempio "username").
+	 protected static void stileScritta(JLabel scritta) {
+	     scritta.setFont(new Font("Segoe UI", Font.BOLD, 18));
+	 }
+	
+	 // Stile dei campi dove l'utente scrive.
+	 // Va bene anche per il campo password, perché JPasswordField è un tipo di JTextField.
+	 protected static void stileCampo(JTextField campo) {
+	     campo.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 18));
+	 }
+
+ // I colori dei pulsanti, uguali in tutte le schermate.
+    public static final Color VERDE = new Color(0x004740);
+    public static final Color ARANCIONE = new Color(0xED351A);
+
+    // Dà al pulsante lo stile di TheKnife: font, scritta bianca,
+    // sfondo del colore scelto, niente bordo e colore che cambia col mouse.
+    protected static void stilePulsante(JButton pulsante, Color colore) {
+        pulsante.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 20));
+        pulsante.setForeground(Color.WHITE);
+        pulsante.setBackground(colore);
+        // Prima si toglie lo sfondo disegnato da Java,
+        // poi si dice di colorare il pulsante con il colore scelto.
+        pulsante.setContentAreaFilled(false);
+        pulsante.setOpaque(true);
+        // Bordo scuro: 1 pixel sopra, a sinistra e a destra, 4 pixel sotto.
+        pulsante.setBorder(BorderFactory.createMatteBorder(1, 1, 4, 1, new Color(0, 0, 0, 100)));
+        pulsante.setFocusPainted(false);
+        // Va chiamato per ultimo, quando il colore è già impostato.
+        animaPulsante(pulsante);
+    }
     
 	 // Fa cambiare colore al pulsante: piu' scuro con il mouse sopra,
 	 // ancora piu' scuro mentre lo si preme. Va chiamato dopo setBackground.
@@ -68,5 +86,7 @@ public class PannelloStile extends JPanel {
 	             pulsante.setBackground(normale);
 	         }
 	     });
+	     
+	     
  }
 }
