@@ -1,9 +1,14 @@
 package theknife;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.ArrayList;
 
+
+/*
+ * classe DTO?
+ */
 public class Ristorante implements Serializable {
 	
     /** Versione della classe per la serializzazione. */
@@ -21,13 +26,11 @@ public class Ristorante implements Serializable {
     private boolean prenotazioneOnline;
     private String proprietario;
     private List <String> cucine = new ArrayList<>();
-    private double mediaStelle;
-    private int numeroRecensioni;
     
     public Ristorante() {
     }
-    
-    public Ristorante(int id, String nome, String nazione, String citta, String indirizzo, double latitudine, double longitudine, int fascia, boolean delivery, boolean prenotazioneOnline, String proprietario, List <String> cucine, double mediaStelle, int numeroRecensioni) {
+
+    public Ristorante(int id, String nome, String nazione, String citta, String indirizzo, double latitudine, double longitudine, int fascia, boolean delivery, boolean prenotazioneOnline, String proprietario, List <String> cucine) {
         this.id = id;
         this.nome = nome;
         this.nazione = nazione;
@@ -40,8 +43,6 @@ public class Ristorante implements Serializable {
         this.prenotazioneOnline = prenotazioneOnline;
         this.proprietario = proprietario;
         this.cucine = cucine;
-        this.mediaStelle = mediaStelle;
-        this.numeroRecensioni = numeroRecensioni;
     }
     
 
@@ -153,28 +154,11 @@ public class Ristorante implements Serializable {
 		this.cucine = cucine;
 	}
 
-	public double getMediaStelle() {
-		return mediaStelle;
-	}
-
-	public void setMediaStelle(double mediaStelle) {
-		this.mediaStelle = mediaStelle;
-	}
-
-	public int getNumeroRecensioni() {
-		return numeroRecensioni;
-	}
-
-	public void setNumeroRecensioni(int numeroRecensioni) {
-		this.numeroRecensioni = numeroRecensioni;
-	}
-
 	@Override
 	public String toString() {
 		return "Ristorante [id=" + id + ", nome=" + nome + ", nazione=" + nazione + ", citta=" + citta + ", indirizzo="
 				+ indirizzo + ", latitudine=" + latitudine + ", longitudine=" + longitudine + ", fascia=" + fascia
 				+ ", delivery=" + delivery + ", prenotazioneOnline=" + prenotazioneOnline + ", proprietario="
-				+ proprietario + ", cucine=" + cucine + ", mediaStelle=" + mediaStelle + ", numeroRecensioni="
-				+ numeroRecensioni + "]";
+				+ proprietario + ", cucine=" + cucine + "]";
 	}
 }
