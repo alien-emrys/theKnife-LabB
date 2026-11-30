@@ -16,8 +16,6 @@ import java.util.List;
 
 public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnifeService {
 
-	private final UtentiDAO utentiDAO = new UtentiDAO();
-	private final PreferitiDAO preferitiDAO = new PreferitiDAO();
 	
 	public TheKnifeServiceImpl() throws RemoteException {
 		super();
@@ -30,7 +28,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	public boolean registrazione(Utente utente, String password) throws RemoteException {
 		
 		try {
-			return utentiDAO.registrazione(utente.getUsername(), utente.getNome(),utente.getCognome(), password, utente.getDataNascita(), utente.getIndirizzo(), utente.getCitta(), utente.getRuolo());
+			return UtentiDAO.registrazione(utente.getUsername(), utente.getNome(),utente.getCognome(), password, utente.getDataNascita(), utente.getIndirizzo(), utente.getCitta(), utente.getRuolo());
 		}catch (SQLException e) {
 	        throw new RemoteException("Errore del database: " + e.getMessage());
 	    }
@@ -41,7 +39,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	public Utente login(String username, String password) throws RemoteException {
 		
 		try {
-			return utentiDAO.login(username, password);
+			return UtentiDAO.login(username, password);
 		}catch (SQLException e) {
 	        throw new RemoteException("Errore del database: " + e.getMessage());
 	    }
@@ -51,7 +49,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	public boolean eliminaAccount(String username) throws RemoteException {
 		
 		try {
-			return utentiDAO.eliminaAccount(username);
+			return UtentiDAO.eliminaAccount(username);
 		}catch (SQLException e) {
 	        throw new RemoteException("Errore del database: " + e.getMessage());
 	    }
@@ -84,7 +82,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	@Override
 	public boolean aggiungiPreferito(String cliente, int idRistorante) throws RemoteException {
 		try {
-			return preferitiDAO.aggiungi(cliente, idRistorante);
+			return PreferitiDAO.aggiungi(cliente, idRistorante);
 		}catch (SQLException e) {
 	        throw new RemoteException("Errore del database: " + e.getMessage());
 	    }
@@ -93,7 +91,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	@Override
 	public boolean rimuoviPreferito(String cliente, int idRistorante) throws RemoteException {
 		try {
-			return preferitiDAO.rimuovi(cliente, idRistorante);
+			return PreferitiDAO.rimuovi(cliente, idRistorante);
 		}catch (SQLException e) {
 	        throw new RemoteException("Errore del database: " + e.getMessage());
 	    }
@@ -102,7 +100,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	@Override
 	public List<Ristorante> visualizzaPreferiti(String cliente) throws RemoteException {
 		try {
-			return preferitiDAO.visualizza(cliente);
+			return PreferitiDAO.visualizza(cliente);
 		}catch (SQLException e) {
 	        throw new RemoteException("Errore del database: " + e.getMessage());
 	    }
