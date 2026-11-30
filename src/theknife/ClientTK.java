@@ -10,41 +10,40 @@ public class ClientTK {
 
     public static void main(String[] args) {
 
-        // 1. Chiede l'indirizzo del server con una finestrella,
-        //    gia' compilata con "localhost" (server sullo stesso PC).
-        String host = JOptionPane.showInputDialog(null, "Indirizzo del server:", "localhost");
+        // Prova subito a collegarsi al server sullo stesso PC, senza chiedere niente.
+        String host = "localhost";
+        TheKnifeService server = collega(host);
 
-        // Se l'utente preme Annulla, il programma finisce.
-        if (host == null) {
-            return;
+        // Solo se non lo trova, chiede l'indirizzo e riprova,
+        // finche' non si collega o l'utente preme Annulla.
+        while (server == null) {
+            host = JOptionPane.showInputDialog(null,
+                    "Server non trovato su \"" + host + "\".\nInserisci l'indirizzo del server:",
+                    "TheKnife", JOptionPane.QUESTION_MESSAGE);
+            if (host == null) {
+                return;
+            }
+            host = host.trim();
+            if (host.isEmpty()) {
+                host = "localhost";
+            }
+            server = collega(host);
         }
 
-        // Toglie gli spazi; se la casella e' vuota usa localhost.
-        host = host.trim();
-        if (host.isEmpty()) {
-            host = "localhost";
-        }
-
-        // 2. Si collega al registry del server e chiede lo stub
-        //    registrato con il nome "TheKnife".
-        TheKnifeService server;
-        try {
-            Registry registry = LocateRegistry.getRegistry(host, TheKnifeService.PORTA);
-            server = (TheKnifeService) registry.lookup(TheKnifeService.NOME);
-
-        } catch (RemoteException | NotBoundException e) {
-            // RemoteException: server spento o indirizzo sbagliato.
-            // NotBoundException: nessun oggetto registrato con quel nome.
-            JOptionPane.showMessageDialog(null, "Impossibile collegarsi al server:\n" + e.getMessage(),
-                    "Errore", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // 3. Crea la finestra principale e le passa lo stub.
+        // Collegato: apre la finestra con il menu iniziale.
         FinestraPrincipale finestra = new FinestraPrincipale(server);
-
-        // 4. Mette il menu iniziale come prima schermata e mostra la finestra.
         finestra.mostra(new MenuIniziale(finestra));
         finestra.setVisible(true);
+    }
+
+    // Prova a collegarsi al server all'indirizzo indicato.
+    // Restituisce lo stub, oppure null se il server non risponde.
+    private static TheKnifeService collega(String host) {
+        try {
+            Registry registry = LocateRegistry.getRegistry(host, TheKnifeService.PORTA);
+            return (TheKnifeService) registry.lookup(TheKnifeService.NOME);
+        } catch (RemoteException | NotBoundException e) {
+            return null;
+        }
     }
 }
