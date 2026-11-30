@@ -16,12 +16,13 @@ public class Utente implements Serializable {
     private String indirizzo;
     private String citta;
     private String ruolo;
+    private String nazione;
 
     public Utente() {
     }
 
     public Utente(String username, String nome, String cognome, LocalDate dataNascita,
-                  String indirizzo, String citta, String ruolo) {
+                  String indirizzo, String citta, String ruolo,String nazione) {
         this.username = username;
         this.nome = nome;
         this.cognome = cognome;
@@ -29,12 +30,21 @@ public class Utente implements Serializable {
         this.indirizzo = indirizzo;
         this.citta = citta;
         this.ruolo = ruolo;
-        //Aggiungere la nazione
+        this.nazione = nazione;
+
     }
 
 
     public String getUsername() {
         return username;
+    }
+    
+    public void setNazione(String nazione) {
+    	this.nazione = nazione;
+    }
+    
+    public String getNazione() {
+        return nazione;
     }
 
     public void setUsername(String username) {

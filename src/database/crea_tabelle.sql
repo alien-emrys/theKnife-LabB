@@ -17,7 +17,7 @@ DROP TABLE IF EXISTS Preferiti, Recensioni, RistorantiCucine, Cucine, Ristoranti
 
 -- Utenti registrati: clienti e ristoratori.
 CREATE TABLE Utenti (
-    username     VARCHAR(30)  PRIMARY KEY,           -- distingue maiuscole e minuscole
+    username     VARCHAR(30)  PRIMARY KEY,           -- salvato in minuscolo
     nome         VARCHAR(50)  NOT NULL,
     cognome      VARCHAR(50)  NOT NULL,
     password     VARCHAR(100) NOT NULL,              -- salvata cifrata (hash), mai in chiaro
@@ -25,7 +25,8 @@ CREATE TABLE Utenti (
     indirizzo    VARCHAR(100) NOT NULL,              -- domicilio: indirizzo
     citta        VARCHAR(60)  NOT NULL,              -- domicilio: citta
     ruolo        VARCHAR(11)  NOT NULL
-                 CHECK (ruolo IN ('cliente', 'ristoratore'))
+                 CHECK (ruolo IN ('cliente', 'ristoratore')),
+    nazione      VARCHAR(60)  NOT NULL               -- domicilio: nazione
 );
 
 

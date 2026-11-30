@@ -7,10 +7,10 @@ import java.time.LocalDate;
 public class UtentiDAO {
 
 	public static boolean registrazione(String username,String nome,String cognome,String password,LocalDate dataNascita,
-			String indirizzo,String citta,String ruolo) throws SQLException{
+			String indirizzo,String citta,String ruolo,String nazione) throws SQLException{
 		
-		String query = "INSERT INTO Utenti (username,nome,cognome,password,data_nascita,indirizzo,citta,ruolo) "
-				+ "VALUES (?,?,?,?,?,?,?,?)";
+		String query = "INSERT INTO Utenti (username,nome,cognome,password,data_nascita,indirizzo,citta,ruolo,nazione) "
+				+ "VALUES (?,?,?,?,?,?,?,?,?)";
 		
 		try(Connection c = DatabaseConnection.getConnection();
 				PreparedStatement p = c.prepareStatement(query)){
@@ -23,6 +23,7 @@ public class UtentiDAO {
 			p.setString(6, indirizzo.toLowerCase());
 			p.setString(7, citta.toLowerCase());
 			p.setString(8, ruolo.toLowerCase());
+			p.setString(9, nazione.toLowerCase());
 			
 			p.executeUpdate(); //esegue la query.
 			return true;
@@ -62,6 +63,7 @@ public class UtentiDAO {
 					utente.setIndirizzo(r.getString("indirizzo"));
 					utente.setCitta(r.getString("citta"));
 					utente.setRuolo(r.getString("ruolo"));
+					utente.setNazione(r.getString("nazione"));
 					
 					return utente;
 				}
