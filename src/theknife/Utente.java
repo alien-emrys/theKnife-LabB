@@ -29,6 +29,7 @@ public class Utente implements Serializable {
         this.indirizzo = indirizzo;
         this.citta = citta;
         this.ruolo = ruolo;
+        //Aggiungere la nazione
     }
 
 
