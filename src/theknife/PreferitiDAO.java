@@ -6,7 +6,7 @@ import java.util.List;
 
 public class PreferitiDAO {
 
-	public boolean aggiungi(String cliente, int idRistorante) throws SQLException {
+	public static boolean aggiungi(String cliente, int idRistorante) throws SQLException {
 		
 		String query = "INSERT INTO Preferiti(cliente,ristorante) VALUES (?,?) "; 
 		try(Connection c = DatabaseConnection.getConnection();
@@ -27,7 +27,7 @@ public class PreferitiDAO {
 		}
 	}
 	
-	public boolean rimuovi(String cliente, int idRistorante) throws SQLException {
+	public static boolean rimuovi(String cliente, int idRistorante) throws SQLException {
 			
 			String query = "DELETE FROM Preferiti WHERE cliente = ? AND ristorante = ?";
 			try(Connection c = DatabaseConnection.getConnection();
@@ -39,7 +39,7 @@ public class PreferitiDAO {
 			}
 	}
 	
-	public List<Ristorante> visualizza(String cliente) throws SQLException {
+	public static List<Ristorante> visualizza(String cliente) throws SQLException {
 		
 		String query = "SELECT r.* FROM Preferiti p JOIN RistorantiTheKnife r "
 			+"ON r.id = p.ristorante WHERE p.cliente = ? ORDER BY r.nome";

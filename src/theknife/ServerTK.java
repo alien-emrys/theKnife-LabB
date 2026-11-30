@@ -1,12 +1,15 @@
 package theknife;
 
 import java.util.Scanner;
+import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
 import java.sql.*;
 
 public class ServerTK {
 
 
-	public static void main(String[] args) throws SQLException {
+	public static void main(String[] args){
 		
 		Scanner in = new Scanner(System.in);
 		
@@ -17,6 +20,7 @@ public class ServerTK {
 		String utente = in.nextLine().trim();
 		System.out.print("\nInserire password: ");
 		String password = in.nextLine(); // legge la password (senza trim: potrebbe contenere spazi)
+		in.close();
 		
 		DatabaseConnection.configura(host,utente,password);
 		
@@ -26,6 +30,15 @@ public class ServerTK {
 		    System.out.println("Connessione non riuscita! \n" + e.getMessage());
 		    return;
 		}
+		
+		try {
+            TheKnifeServiceImpl servizio = new TheKnifeServiceImpl();
+            Registry registry = LocateRegistry.createRegistry(TheKnifeService.PORTA);
+            registry.rebind(TheKnifeService.NOME, servizio);
+            System.out.println("Server avviato");
+        } catch (RemoteException e) {
+            System.out.println("Avvio del server non riuscito! \n" + e.getMessage());
+        }
 	}
 
 }

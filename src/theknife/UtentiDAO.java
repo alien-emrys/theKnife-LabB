@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 public class UtentiDAO {
 
-	public boolean registrazione(String username,String nome,String cognome,String password,LocalDate dataNascita,
+	public static boolean registrazione(String username,String nome,String cognome,String password,LocalDate dataNascita,
 			String indirizzo,String citta,String ruolo) throws SQLException{
 		
 		String query = "INSERT INTO Utenti (username,nome,cognome,password,data_nascita,indirizzo,citta,ruolo) "
@@ -39,7 +39,7 @@ public class UtentiDAO {
 		}
 	}
 	
-	public Utente login(String username,String password) throws SQLException{
+	public static Utente login(String username,String password) throws SQLException{
 		
 		String query = "SELECT * FROM Utenti WHERE username = ? AND password = ?";
 		
@@ -70,7 +70,7 @@ public class UtentiDAO {
 		}
 	}
 		
-	public boolean eliminaAccount(String username) throws SQLException{
+	public static boolean eliminaAccount(String username) throws SQLException{
 		
 		String query = "DELETE FROM Utenti WHERE username = ?";
 		try(Connection c = DatabaseConnection.getConnection();
