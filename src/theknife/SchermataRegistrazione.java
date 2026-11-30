@@ -65,7 +65,7 @@ public class SchermataRegistrazione extends PannelloStile {
 		add(lblReinserireLaPassword);
 		
 		JLabel lblNome = new JLabel("nome");
-		lblNome.setBounds(217, 416, 87, 35);
+		lblNome.setBounds(245, 416, 60, 35);
 		stileScritta(lblNome);
 		add(lblNome);
 		
