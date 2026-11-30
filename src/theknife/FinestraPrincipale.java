@@ -8,7 +8,6 @@ import javax.swing.JPanel;
 public class FinestraPrincipale extends JFrame {
 
     // JFrame e' Serializable, quindi lo diventa anche questa classe:
-    // questa riga toglie l'avviso giallo di Eclipse.
     private static final long serialVersionUID = 1L;
 
     // Lo stub del server, ottenuto da ClientTK con il lookup.
@@ -34,7 +33,7 @@ public class FinestraPrincipale extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Larghezza e altezza della finestra, in pixel.
-        setSize(900, 600);
+        setSize(1200, 800);
 
         // Mette la finestra al centro dello schermo.
         setLocationRelativeTo(null);
