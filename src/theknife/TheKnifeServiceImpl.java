@@ -28,7 +28,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	public boolean registrazione(Utente utente, String password) throws RemoteException {
 		
 		try {
-			return UtentiDAO.registrazione(utente.getUsername(), utente.getNome(),utente.getCognome(), password, utente.getDataNascita(), utente.getIndirizzo(), utente.getCitta(), utente.getRuolo());
+			return UtentiDAO.registrazione(utente.getUsername(), utente.getNome(),utente.getCognome(), password, utente.getDataNascita(), utente.getIndirizzo(), utente.getCitta(), utente.getRuolo(),utente.getNazione());
 		}catch (SQLException e) {
 	        throw new RemoteException("Errore del database: " + e.getMessage());
 	    }
