@@ -37,6 +37,7 @@ public class FinestraPrincipale extends JFrame {
 
         // Mette la finestra al centro dello schermo.
         setLocationRelativeTo(null);
+        setResizable(false);
     }
 
     // Restituisce lo stub: le schermate lo usano per chiamare il server,
