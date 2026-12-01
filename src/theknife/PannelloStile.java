@@ -28,9 +28,10 @@ public class PannelloStile extends JPanel {
 
 	 // Stile del titolo della schermata (per esempio "REGISTRAZIONE"):
 	 // grande, in grassetto e centrato.
-	 protected static void stileTitolo(JLabel titolo) {
-	     titolo.setFont(new Font("Segoe UI", Font.BOLD, 30));
+	 protected static void stileTitolo(JLabel titolo, Color colore) {
+	     titolo.setFont(new Font("Segoe UI", Font.BOLD, 40));
 	     titolo.setHorizontalAlignment(SwingConstants.CENTER);
+	     titolo.setForeground(colore);
 	 }
 	
 	 // Stile delle scritte accanto ai campi (per esempio "username").
@@ -87,12 +88,22 @@ public class PannelloStile extends JPanel {
 	         }
 	     });    
  }
+	 
+	// Stile del menu a tendina, uguale ai campi di testo:
+	// stesso font e sfondo bianco invece che grigio.
+	// JComboBox<?> vuol dire che va bene una tendina con qualsiasi contenuto.
+	protected static void stileTendina(JComboBox<?> tendina) {
+	    tendina.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 18));
+	    tendina.setBackground(Color.WHITE);
+	}
+	 
+	 
 	 //questo metodo apre una finestra che chiede se si è sicuri di annullare un'operazione 
 	 //prende in input la finestra principale, e la schermata a cui si vuole tornare se l'utente preme "si"
 	 //ho usato il termina "ANNULLA OPERAZIONE" per renderlo versatile adattabile a qualsiasi schermata di inserimento dati.
 	 protected static void warningAnnulla(FinestraPrincipale finestra,JPanel schermata) {
     	 
-		 int scelta = JOptionPane.showConfirmDialog(finestra, "Sei sicuro di voler annullare l'operazione? i tuoi dati andranno persi.",
+		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero annullare l'operazione? i tuoi dati andranno persi.",
 					"ANNULLA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
 			if(scelta==JOptionPane.YES_OPTION)
 				finestra.mostra(schermata);
