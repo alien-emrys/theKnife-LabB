@@ -85,8 +85,16 @@ public class PannelloStile extends JPanel {
 	             // Mouse fuori: torna il colore normale.
 	             pulsante.setBackground(normale);
 	         }
-	     });
-	     
-	     
+	     });    
  }
+	 //questo metodo apre una finestra che chiede se si è sicuri di annullare un'operazione 
+	 //prende in input la finestra principale, e la schermata a cui si vuole tornare se l'utente preme "si"
+	 //ho usato il termina "ANNULLA OPERAZIONE" per renderlo versatile adattabile a qualsiasi schermata di inserimento dati.
+	 protected static void warningAnnulla(FinestraPrincipale finestra,JPanel schermata) {
+    	 
+		 int scelta = JOptionPane.showConfirmDialog(finestra, "Sei sicuro di voler annullare l'operazione? i tuoi dati andranno persi.",
+					"ANNULLA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+			if(scelta==JOptionPane.YES_OPTION)
+				finestra.mostra(schermata);
+     }
 }

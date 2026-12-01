@@ -15,11 +15,19 @@ public class SchermataRegistrazione extends PannelloStile {
 	public SchermataRegistrazione(FinestraPrincipale finestra) {
 		setLayout(null);
 		
-		JButton btnIndietro = new JButton("←");
-		btnIndietro.setBounds(71, 684, 70, 25);
-		stilePulsante(btnIndietro, VERDE);
-		btnIndietro.setFont(new Font("Dialog", Font.BOLD, 25));
-		add(btnIndietro);
+		JButton btnAnnulla = new JButton("ANNULLA");
+		btnAnnulla.setBounds(76, 673, 185, 43);
+		stilePulsante(btnAnnulla, VERDE);
+		
+		btnAnnulla.addActionListener(new ActionListener() {
+			
+			public void actionPerformed(ActionEvent e) {
+				
+				warningAnnulla(finestra,new MenuIniziale(finestra));
+			}
+		});
+		
+		add(btnAnnulla);
 		
 		JLabel lblRegistrazione = new JLabel("REGISTRAZIONE");
 		lblRegistrazione.setHorizontalAlignment(SwingConstants.CENTER);
@@ -86,10 +94,14 @@ public class SchermataRegistrazione extends PannelloStile {
 		stileCampo(cognome);
 		add(cognome);
 		
-		btnIndietro.addActionListener(new ActionListener() {
+		JButton btnCompleta = new JButton("COMPLETA");
+		btnCompleta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				 finestra.mostra(new MenuIniziale(finestra));
 			}
 		});
+		btnCompleta.setBounds(918, 673, 185, 43);
+		stilePulsante(btnCompleta,ARANCIONE);
+		add(btnCompleta);
+		
 	}
 }
