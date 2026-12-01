@@ -2,6 +2,8 @@ package theknife;
 
 import java.awt.*;
 import java.net.URL;
+import java.rmi.RemoteException;
+
 import javax.swing.*;
 
 
@@ -101,19 +103,63 @@ public class PannelloStile extends JPanel {
 	 //questo metodo apre una finestra che chiede se si è sicuri di annullare un'operazione 
 	 //prende in input la finestra principale, e la schermata a cui si vuole tornare se l'utente preme "si"
 	 //ho usato il termina "ANNULLA OPERAZIONE" per renderlo versatile adattabile a qualsiasi schermata di inserimento dati.
-	 protected static void warningAnnulla(FinestraPrincipale finestra,JPanel schermata) {
+	 protected static void warningAnnulla(FinestraPrincipale finestra,JPanel schermata,String personalizza) {
     	 
-		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero annullare l'operazione? i tuoi dati andranno persi.",
+		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero annullare l'operazione? "+personalizza,
 					"ANNULLA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
 			if(scelta==JOptionPane.YES_OPTION)
 				finestra.mostra(schermata);
      }
 	 
-	 protected static int warningCompleta(FinestraPrincipale finestra) {
+	 protected static int warningConferma(FinestraPrincipale finestra,String personalizza) {
 		 
-		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero confermare l'operazione? i tuoi dati non saranno modificabili in seguito.",
-				 "COMPLETA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero confermare l'operazione? "+personalizza,
+				 "CONFERMA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
 		 return scelta; 
 		 
 	 }
+	 
+	// Chiede di confermare l'eliminazione dell'account reinserendo la password.
+	// Se la password è giusta elimina l'account e torna al menu iniziale.
+	protected static void warningEliminaAccount(FinestraPrincipale finestra) {
+
+		// Il pop-up contiene una scritta e, sotto, una casella per la password.
+		JPasswordField campoPassword = new JPasswordField();
+		Object[] contenuto = {
+				"Vuoi davvero eliminare il tuo account?\nL'operazione non si può annullare.\n\nPer confermare, reinserisci la password:",
+				campoPassword };
+		int scelta = JOptionPane.showConfirmDialog(finestra, contenuto, "ELIMINA ACCOUNT",
+				JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE);
+
+		// Se l'utente ha premuto Annulla o ha chiuso il pop-up, non succede niente.
+		if (scelta != JOptionPane.OK_OPTION) {
+			return;
+		}
+
+		String password = new String(campoPassword.getPassword());
+		String username = finestra.getUtente().getUsername();
+
+		try {
+			// Per controllare la password si usa il login:
+			// restituisce null se username e password non corrispondono.
+			if (finestra.getServer().login(username, password) == null) {
+				JOptionPane.showMessageDialog(finestra, "Password errata: l'account non è stato eliminato.",
+						"ELIMINA ACCOUNT", JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+
+			// Password giusta: elimina l'account, scollega l'utente e torna al menu iniziale.
+			if (finestra.getServer().eliminaAccount(username)) {
+				JOptionPane.showMessageDialog(finestra, "Il tuo account è stato eliminato.");
+				finestra.setUtente(null);
+				finestra.mostra(new MenuIniziale(finestra));
+			} else {
+				JOptionPane.showMessageDialog(finestra, "Non è stato possibile eliminare l'account.",
+						"ELIMINA ACCOUNT", JOptionPane.ERROR_MESSAGE);
+			}
+		} catch (RemoteException e) {
+			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
+					"Errore", JOptionPane.ERROR_MESSAGE);
+		}
+	}
 }

@@ -5,10 +5,15 @@ import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import javax.swing.JOptionPane;
+import javax.swing.UIManager;
 
 public class ClientTK {
 
     public static void main(String[] args) {
+    	
+    	UIManager.put("OptionPane.yesButtonText", "Sì");
+    	UIManager.put("OptionPane.noButtonText", "No");
+    	UIManager.put("OptionPane.cancelButtonText", "Annulla");
 
         // Prova subito a collegarsi al server sullo stesso PC, senza chiedere niente.
         String host = "localhost";

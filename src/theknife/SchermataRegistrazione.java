@@ -36,7 +36,7 @@ public class SchermataRegistrazione extends PannelloStile {
 			
 			public void actionPerformed(ActionEvent e) {
 				
-				warningAnnulla(finestra,new MenuIniziale(finestra));
+				warningAnnulla(finestra,new MenuIniziale(finestra),"i tuoi dati andranno persi.");
 			}
 		});
 		
@@ -107,18 +107,18 @@ public class SchermataRegistrazione extends PannelloStile {
 		stileCampo(cognome);
 		add(cognome);
 		
-		JButton btnCompleta = new JButton("COMPLETA");
-		btnCompleta.addActionListener(new ActionListener() {
+		JButton btnConferma = new JButton("CONFERMA");
+		btnConferma.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				int scelta = warningCompleta(finestra);
+				int scelta = warningConferma(finestra,"i tuoi dati non saranno modificabili in seguito.");
 				if(scelta==JOptionPane.YES_OPTION) {
 					registra(finestra);
 				}
 			}
 		});
-		btnCompleta.setBounds(918, 661, 185, 43);
-		stilePulsante(btnCompleta,ARANCIONE);
-		add(btnCompleta);
+		btnConferma.setBounds(918, 661, 185, 43);
+		stilePulsante(btnConferma,ARANCIONE);
+		add(btnConferma);
 		
 		JLabel lblData = new JLabel("data di nascita");
 		lblData.setBounds(607, 234, 135, 35);

@@ -1,0 +1,71 @@
+package theknife;
+
+import javax.swing.JPanel;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class MenuCliente extends PannelloStile {
+
+	
+	public MenuCliente(FinestraPrincipale finestra) {
+		setLayout(null);
+		
+		JLabel lblMenuCliente = new JLabel("MENÙ CLIENTE");
+		lblMenuCliente.setBounds(372, 52, 440, 69);
+		lblMenuCliente.setHorizontalAlignment(SwingConstants.CENTER);
+		stileTitolo(lblMenuCliente,ARANCIONE);
+		add(lblMenuCliente);
+		
+		JButton btnRistorantiVicini = new JButton("Ristoranti vicini a me");
+		btnRistorantiVicini.setBounds(476, 173, 232, 45);
+		stilePulsante(btnRistorantiVicini,VERDE);
+		add(btnRistorantiVicini);
+		
+		JButton btnCercaRistoranti = new JButton("Cerca ristoranti");
+		btnCercaRistoranti.setBounds(476, 256, 232, 45);
+		stilePulsante(btnCercaRistoranti,VERDE);
+		add(btnCercaRistoranti);
+		
+		JButton btnIMieiPreferiti = new JButton("I miei preferiti");
+		btnIMieiPreferiti.setBounds(476, 343, 232, 45);
+		stilePulsante(btnIMieiPreferiti,VERDE);
+		add(btnIMieiPreferiti);
+		
+		JButton btnLeMieRecensioni = new JButton("Le mie recensioni");
+		btnLeMieRecensioni.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnLeMieRecensioni.setBounds(476, 430, 232, 45);
+		stilePulsante(btnLeMieRecensioni,VERDE);
+		add(btnLeMieRecensioni);
+		
+		JButton btnEsci = new JButton("Esci");
+		btnEsci.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				finestra.setUtente(null);
+				finestra.mostra(new SchermataAccedi(finestra));
+			}
+		});
+		btnEsci.setBounds(476, 517, 232, 45);
+		stilePulsante(btnEsci,VERDE);
+		add(btnEsci);
+		
+		JButton btnEliminaAccount = new JButton("Elimina Account");
+		btnEliminaAccount.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				warningEliminaAccount(finestra);
+			}
+		});
+		btnEliminaAccount.setBounds(476, 658, 232, 45);
+		stilePulsante(btnEliminaAccount,ARANCIONE);
+		add(btnEliminaAccount);
+
+	}
+
+
+}

@@ -8,6 +8,10 @@ import javax.swing.JPanel;
 // La classe e' una finestra: "extends JFrame" le da' tutto quello
 // che ha gia' una finestra di Swing (titolo, dimensioni, chiusura...).
 public class FinestraPrincipale extends JFrame {
+	
+	// Il luogo indicato dall'ospite: si usa solo quando nessuno è collegato.
+	private String nazioneOspite;
+	private String cittaOspite;
 
     // JFrame e' Serializable, quindi lo diventa anche questa classe:
     private static final long serialVersionUID = 1L;
@@ -79,4 +83,20 @@ public class FinestraPrincipale extends JFrame {
         // Ridisegna la finestra, cosi' la nuova schermata si vede subito.
         repaint();
     }
+
+	public String getNazioneOspite() {
+		return nazioneOspite;
+	}
+
+	public String getCittaOspite() {
+		return cittaOspite;
+	}
+	
+	// Lo chiama il pop-up di "Continua come ospite" con i dati inseriti.
+	public void setLuogoOspite(String nazione, String citta) {
+	    this.nazioneOspite = nazione;
+	    this.cittaOspite = citta;
+	}
+
+	
 }
