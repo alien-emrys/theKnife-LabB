@@ -108,4 +108,12 @@ public class PannelloStile extends JPanel {
 			if(scelta==JOptionPane.YES_OPTION)
 				finestra.mostra(schermata);
      }
+	 
+	 protected static int warningCompleta(FinestraPrincipale finestra) {
+		 
+		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero confermare l'operazione? i tuoi dati non saranno modificabili in seguito.",
+				 "COMPLETA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+		 return scelta; 
+		 
+	 }
 }
