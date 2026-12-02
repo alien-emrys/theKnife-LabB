@@ -40,7 +40,7 @@ public interface TheKnifeService extends Remote {
 
     List<Ristorante> cercaRistorante(CriteriRicerca criteri) throws RemoteException;
 
-    List<Ristorante> ristorantiVicini(String citta) throws RemoteException;
+    List<Ristorante> ristorantiVicini(String nazione, String citta) throws RemoteException;
 
     Ristorante visualizzaRistorante(int id) throws RemoteException;
 
@@ -48,7 +48,9 @@ public interface TheKnifeService extends Remote {
 
     boolean eliminaRistorante(int id, String proprietario) throws RemoteException;
 
-    List<Ristorante> visualizzaRiepilogo(String proprietario) throws RemoteException;
+    List<Ristorante> visualizzaLista(String proprietario) throws RemoteException;
+    
+    String visualizzaRiepilogo(int id, String proprietario) throws RemoteException;
 
     boolean rispostaRecensioni(String proprietario, String cliente, int idRistorante, String testo)
             throws RemoteException;
