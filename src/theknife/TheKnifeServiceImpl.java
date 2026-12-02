@@ -108,38 +108,65 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 
 	@Override
 	public List<Ristorante> cercaRistorante(CriteriRicerca criteri) throws RemoteException {
-		// TODO Auto-generated method stub
-		return null;
+		try {
+			return RistorantiDAO.cercaRistorante(criteri);
+		} catch (SQLException e) {
+	        throw new RemoteException("Errore del database: " + e.getMessage());
+	    }
 	}
 
 	@Override
-	public List<Ristorante> ristorantiVicini(String citta) throws RemoteException {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Ristorante> ristorantiVicini(String nazione, String citta) throws RemoteException {
+		try {
+			return RistorantiDAO.cercaVicini(nazione, citta);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore nel database: " + e.getMessage());
+		}
 	}
 
 	@Override
 	public Ristorante visualizzaRistorante(int id) throws RemoteException {
-		// TODO Auto-generated method stub
-		return null;
+		try {
+			return RistorantiDAO.visualizzaRistorante(id);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore nel database: " + e.getMessage());
+		}
 	}
 
 	@Override
 	public boolean aggiungiRistorante(Ristorante ristorante) throws RemoteException {
-		// TODO Auto-generated method stub
-		return false;
+		try {
+			return RistorantiDAO.aggiungiRistorante(ristorante);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore nel database: " + e.getMessage());
+		}
 	}
 
 	@Override
 	public boolean eliminaRistorante(int id, String proprietario) throws RemoteException {
-		// TODO Auto-generated method stub
-		return false;
+		try {
+			return RistorantiDAO.eliminaRistorante(id, proprietario);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore nel database: " + e.getMessage());
+		}
 	}
 
 	@Override
-	public List<Ristorante> visualizzaRiepilogo(String proprietario) throws RemoteException {
-		// TODO Auto-generated method stub
-		return null;
+	public String visualizzaRiepilogo(int id, String proprietario) throws RemoteException {
+		try {
+			return RistorantiDAO.riepilogoRistorante(id, proprietario);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore nel database: " + e.getMessage());
+		}
+	}
+	
+	@Override
+	public List<Ristorante> visualizzaLista(String proprietario) throws RemoteException {
+		try {
+			return RistorantiDAO.listaRistoranti(proprietario);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore nel database: " + e.getMessage());
+		}
 	}
 
 	@Override
