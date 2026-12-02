@@ -5,10 +5,6 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.ArrayList;
 
-
-/*
- * classe DTO?
- */
 public class Ristorante implements Serializable {
 	
     /** Versione della classe per la serializzazione. */
@@ -26,6 +22,8 @@ public class Ristorante implements Serializable {
     private boolean prenotazioneOnline;
     private String proprietario;
     private List <String> cucine = new ArrayList<>();
+    private double mediaStelle;
+    private int numeroRecensioni;
     
     public Ristorante() {
     }
@@ -45,6 +43,17 @@ public class Ristorante implements Serializable {
         this.cucine = cucine;
     }
     
+	public static int fasciaDaPrezzo(int prezzo) {
+		if (prezzo < 15) {
+			return 1;
+		} else if (prezzo < 30) {
+			return 2;
+		} else if (prezzo < 60) {
+			return 3;
+		} else {
+			return 4;
+		}
+	}
 
 	public int getId() {
 		return id;
@@ -101,18 +110,6 @@ public class Ristorante implements Serializable {
 	public void setLongitudine(double longitudine) {
 		this.longitudine = longitudine;
 	}
-	
-	public static int fasciaDaPrezzo(int prezzo) {
-		if (prezzo < 15) {
-			return 1;
-		} else if (prezzo < 30) {
-			return 2;
-		} else if (prezzo < 60) {
-			return 3;
-		} else {
-			return 4;
-		}
-	}
 
 	public int getFascia() {
 		return fascia;
@@ -154,11 +151,29 @@ public class Ristorante implements Serializable {
 		this.cucine = cucine;
 	}
 
+	public double getMediaStelle() {
+		return mediaStelle;
+	}
+
+	public void setMediaStelle(double mediaStelle) {
+		this.mediaStelle = mediaStelle;
+	}
+
+	public int getNumeroRecensioni() {
+		return numeroRecensioni;
+	}
+
+	public void setNumeroRecensioni(int numeroRecensioni) {
+		this.numeroRecensioni = numeroRecensioni;
+	}
+
 	@Override
 	public String toString() {
 		return "Ristorante [id=" + id + ", nome=" + nome + ", nazione=" + nazione + ", citta=" + citta + ", indirizzo="
 				+ indirizzo + ", latitudine=" + latitudine + ", longitudine=" + longitudine + ", fascia=" + fascia
 				+ ", delivery=" + delivery + ", prenotazioneOnline=" + prenotazioneOnline + ", proprietario="
-				+ proprietario + ", cucine=" + cucine + "]";
+				+ proprietario + ", cucine=" + cucine + ", mediaStelle=" + mediaStelle + ", numeroRecensioni="
+				+ numeroRecensioni + "]";
 	}
+	
 }
