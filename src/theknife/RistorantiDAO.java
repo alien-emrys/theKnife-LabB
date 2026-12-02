@@ -7,7 +7,7 @@ import java.util.List;
 
 public class RistorantiDAO {
 	
-	public boolean aggiungiRistorante(Ristorante ristorante) throws SQLException {
+	public static boolean aggiungiRistorante(Ristorante ristorante) throws SQLException {
 		
 		String sqlInserimento = """
 				INSERT INTO RistorantiTheKnife (nome, nazione, citta, indirizzo,
@@ -67,7 +67,7 @@ public class RistorantiDAO {
 		}
 	}
 	
-	public boolean eliminaRistorante(int idRistorante, String proprietario) {
+	public static boolean eliminaRistorante(int idRistorante, String proprietario) throws SQLException {
 		String sql = "DELETE FROM RistorantiTheKnife WHERE id = ? AND proprietario = ?";
 		
 		try (Connection connection = DatabaseConnection.getConnection()) {
@@ -81,8 +81,101 @@ public class RistorantiDAO {
 			return false;
 		}
 	}
+	
+/*
+ * Riepilogo contentente tutti i dati di un singolo ristorante
+ */
+	public static Ristorante visualizzaRistorante(int id) throws SQLException {
+	    String sqlRistorante = """
+	            SELECT r.*,
+	                   COALESCE(AVG(rec.stelle), 0) AS media_stelle,
+	                   COUNT(rec.stelle)            AS numero_recensioni
+	            FROM RistorantiTheKnife r
+	            LEFT JOIN Recensioni rec ON rec.ristorante = r.id
+	            WHERE r.id = ?
+	            GROUP BY r.id
+	            """;
 
-	public String riepilogoRistorante(int idRistorante, String proprietario) {
+	    String sqlCucine = """
+	            SELECT cucina
+	            FROM RistorantiCucine
+	            WHERE ristorante = ?
+	            ORDER BY cucina
+	            """;
+
+	    // Una sola connessione per entrambe le query
+	    try (Connection connection = DatabaseConnection.getConnection()) {
+
+	        Ristorante ristorante = null;
+
+	        // 1) Dati del ristorante + statistiche sulle recensioni
+	        try (PreparedStatement ps = connection.prepareStatement(sqlRistorante)) {
+	            ps.setInt(1, id);
+	            try (ResultSet rs = ps.executeQuery()) {
+	                if (rs.next()) {
+	                    ristorante = leggiRiga(rs);
+	                    ristorante.setMediaStelle(rs.getDouble("media_stelle"));
+	                    ristorante.setNumeroRecensioni(rs.getInt("numero_recensioni"));
+	                }
+	            }
+	        }
+
+	        // Se l'id non esiste, inutile cercare le cucine
+	        if (ristorante == null) {
+	            return null;
+	        }
+
+	        // 2) Tipi di cucina (possono essere più di uno)
+	        List<String> cucine = new ArrayList<>();
+	        try (PreparedStatement ps = connection.prepareStatement(sqlCucine)) {
+	            ps.setInt(1, id);
+	            try (ResultSet rs = ps.executeQuery()) {
+	                while (rs.next()) {
+	                    cucine.add(rs.getString("cucina"));
+	                }
+	            }
+	        }
+	        ristorante.setCucine(cucine);
+
+	        return ristorante;
+	    }
+	}
+	
+/*
+ * Lista che mostra tutti i ristoranti del proprietario
+ */
+	public static List<Ristorante> listaRistoranti(String proprietario) throws SQLException {
+	    List<Ristorante> risultati = new ArrayList<>();
+
+	    String sql = """
+	            SELECT r.*,
+	                   COALESCE(AVG(rec.stelle), 0) AS media_stelle,
+	                   COUNT(rec.stelle)            AS numero_recensioni
+	            FROM RistorantiTheKnife r
+	            LEFT JOIN Recensioni rec ON rec.ristorante = r.id
+	            WHERE r.proprietario = ?
+	            GROUP BY r.id
+	            ORDER BY r.nome
+	            """;
+
+	    try (Connection connection = DatabaseConnection.getConnection();
+	         PreparedStatement ps = connection.prepareStatement(sql)) {
+
+	        ps.setString(1, proprietario);
+
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	                Ristorante r = leggiRiga(rs);
+	                r.setMediaStelle(rs.getDouble("media_stelle"));
+	                r.setNumeroRecensioni(rs.getInt("numero_recensioni"));
+	                risultati.add(r);
+	            }
+	        }
+	    }
+	    return risultati;
+	}
+
+	public static String riepilogoRistorante(int idRistorante, String proprietario) throws SQLException {
 
 	    String sql = """
 	            SELECT r.nome, r.indirizzo,
@@ -121,7 +214,7 @@ public class RistorantiDAO {
 	    }
 	} 
 	
-	public List<Ristorante> cercaRistorante(CriteriRicerca c) throws SQLException {
+	public static List<Ristorante> cercaRistorante(CriteriRicerca c) throws SQLException {
 /*
  * Si esegue un controllo sulla correttezza del campo obbligatorio prima della connessione
  * così, in caso di errore, non si spreca una connessione.
@@ -175,11 +268,11 @@ public class RistorantiDAO {
  */
 	    if (c.getPrezzoMin() != null) {
 	        sql.append(" AND r.fascia >= ?");
-	        parametri.add(c.getPrezzoMin());
+	        parametri.add(Ristorante.fasciaDaPrezzo(c.getPrezzoMin()));
 	    }
 	    if (c.getPrezzoMax() != null) {
 	        sql.append(" AND r.fascia <= ?");
-	        parametri.add(c.getPrezzoMax());
+	        parametri.add(Ristorante.fasciaDaPrezzo(c.getPrezzoMax()));
 	    }
 /*
  * filtri su delivery e prenotazione.
@@ -239,20 +332,11 @@ public class RistorantiDAO {
 	    return risultati;
 	}
 	
-	public List<Ristorante> cercaVicini(String nazione, String citta) throws SQLException {
+	public static List<Ristorante> cercaVicini(String nazione, String citta) throws SQLException {
 	    CriteriRicerca c = new CriteriRicerca();
 	    c.setNazione(nazione);
 	    c.setCitta(citta);
 	    return cercaRistorante(c);
-	}
-
-	public List<Ristorante> cercaVicini(Utente utente) throws SQLException {
-/*
- * TODO: l'utente deve avere anche lui la nazione obbligatoria come abbiamo fatto nel ristorante
- * Scelgierla se passarla direttamente come "Italia" (visto che abbiamo deciso che per ora si usa solo in italia il software)
- * oppure farlo scegliere al cliente
- */
-	    return cercaVicini(utente.getNazione(), utente.getCitta());
 	}
 	
 	public static Ristorante leggiRiga(ResultSet result) throws SQLException {
