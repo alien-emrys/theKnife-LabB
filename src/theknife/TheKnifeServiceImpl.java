@@ -84,6 +84,18 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	                "Errore nell'inserimento della recensione", e);
 	    }
 	}
+	
+
+	@Override
+	public boolean modificaRecensione(Recensione recensione) throws RemoteException {
+		try {
+			return RecensioniDAO.modifica(recensione);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore del database: " + e.getMessage());
+		}
+	}
+
+	
 
 	@Override
 	public boolean eliminaRecensione(String cliente, int idRistorante) throws RemoteException {

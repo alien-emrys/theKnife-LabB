@@ -29,6 +29,8 @@ public interface TheKnifeService extends Remote {
     List<Recensione> recensioniCliente(String cliente) throws RemoteException;
 
     boolean aggiungiRecensione(Recensione recensione) throws RemoteException;
+    
+    boolean modificaRecensione(Recensione recensione) throws RemoteException;
 
     boolean eliminaRecensione(String cliente, int idRistorante) throws RemoteException;
 
