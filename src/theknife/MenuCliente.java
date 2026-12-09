@@ -35,14 +35,21 @@ public class MenuCliente extends PannelloStile {
 		stilePulsante(btnIMieiPreferiti,VERDE);
 		add(btnIMieiPreferiti);
 		
+		
+		
+		
 		JButton btnLeMieRecensioni = new JButton("Le mie recensioni");
 		btnLeMieRecensioni.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataMieRecensioni(finestra));
 			}
 		});
 		btnLeMieRecensioni.setBounds(476, 430, 232, 45);
 		stilePulsante(btnLeMieRecensioni,VERDE);
 		add(btnLeMieRecensioni);
+		
+		
+		
 		
 		JButton btnEsci = new JButton("Esci");
 		btnEsci.addActionListener(new ActionListener() {
