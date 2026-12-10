@@ -70,15 +70,14 @@ public class RistorantiDAO {
 	public static boolean eliminaRistorante(int idRistorante, String proprietario) throws SQLException {
 		String sql = "DELETE FROM RistorantiTheKnife WHERE id = ? AND proprietario = ?";
 		
-		try (Connection connection = DatabaseConnection.getConnection()) {
-			try (PreparedStatement statement = connection.prepareStatement(sql)) {
-				statement.setInt(1, idRistorante);
-				statement.setString(2, proprietario);
-				return statement.executeUpdate() == 1;
-			}
-		} catch (SQLException e) {
-			System.out.println("Errore durante l'eliminazione del ristorante: " + e.getMessage());
-			return false;
+		// Un errore del database non viene nascosto: arriva al server, che lo trasforma
+		// in RemoteException come per tutti gli altri metodi.
+		try (Connection connection = DatabaseConnection.getConnection();
+				PreparedStatement statement = connection.prepareStatement(sql)) {
+			statement.setInt(1, idRistorante);
+			statement.setString(2, proprietario);
+			// true solo se ha cancellato il ristorante, cioè se l'id esiste ed è di quel proprietario.
+			return statement.executeUpdate() == 1;
 		}
 	}
 	
