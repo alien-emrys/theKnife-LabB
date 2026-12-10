@@ -31,7 +31,7 @@ public class SchermataRicerca extends PannelloStile {
 	// serve per sapere quale ristorante e' stato selezionato.
 	private List<Ristorante> risultati = new ArrayList<>();
 
-	public SchermataRicerca(FinestraPrincipale finestra) {
+	public SchermataRicerca(FinestraPrincipale finestra,String ospiteNazione, String ospiteCitta) {
 		setLayout(null);
 
 		JLabel titolo = new JLabel("CERCA RISTORANTI");
@@ -49,8 +49,8 @@ public class SchermataRicerca extends PannelloStile {
 			campoNazione.setText(finestra.getUtente().getNazione());
 			campoCitta.setText(finestra.getUtente().getCitta());
 		} else {
-			campoNazione.setText(finestra.getNazioneOspite());
-			campoCitta.setText(finestra.getCittaOspite());
+			campoNazione.setText(ospiteNazione);
+			campoCitta.setText(ospiteCitta);
 		}
 
 		campoPrezzoMin = aggiungiRiga("prezzo da", 76, 180, 180, 180, 100);

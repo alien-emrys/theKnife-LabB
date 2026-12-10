@@ -1,9 +1,3 @@
--- =====================================================================
--- TheKnife - Dati iniziali: i 102 ristoranti del file Ristoranti.csv
--- Da eseguire dopo crea_tabelle.sql.
--- I testi sono in minuscolo; la fascia di prezzo e' il numero di simboli
--- (1 = €, 4 = €€€€); i ristoranti del file non hanno un proprietario.
--- =====================================================================
 
 -- Ristoranti
 INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online) VALUES (1, 'steirereck im stadtpark', 'austria', 'vienna', 'am heumarkt 2a, 1030', 48.204397, 16.381567, 4, TRUE, TRUE);

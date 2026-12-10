@@ -26,7 +26,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 	// serve per sapere quale ristorante e' stato selezionato.
 	private List<Ristorante> risultati = new ArrayList<>();
 
-	public SchermataRistorantiVicini(FinestraPrincipale finestra) {
+	public SchermataRistorantiVicini(FinestraPrincipale finestra, String lblNazione, String lblCitta) {
 		setLayout(null);
 
 		JLabel titolo = new JLabel("RISTORANTI VICINI A TE");
@@ -44,8 +44,8 @@ public class SchermataRistorantiVicini extends PannelloStile {
 			campoNazione.setText(finestra.getUtente().getNazione());
 			campoCitta.setText(finestra.getUtente().getCitta());
 		} else {
-			campoNazione.setText(finestra.getNazioneOspite());
-			campoCitta.setText(finestra.getCittaOspite());
+			campoNazione.setText(lblNazione);
+			campoCitta.setText(lblCitta);
 		}
 
 		JButton btnCerca = new JButton("CERCA");

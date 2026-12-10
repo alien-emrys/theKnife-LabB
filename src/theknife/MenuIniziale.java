@@ -52,7 +52,7 @@ public class MenuIniziale extends PannelloStile {
 		JButton btnOspite = new JButton("Continua come ospite");
 		btnOspite.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				chiediLuogo(finestra);
+				finestra.mostra(new SchermataOspite(finestra));
 			}
 		});
 		btnOspite.setBounds(477, 319, 232, 45);
@@ -61,40 +61,4 @@ public class MenuIniziale extends PannelloStile {
 
 	}
 	
-	// Pop-up di "Continua come ospite": chiede città e nazione
-	// e poi apre la schermata dell'ospite.
-	private void chiediLuogo(FinestraPrincipale finestra) {
-
-		// Il pop-up contiene una scritta e, sotto, le due caselle.
-		JTextField campoCitta = new JTextField(20);
-		JTextField campoNazione = new JTextField(20);
-		Object[] contenuto = {
-				"Indica il luogo in cui ti trovi.\n\nCittà:", campoCitta,
-				"Nazione:", campoNazione };
-
-		// Ripete il pop-up finché i dati non sono completi o l'utente rinuncia.
-		// Le caselle sono sempre le stesse, quindi quello che ha già scritto resta.
-		while (true) {
-			int scelta = JOptionPane.showConfirmDialog(finestra, contenuto, "CONTINUA COME OSPITE",
-					JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
-
-			// Annulla o X: chiude il pop-up e resta nel menu iniziale.
-			if (scelta != JOptionPane.OK_OPTION) {
-				return;
-			}
-
-			String citta = campoCitta.getText().trim();
-			String nazione = campoNazione.getText().trim();
-
-			if (citta.isEmpty() || nazione.isEmpty()) {
-				// Manca qualcosa: avvisa e il ciclo riapre il pop-up.
-				JOptionPane.showMessageDialog(finestra, "Inserisci sia la città sia la nazione.");
-			} else {
-				// Dati completi: salva il luogo e apre la schermata dell'ospite.
-				finestra.setLuogoOspite(nazione, citta);
-				finestra.mostra(new SchermataOspite(finestra));
-				return;
-			}
-		}
-	}
 }

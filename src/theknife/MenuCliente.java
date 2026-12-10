@@ -23,7 +23,7 @@ public class MenuCliente extends PannelloStile {
 		JButton btnRistorantiVicini = new JButton("Ristoranti vicini a me");
 		btnRistorantiVicini.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				finestra.mostra(new SchermataRistorantiVicini(finestra));
+				finestra.mostra(new SchermataRistorantiVicini(finestra,null,null));
 			}
 		});
 		btnRistorantiVicini.setBounds(476, 173, 232, 45);
@@ -33,7 +33,7 @@ public class MenuCliente extends PannelloStile {
 		JButton btnCercaRistoranti = new JButton("Cerca ristoranti");
 		btnCercaRistoranti.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				finestra.mostra(new SchermataRicerca(finestra));
+				finestra.mostra(new SchermataRicerca(finestra,null,null));
 			}
 		});
 		btnCercaRistoranti.setBounds(476, 256, 232, 45);
