@@ -14,6 +14,8 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 
 public class SchermataRegistrazione extends PannelloStile {
+
+	private static final long serialVersionUID = 1L;
 	private JTextField username;
 	private JPasswordField passwordField;
 	private JPasswordField passwordField_1;
@@ -23,7 +25,7 @@ public class SchermataRegistrazione extends PannelloStile {
 	private JTextField campoCitta;
 	private JTextField campoNazione;
 	private JFormattedTextField campoData;
-	private JComboBox comboBoxRuolo;
+	private JComboBox<String> comboBoxRuolo;
 
 	public SchermataRegistrazione(FinestraPrincipale finestra) {
 		setLayout(null);
@@ -187,8 +189,8 @@ public class SchermataRegistrazione extends PannelloStile {
 		stileScritta(lblICampiContrassegnati);
 		add(lblICampiContrassegnati);
 		
-		comboBoxRuolo = new JComboBox();
-		comboBoxRuolo.setModel(new DefaultComboBoxModel(new String[] {"", "cliente", "ristoratore"}));
+		comboBoxRuolo = new JComboBox<>();
+		comboBoxRuolo.setModel(new DefaultComboBoxModel<>(new String[] {"", "cliente", "ristoratore"}));
 		comboBoxRuolo.setBounds(749, 489, 224, 35);
 		stileTendina(comboBoxRuolo);
 		add(comboBoxRuolo);
@@ -252,7 +254,7 @@ public class SchermataRegistrazione extends PannelloStile {
 		try {
 			boolean registrato = finestra.getServer().registrazione(utente, testoPassword);
 			if (registrato) {
-				messaggioBenvenuto(finestra, "REGISTRAZIONE", "Registrazione completata!\nBentornato " + utente.getUsername() + "!");
+				messaggioBenvenuto(finestra, "REGISTRAZIONE", "Registrazione completata!\nBenvenuto " + utente.getUsername() + "!");
 				finestra.mostra(new MenuIniziale(finestra));
 			} else {
 				// false vuol dire che esiste già un utente con questo username.

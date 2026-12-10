@@ -189,16 +189,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	}
 
 	@Override
-	public String visualizzaRiepilogo(int id, String proprietario) throws RemoteException {
-		try {
-			return RistorantiDAO.riepilogoRistorante(id, proprietario);
-		} catch (SQLException e) {
-			throw new RemoteException("Errore nel database: " + e.getMessage());
-		}
-	}
-	
-	@Override
-	public List<Ristorante> visualizzaLista(String proprietario) throws RemoteException {
+	public List<Ristorante> visualizzaRiepilogo(String proprietario) throws RemoteException {
 		try {
 			return RistorantiDAO.listaRistoranti(proprietario);
 		} catch (SQLException e) {

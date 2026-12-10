@@ -175,45 +175,6 @@ public class RistorantiDAO {
 	    return risultati;
 	}
 
-	public static String riepilogoRistorante(int idRistorante, String proprietario) throws SQLException {
-
-	    String sql = """
-	            SELECT r.nome, r.indirizzo,
-	               COALESCE(AVG(rec.stelle), 0) AS media_stelle,
-	               COUNT(rec.stelle)            AS numero_recensioni
-	        FROM RistorantiTheKnife r
-	        LEFT JOIN Recensioni rec ON rec.ristorante = r.id
-	        WHERE r.id = ? AND r.proprietario = ?
-	        GROUP BY r.id
-	        """;
-	    
-	    try (Connection connection = DatabaseConnection.getConnection()) {
-	    	try (PreparedStatement statement = connection.prepareStatement(sql)) {
-	    		
-	    		statement.setInt(1, idRistorante);
-	    		statement.setString(2, proprietario);
-
-	    		try (ResultSet rs = statement.executeQuery()) {
-	                if (rs.next()) {
-	                    int numero = rs.getInt("numero_recensioni");
-	                    String media = (numero == 0)
-	                            ? "nessuna recensione"
-	                            : String.format("%.1f", rs.getDouble("media_stelle"));
-
-	                    return "Nome: " + rs.getString("nome") + "\n"
-	                         + "Indirizzo: " + rs.getString("indirizzo") + "\n"
-	                         + "Media stelle: " + media + "\n"
-	                         + "Numero recensioni: " + numero;
-	                }
-	                return null;
-	    		}
-	    	}	
-	    } catch (SQLException e) {
-			System.out.println("Errore durante la lettura del riepilogo: " + e.getMessage());
-			return null;		
-	    }
-	} 
-	
 	public static List<Ristorante> cercaRistorante(CriteriRicerca c) throws SQLException {
 /*
  * Si esegue un controllo sulla correttezza del campo obbligatorio prima della connessione

@@ -81,8 +81,8 @@ public class UtentiDAO {
 			p.setString(1, username.toLowerCase());
 			int righe = p.executeUpdate(); //esegue la query e restituisce quante righe ha modificato.
 			return righe>0;
-			// 1 true: ha trovato l'utente con quello username e quella password e l'ha cancellato;
-			// 0 false: nessuna riga corrisponde (username inesistente o password sbagliata), quindi non ha cancellato niente.
+			// true: ha trovato l'utente con quello username e l'ha cancellato;
+			// false: nessun utente con quello username, quindi non ha cancellato niente.
 		}
 		
 	}

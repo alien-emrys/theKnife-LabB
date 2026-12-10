@@ -35,6 +35,8 @@ public class SchermataMieRecensioni extends PannelloStile {
 
         //le celle della tabella non possono essere modificate direttamente.
         modello = new DefaultTableModel(new String[] {"Ristorante", "Stelle", "Recensione", "Risposta"}, 0) {
+            private static final long serialVersionUID = 1L;
+
 
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -60,7 +62,7 @@ public class SchermataMieRecensioni extends PannelloStile {
         scrollPane.setBounds(92, 185, 1000, 420);
         add(scrollPane);
 
-        JButton btnIndietro = new JButton("Indietro");
+        JButton btnIndietro = new JButton("INDIETRO");
         btnIndietro.setBounds(92, 658, 232, 45);
         stilePulsante(btnIndietro, VERDE);
         btnIndietro.addActionListener(new ActionListener() {

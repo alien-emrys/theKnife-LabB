@@ -9,10 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Schermata che mostra i ristoranti vicini a un luogo.
-// Il luogo di partenza e':
+// Il luogo e':
 //  - il domicilio dell'utente, se e' collegato;
-//  - il luogo indicato nel pop-up "Continua come ospite", se e' un ospite.
-// L'utente puo' comunque cambiare luogo scrivendo nei due campi e premendo CERCA.
+//  - il luogo scritto in "Esplora come ospite", se e' un ospite.
 public class SchermataRistorantiVicini extends PannelloStile {
 
 	private static final long serialVersionUID = 1L;
@@ -96,8 +95,21 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		});
 		add(btnIndietro);
 
+		Utente u = finestra.getUtente();
+		if (u != null && u.getRuolo().equals("cliente")) {
+			JButton btnPreferito = new JButton("PREFERITO");
+			btnPreferito.setBounds(357, 661, 185, 43);
+			stilePulsante(btnPreferito, ARANCIONE);
+			btnPreferito.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					aggiungiAiPreferiti(finestra);
+				}
+			});
+			add(btnPreferito);
+		}
+
 		JButton btnDettagli = new JButton("DETTAGLI");
-		btnDettagli.setBounds(499, 661, 185, 43);
+		btnDettagli.setBounds(918, 661, 185, 43);
 		stilePulsante(btnDettagli, VERDE);
 		btnDettagli.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -107,8 +119,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		add(btnDettagli);
 		
 		JButton btnRecensioni = new JButton("RECENSIONI");
-		// Al centro, tra INDIETRO e DETTAGLI: (1184 - 185) / 2 = 499.
-		btnRecensioni.setBounds(918, 661, 185, 43);
+		btnRecensioni.setBounds(637, 661, 185, 43);
 		stilePulsante(btnRecensioni, VERDE);
 		btnRecensioni.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -129,10 +140,10 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		cerca(finestra);
 	}
 
-	// Chiede al server i ristoranti del luogo scritto nei campi e riempie la tabella.
+	// Chiede al server i ristoranti del luogo e riempie la tabella.
 	private void cerca(FinestraPrincipale finestra) {
 
-		// 3. Chiamata al server (RMI).
+		// 1. Chiamata al server (RMI).
 		try {
 			risultati = finestra.getServer().ristorantiVicini(nazione, citta);
 		} catch (RemoteException ex) {
@@ -141,7 +152,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 			return;
 		}
 
-		// 4. Svuota la tabella e la riempie con i risultati nuovi.
+		// 2. Svuota la tabella e la riempie con i risultati nuovi.
 		modelloTabella.setRowCount(0);
 		for (Ristorante r : risultati) {
 			modelloTabella.addRow(new Object[] {
@@ -174,24 +185,30 @@ public class SchermataRistorantiVicini extends PannelloStile {
 				JOptionPane.showMessageDialog(finestra, "Il ristorante non esiste più.");
 				return;
 			}
-			String media = (r.getNumeroRecensioni() == 0)
-					? "nessuna recensione"
-					: String.format("%.1f", r.getMediaStelle());
-
-			String testo = "Nome: " + r.getNome() + "\n"
-					+ "Luogo: " + r.getIndirizzo() + ", " + r.getCitta() + " (" + r.getNazione() + ")\n"
-					+ "Fascia di prezzo: " + "€".repeat(r.getFascia()) + "\n"
-					+ "Cucine: " + String.join(", ", r.getCucine()) + "\n"
-					+ "Delivery: " + (r.isDelivery() ? "sì" : "no") + "\n"
-					+ "Prenotazione online: " + (r.isPrenotazioneOnline() ? "sì" : "no") + "\n"
-					+ "Media stelle: " + media + "\n"
-					+ "Numero recensioni: " + r.getNumeroRecensioni();
-			JOptionPane.showMessageDialog(finestra, testo, "DETTAGLI RISTORANTE", JOptionPane.INFORMATION_MESSAGE);
+			DialogDettagliRistorante.mostra(finestra, r);
 		} catch (RemoteException ex) {
 			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
 					"Errore", JOptionPane.ERROR_MESSAGE);
 		}
-		
 	}
-	
+
+	private void aggiungiAiPreferiti(FinestraPrincipale finestra) {
+		int riga = tabella.getSelectedRow();
+		if (riga < 0) {
+			JOptionPane.showMessageDialog(finestra, "Seleziona prima un ristorante dalla tabella.");
+			return;
+		}
+		try {
+			Ristorante r = risultati.get(riga);
+			boolean aggiunto = finestra.getServer().aggiungiPreferito(finestra.getUtente().getUsername(), r.getId());
+			if (aggiunto) {
+				JOptionPane.showMessageDialog(finestra, "\"" + r.getNome() + "\" è stato aggiunto ai preferiti.");
+			} else {
+				JOptionPane.showMessageDialog(finestra, "Questo ristorante è già tra i tuoi preferiti.");
+			}
+		} catch (RemoteException ex) {
+			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
+					"Errore", JOptionPane.ERROR_MESSAGE);
+		}
+	}
 }

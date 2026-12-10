@@ -7,6 +7,8 @@ import java.awt.event.*;
 /** Finestra che mostra tutti i dettagli di un ristorante, nello stile dell'applicazione. */
 public class DialogDettagliRistorante extends PannelloStile {
 
+	private static final long serialVersionUID = 1L;
+
 	private int y = 90;   // posizione verticale della prossima riga
 
 	public DialogDettagliRistorante(Ristorante r, JDialog dialog) {
@@ -24,12 +26,19 @@ public class DialogDettagliRistorante extends PannelloStile {
 		riga("nazione", r.getNazione(), 28);
 		riga("città", r.getCitta(), 28);
 		riga("indirizzo", r.getIndirizzo(), 56);      // può andare a capo
-		riga("latitudine", String.valueOf(r.getLatitudine()), 28);
-		riga("longitudine", String.valueOf(r.getLongitudine()), 28);
+		// Latitudine e longitudine su una riga sola, per fare posto alle recensioni.
+		riga("coordinate", r.getLatitudine() + ", " + r.getLongitudine(), 28);
 		riga("fascia di prezzo", "€".repeat(r.getFascia()), 28);
 		riga("delivery", r.isDelivery() ? "sì" : "no", 28);
 		riga("prenotazione online", r.isPrenotazioneOnline() ? "sì" : "no", 28);
 		riga("cucine", String.join(", ", r.getCucine()), 56);
+
+		// Numero di recensioni e media delle stelle (se non ci sono recensioni, la media non c'è).
+		riga("numero recensioni", String.valueOf(r.getNumeroRecensioni()), 28);
+		String media = (r.getNumeroRecensioni() == 0)
+				? "nessuna recensione"
+				: String.format("%.1f", r.getMediaStelle()) + " su 5";
+		riga("media stelle", media, 28);
 
 		JButton btnChiudi = new JButton("CHIUDI");
 		btnChiudi.setBounds(357, 530, 185, 43);

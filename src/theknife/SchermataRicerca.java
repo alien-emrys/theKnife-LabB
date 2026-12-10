@@ -67,10 +67,14 @@ public class SchermataRicerca extends PannelloStile {
 		add(comboStelle);
 
 		checkDelivery = new JCheckBox("solo delivery");
+		checkDelivery.setOpaque(false);
+		checkDelivery.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		checkDelivery.setBounds(76, 235, 224, 30);
 		add(checkDelivery);
 
 		checkPrenotazione = new JCheckBox("solo prenotazione online");
+		checkPrenotazione.setOpaque(false);
+		checkPrenotazione.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		checkPrenotazione.setBounds(76, 268, 260, 30);
 		add(checkPrenotazione);
 
@@ -144,7 +148,6 @@ public class SchermataRicerca extends PannelloStile {
 				} else if (u.getRuolo().equals("ristoratore")) {
 					finestra.mostra(new MenuRistoratore(finestra));
 				} else {
-					// ADATTA: il menu del cliente
 					finestra.mostra(new MenuCliente(finestra));
 				}
 			}
@@ -292,19 +295,7 @@ public class SchermataRicerca extends PannelloStile {
 				JOptionPane.showMessageDialog(finestra, "Il ristorante non esiste più.");
 				return;
 			}
-			String media = (r.getNumeroRecensioni() == 0)
-					? "nessuna recensione"
-					: String.format("%.1f", r.getMediaStelle());
-
-			String testo = "Nome: " + r.getNome() + "\n"
-					+ "Luogo: " + r.getIndirizzo() + ", " + r.getCitta() + " (" + r.getNazione() + ")\n"
-					+ "Fascia di prezzo: " + "€".repeat(r.getFascia()) + "\n"
-					+ "Cucine: " + String.join(", ", r.getCucine()) + "\n"
-					+ "Delivery: " + (r.isDelivery() ? "sì" : "no") + "\n"
-					+ "Prenotazione online: " + (r.isPrenotazioneOnline() ? "sì" : "no") + "\n"
-					+ "Media stelle: " + media + "\n"
-					+ "Numero recensioni: " + r.getNumeroRecensioni();
-			JOptionPane.showMessageDialog(finestra, testo, "DETTAGLI RISTORANTE", JOptionPane.INFORMATION_MESSAGE);
+			DialogDettagliRistorante.mostra(finestra, r);
 		} catch (RemoteException ex) {
 			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
 					"Errore", JOptionPane.ERROR_MESSAGE);

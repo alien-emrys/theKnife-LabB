@@ -58,6 +58,8 @@ public class SchermataRecensioni extends PannelloStile {
         add(lblRiepilogo);
 
         modello = new DefaultTableModel(new String[] {"Cliente", "Stelle", "Recensione", "Risposta"}, 0) {
+            private static final long serialVersionUID = 1L;
+
 
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -83,7 +85,7 @@ public class SchermataRecensioni extends PannelloStile {
         scrollPane.setBounds(92, 220, 1000, 385);
         add(scrollPane);
 
-        JButton btnIndietro = new JButton("Indietro");
+        JButton btnIndietro = new JButton("INDIETRO");
         btnIndietro.setBounds(92, 658, 232, 45);
         stilePulsante(btnIndietro, VERDE);
         btnIndietro.addActionListener(new ActionListener() {
@@ -121,7 +123,16 @@ public class SchermataRecensioni extends PannelloStile {
         stilePulsante(btnScriviRecensione, ARANCIONE);
         btnScriviRecensione.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-
+                // Se il cliente ha già recensito questo ristorante non può scriverne un'altra:
+                // la può solo modificare da "Le mie recensioni".
+                String username = finestra.getUtente().getUsername();
+                for (Recensione r : recensioni) {
+                    if (r.getCliente().equalsIgnoreCase(username)) {
+                        JOptionPane.showMessageDialog(finestra,
+                                "Hai già recensito questo ristorante.\nPuoi modificare la tua recensione da \"Le mie recensioni\".");
+                        return;
+                    }
+                }
                 finestra.mostra(new SchermataScriviRecensione(
                         finestra, ristorante, SchermataRecensioni.this));
             }

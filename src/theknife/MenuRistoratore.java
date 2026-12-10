@@ -9,6 +9,8 @@ import java.awt.event.ActionEvent;
 
 public class MenuRistoratore extends PannelloStile {
 
+	private static final long serialVersionUID = 1L;
+
 	
 	public MenuRistoratore(FinestraPrincipale finestra) {
 		setLayout(null);

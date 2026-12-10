@@ -31,6 +31,8 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		String[] colonne = {"nome", "città", "indirizzo", "fascia", "media stelle", "recensioni"};
 		// Si ridefinisce isCellEditable per rendere la tabella di sola lettura.
 		modelloTabella = new DefaultTableModel(colonne, 0) {
+			private static final long serialVersionUID = 1L;
+
 			@Override
 			public boolean isCellEditable(int riga, int colonna) {
 				return false;
@@ -53,7 +55,6 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		stilePulsante(btnIndietro, VERDE);
 		btnIndietro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// ADATTA: la schermata del menu del ristoratore
 				finestra.mostra(new MenuRistoratore(finestra));
 			}
 		});
@@ -101,9 +102,8 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		modelloTabella.setRowCount(0);   // svuota la tabella (utile quando si ricarica dopo un'eliminazione)
 		ristoranti.clear();
 		try {
-			// ADATTA: come ottenete l'utente loggato dalla finestra
 			String proprietario = finestra.getUtente().getUsername();
-			ristoranti = finestra.getServer().visualizzaLista(proprietario);
+			ristoranti = finestra.getServer().visualizzaRiepilogo(proprietario);
 		} catch (RemoteException ex) {
 			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
 					"Errore", JOptionPane.ERROR_MESSAGE);
@@ -141,8 +141,6 @@ public class SchermataMieiRistoranti extends PannelloStile {
 				JOptionPane.showMessageDialog(finestra, "Ristorante non trovato.");
 				return;
 			}
-			// Prima: costruzione della stringa + JOptionPane.showMessageDialog(...)
-			// Ora: si apre la finestra personalizzata
 			DialogDettagliRistorante.mostra(finestra, r);
 		} catch (RemoteException ex) {
 			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
@@ -160,7 +158,6 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		if (scelta != JOptionPane.YES_OPTION) return;
 
 		try {
-			// ADATTA: come ottenete l'utente loggato dalla finestra
 			String proprietario = finestra.getUtente().getUsername();
 			if (finestra.getServer().eliminaRistorante(r.getId(), proprietario)) {
 				caricaRistoranti(finestra);   // ricarica la lista aggiornata

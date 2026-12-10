@@ -133,11 +133,17 @@ public class PannelloStile extends JPanel {
 	// Se la password è giusta elimina l'account e torna al menu iniziale.
 	protected static void warningEliminaAccount(FinestraPrincipale finestra) {
 
-		// Il pop-up contiene una scritta e, sotto, una casella per la password.
+		// Il testo del pop-up. Al ristoratore ricorda che, insieme all'account,
+		// spariscono anche i suoi ristoranti con le loro recensioni.
+		String messaggio = "Vuoi davvero eliminare il tuo account?\nL'operazione non si può annullare.";
+		if ("ristoratore".equals(finestra.getUtente().getRuolo())) {
+			messaggio += "\nVerranno eliminati anche i tuoi ristoranti e tutte le loro recensioni.";
+		}
+		messaggio += "\n\nPer confermare, reinserisci la password:";
+
+		// Il pop-up contiene la scritta e, sotto, una casella per la password.
 		JPasswordField campoPassword = new JPasswordField();
-		Object[] contenuto = {
-				"Vuoi davvero eliminare il tuo account?\nL'operazione non si può annullare.\n\nPer confermare, reinserisci la password:",
-				campoPassword };
+		Object[] contenuto = { messaggio, campoPassword };
 		int scelta = JOptionPane.showConfirmDialog(finestra, contenuto, "ELIMINA ACCOUNT",
 				JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE);
 

@@ -89,7 +89,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		stilePulsante(btnAnnulla, VERDE);
 		btnAnnulla.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// ADATTA: la schermata a cui tornare (es. il menu del ristoratore)
 				warningAnnulla(finestra, new MenuRistoratore(finestra), "i dati inseriti andranno persi.");
 			}
 		});
@@ -164,7 +163,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		// 5. Crea l'oggetto e lo manda al server.
 //	    Il proprietario è l'utente loggato; l'id non si imposta (lo genera il database).
 	try {
-		// ADATTA: come ottenete l'utente loggato dalla finestra
 		String proprietario = finestra.getUtente().getUsername();
 
 		Ristorante r = new Ristorante();
@@ -183,7 +181,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		boolean inserito = finestra.getServer().aggiungiRistorante(r);
 		if (inserito) {
 			JOptionPane.showMessageDialog(finestra, "Ristorante aggiunto!");
-			// ADATTA: schermata del ristoratore
 			finestra.mostra(new MenuRistoratore(finestra));
 		} else {
 			JOptionPane.showMessageDialog(finestra,

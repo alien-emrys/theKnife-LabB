@@ -12,6 +12,8 @@ import java.rmi.RemoteException;
 import java.awt.event.ActionEvent;
 
 public class SchermataAccedi extends PannelloStile {
+
+	private static final long serialVersionUID = 1L;
 	private JTextField username;
 	private JPasswordField passwordField;
 
