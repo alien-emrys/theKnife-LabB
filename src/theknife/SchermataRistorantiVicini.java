@@ -70,6 +70,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		tabella.getTableHeader().setReorderingAllowed(false);
 
 		JScrollPane scroll = new JScrollPane(tabella);
+		stileTabella(tabella, scroll);
 		scroll.setBounds(76, 190, 1027, 400);
 		add(scroll);
 

@@ -41,6 +41,7 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		tabella.setRowHeight(28);
 
 		JScrollPane scroll = new JScrollPane(tabella);
+		stileTabella(tabella, scroll);
 		scroll.setBounds(76, 140, 1027, 440);
 		add(scroll);
 
@@ -60,7 +61,7 @@ public class SchermataMieiRistoranti extends PannelloStile {
 
 		JButton btnRiepilogo = new JButton("MOSTRA DETTAGLI");
 		btnRiepilogo.setBounds(499, 662, 185, 43);
-		stilePulsante(btnRiepilogo, ARANCIONE);
+		stilePulsante(btnRiepilogo, VERDE);
 		btnRiepilogo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				mostraDettagli(finestra);

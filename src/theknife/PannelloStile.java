@@ -3,7 +3,7 @@ package theknife;
 import java.awt.*;
 import java.net.URL;
 import java.rmi.RemoteException;
-
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.*;
 
 
@@ -161,5 +161,54 @@ public class PannelloStile extends JPanel {
 			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
 					"Errore", JOptionPane.ERROR_MESSAGE);
 		}
+	}
+	
+	// Stile di tutte le tabelle (ristoranti, recensioni, preferiti...).
+	// Va chiamato dopo aver creato lo JScrollPane che contiene la tabella.
+	protected static void stileTabella(JTable tabella, JScrollPane scroll) {
+
+		// Righe: scritta verde, alte 35 come i campi e i pulsanti.
+		tabella.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 16));
+		tabella.setForeground(VERDE);
+		tabella.setRowHeight(35);
+
+		// Si seleziona una riga alla volta; la riga selezionata diventa verde chiaro.
+		tabella.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		tabella.setSelectionBackground(new Color(0xCFE3DE));
+		tabella.setSelectionForeground(VERDE);
+
+		// Solo le linee orizzontali, grigio-verde chiaro, tra una riga e l'altra.
+		tabella.setShowVerticalLines(false);
+		tabella.setGridColor(new Color(0xD5E0DD));
+		// Niente spazio bianco tra una colonna e l'altra (si vedrebbe nella riga selezionata).
+		tabella.setIntercellSpacing(new Dimension(0, 1));
+
+		// La parte vuota sotto le righe resta bianca invece che grigia.
+		tabella.setFillsViewportHeight(true);
+
+		// Disegna ogni cella con 10 pixel di spazio a sinistra e a destra del testo.
+		tabella.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public Component getTableCellRendererComponent(JTable tabella, Object valore,
+					boolean selezionata, boolean focus, int riga, int colonna) {
+				super.getTableCellRendererComponent(tabella, valore, selezionata, false, riga, colonna);
+				setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
+				return this;
+			}
+		});
+
+		// Intestazione: verde con la scritta bianca in grassetto, alta 38.
+		// Le colonne non si possono spostare trascinandole.
+		tabella.getTableHeader().setReorderingAllowed(false);
+		tabella.getTableHeader().setBackground(VERDE);
+		tabella.getTableHeader().setForeground(Color.WHITE);
+		tabella.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 16));
+		tabella.getTableHeader().setPreferredSize(
+				new Dimension(tabella.getTableHeader().getPreferredSize().width, 38));
+
+		// Bordo verde intorno alla tabella.
+		scroll.setBorder(BorderFactory.createLineBorder(VERDE, 2));
 	}
 }

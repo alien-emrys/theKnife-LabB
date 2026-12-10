@@ -56,6 +56,7 @@ public class SchermataMieRecensioni extends PannelloStile {
         tabella.getColumnModel().getColumn(3).setPreferredWidth(370);
 
         JScrollPane scrollPane = new JScrollPane(tabella);
+        stileTabella(tabella, scrollPane);
         scrollPane.setBounds(92, 185, 1000, 420);
         add(scrollPane);
 

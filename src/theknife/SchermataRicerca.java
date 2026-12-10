@@ -122,6 +122,7 @@ public class SchermataRicerca extends PannelloStile {
 		tabella.getTableHeader().setReorderingAllowed(false);
 
 		JScrollPane scroll = new JScrollPane(tabella);
+		stileTabella(tabella, scroll);
 		scroll.setBounds(76, 330, 1027, 265);
 		add(scroll);
 
@@ -139,7 +140,6 @@ public class SchermataRicerca extends PannelloStile {
 			public void actionPerformed(ActionEvent e) {
 				Utente u = finestra.getUtente();
 				if (u == null) {
-					// Ospite: torna al menu iniziale.
 					finestra.mostra(new SchermataOspite(finestra, ospiteNazione, ospiteCitta));
 				} else if (u.getRuolo().equals("ristoratore")) {
 					finestra.mostra(new MenuRistoratore(finestra));

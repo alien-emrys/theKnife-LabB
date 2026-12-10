@@ -50,7 +50,7 @@ public class SchermataOspite extends PannelloStile{
 				finestra.mostra(new SchermataRistorantiVicini(finestra, nazione.getText().trim(), citta.getText().trim()));
 			}
 		});
-		btnRistorantiVicini.setBounds(476, 351, 232, 45);
+		btnRistorantiVicini.setBounds(476, 339, 232, 45);
 		stilePulsante(btnRistorantiVicini,VERDE);
 		add(btnRistorantiVicini);
 		
@@ -64,7 +64,7 @@ public class SchermataOspite extends PannelloStile{
 				finestra.mostra(new SchermataRicerca(finestra, nazione.getText().trim(), citta.getText().trim()));
 			}
 		});
-		btnCercaRistoranti.setBounds(476, 457, 232, 45);
+		btnCercaRistoranti.setBounds(476, 445, 232, 45);
 		stilePulsante(btnCercaRistoranti,VERDE);
 		add(btnCercaRistoranti);
 		
@@ -94,6 +94,12 @@ public class SchermataOspite extends PannelloStile{
 		// Dal menu iniziale arrivano null e i campi restano vuoti.
 		nazione.setText(ospiteNazione);
 		citta.setText(ospiteCitta);
+		
+		JLabel lblICampiContrassegnati = new JLabel("i campi contrassegnati da (*) sono obbligatori.");
+		lblICampiContrassegnati.setHorizontalAlignment(SwingConstants.CENTER);
+		lblICampiContrassegnati.setBounds(303, 577, 578, 30);
+		stileScritta(lblICampiContrassegnati);
+		add(lblICampiContrassegnati);
 
 	}
 }
