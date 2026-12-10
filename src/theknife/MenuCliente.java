@@ -1,8 +1,6 @@
 package theknife;
 
-import javax.swing.JPanel;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
@@ -10,8 +8,10 @@ import java.awt.event.ActionEvent;
 
 public class MenuCliente extends PannelloStile {
 
-	
+	private static final long serialVersionUID = 1L;
+
 	public MenuCliente(FinestraPrincipale finestra) {
+		
 		setLayout(null);
 		
 		JLabel lblMenuCliente = new JLabel("MENÙ CLIENTE");
@@ -21,11 +21,21 @@ public class MenuCliente extends PannelloStile {
 		add(lblMenuCliente);
 		
 		JButton btnRistorantiVicini = new JButton("Ristoranti vicini a me");
+		btnRistorantiVicini.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataRistorantiVicini(finestra));
+			}
+		});
 		btnRistorantiVicini.setBounds(476, 173, 232, 45);
 		stilePulsante(btnRistorantiVicini,VERDE);
 		add(btnRistorantiVicini);
 		
 		JButton btnCercaRistoranti = new JButton("Cerca ristoranti");
+		btnCercaRistoranti.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataRicerca(finestra));
+			}
+		});
 		btnCercaRistoranti.setBounds(476, 256, 232, 45);
 		stilePulsante(btnCercaRistoranti,VERDE);
 		add(btnCercaRistoranti);
@@ -34,8 +44,6 @@ public class MenuCliente extends PannelloStile {
 		btnIMieiPreferiti.setBounds(476, 343, 232, 45);
 		stilePulsante(btnIMieiPreferiti,VERDE);
 		add(btnIMieiPreferiti);
-		
-		
 		
 		
 		JButton btnLeMieRecensioni = new JButton("Le mie recensioni");
@@ -47,8 +55,6 @@ public class MenuCliente extends PannelloStile {
 		btnLeMieRecensioni.setBounds(476, 430, 232, 45);
 		stilePulsante(btnLeMieRecensioni,VERDE);
 		add(btnLeMieRecensioni);
-		
-		
 		
 		
 		JButton btnEsci = new JButton("Esci");
@@ -73,6 +79,4 @@ public class MenuCliente extends PannelloStile {
 		add(btnEliminaAccount);
 
 	}
-
-
 }
