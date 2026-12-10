@@ -47,6 +47,8 @@ public interface TheKnifeService extends Remote {
     Ristorante visualizzaRistorante(int id) throws RemoteException;
 
     boolean aggiungiRistorante(Ristorante ristorante) throws RemoteException;
+    
+    List<String> getCucine() throws RemoteException;
 
     boolean eliminaRistorante(int id, String proprietario) throws RemoteException;
 
