@@ -14,7 +14,7 @@ public class SchermataOspite extends PannelloStile{
 	private JTextField citta;
 
 
-	public SchermataOspite(FinestraPrincipale finestra) {
+	public SchermataOspite(FinestraPrincipale finestra, String ospiteNazione, String ospiteCitta) {
 		setLayout(null);
 		
 		JLabel lblEsploraComeOspite = new JLabel("ESPLORA COME OSPITE");
@@ -90,7 +90,10 @@ public class SchermataOspite extends PannelloStile{
 		stileCampo(citta);
 		add(citta);
 		
-		
+		// Se l'ospite torna indietro da una ricerca, rimette il luogo che aveva scritto.
+		// Dal menu iniziale arrivano null e i campi restano vuoti.
+		nazione.setText(ospiteNazione);
+		citta.setText(ospiteCitta);
 
 	}
 }

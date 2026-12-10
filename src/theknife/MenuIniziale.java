@@ -52,7 +52,7 @@ public class MenuIniziale extends PannelloStile {
 		JButton btnOspite = new JButton("Continua come ospite");
 		btnOspite.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				finestra.mostra(new SchermataOspite(finestra));
+				finestra.mostra(new SchermataOspite(finestra,null,null));
 			}
 		});
 		btnOspite.setBounds(477, 319, 232, 45);

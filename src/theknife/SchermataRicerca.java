@@ -140,7 +140,7 @@ public class SchermataRicerca extends PannelloStile {
 				Utente u = finestra.getUtente();
 				if (u == null) {
 					// Ospite: torna al menu iniziale.
-					finestra.mostra(new MenuIniziale(finestra));
+					finestra.mostra(new SchermataOspite(finestra, ospiteNazione, ospiteCitta));
 				} else if (u.getRuolo().equals("ristoratore")) {
 					finestra.mostra(new MenuRistoratore(finestra));
 				} else {

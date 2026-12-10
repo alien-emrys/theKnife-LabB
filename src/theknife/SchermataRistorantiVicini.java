@@ -86,7 +86,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		btnIndietro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (finestra.getUtente() == null) {
-					finestra.mostra(new SchermataOspite(finestra));
+					finestra.mostra(new SchermataOspite(finestra, nazione, citta));
 				} else {
 					// Utente loggato: torna al suo menu.
 					finestra.mostra(new MenuCliente(finestra));
