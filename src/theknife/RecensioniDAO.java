@@ -222,6 +222,61 @@ public class RecensioniDAO {
             throw e;
         }
     }
+    
+    
+    
+    /**
+     * Modifica il testo e il numero di stelle di una recensione già esistente
+     * Se il contenuto della recensione viene modificato,
+     * l'eventuale risposta del ristoratore viene eliminata.
+     */
+    public static boolean modifica(Recensione recensione)
+            throws SQLException {
+
+        //controlliamo che l'oggetto ricevuto esista
+        if (recensione == null || recensione.getCliente() == null) {
+            return false;
+        }
+
+        //controlliamo che il numero di stelle sia compreso tra 1 e 5
+        if (recensione.getStelle() < 1
+                || recensione.getStelle() > 5) {
+            return false;
+        }
+
+        //controlliamo che il testo non è null, non superi i 250 caratteri
+        if (recensione.getTesto() != null
+                && recensione.getTesto().length() > 250) {
+            return false;
+        }
+
+        String sql = "UPDATE recensioni "
+                   + "SET stelle = ?, testo = ?, "
+                   + "risposta = CASE "
+                   + "WHEN stelle IS DISTINCT FROM ? "
+                   + "OR testo IS DISTINCT FROM ? "
+                   + "THEN NULL ELSE risposta END "
+                   + "WHERE cliente = ? AND ristorante = ?";
+
+        //apriamo la connessione e prepariamo la query
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+
+            ps.setInt(1, recensione.getStelle());
+            ps.setString(2, recensione.getTesto());
+
+            //confrontiamo i nuovi valori con quelli già presenti nel database
+            ps.setInt(3, recensione.getStelle());
+            ps.setString(4, recensione.getTesto());
+
+            ps.setString(5, recensione.getCliente().toLowerCase(Locale.ROOT));
+            ps.setInt(6, recensione.getIdRistorante());
+
+            return ps.executeUpdate() > 0;
+            //se la recensione esiste, viene aggiornata e restituiamo true
+            //se non esiste, nessuna riga viene aggiornata e restituiamo false
+        }
+    }
 
 
     /**

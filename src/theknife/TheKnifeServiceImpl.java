@@ -57,26 +57,54 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 
 	@Override
 	public List<Recensione> visualizzaRecensioni(int idRistorante) throws RemoteException {
-		// TODO Auto-generated method stub
-		return null;
+		    try {
+		        return RecensioniDAO.perRistorante(idRistorante);    //Richiama il metodo del DAO e ne restituisce il risultato
+		    } catch (SQLException e) {      //intercetta un eventuale errore del database
+		        throw new RemoteException(
+		                "Errore nella visualizzazione delle recensioni", e);
+		    }
 	}
 
 	@Override
 	public List<Recensione> recensioniCliente(String cliente) throws RemoteException {
-		// TODO Auto-generated method stub
-		return null;
+		try {
+	        return RecensioniDAO.perCliente(cliente);
+	    } catch (SQLException e) {
+	        throw new RemoteException(
+	                "Errore nel recupero delle recensioni del cliente", e);
+	    }
 	}
 
 	@Override
 	public boolean aggiungiRecensione(Recensione recensione) throws RemoteException {
-		// TODO Auto-generated method stub
-		return false;
+		try {
+	        return RecensioniDAO.aggiungi(recensione);
+	    } catch (SQLException e) {
+	        throw new RemoteException(
+	                "Errore nell'inserimento della recensione", e);
+	    }
 	}
+	
+
+	@Override
+	public boolean modificaRecensione(Recensione recensione) throws RemoteException {
+		try {
+			return RecensioniDAO.modifica(recensione);
+		} catch (SQLException e) {
+			throw new RemoteException("Errore del database: " + e.getMessage());
+		}
+	}
+
+	
 
 	@Override
 	public boolean eliminaRecensione(String cliente, int idRistorante) throws RemoteException {
-		// TODO Auto-generated method stub
-		return false;
+		try {
+	        return RecensioniDAO.elimina(cliente, idRistorante);
+	    } catch (SQLException e) {
+	        throw new RemoteException(
+	                "Errore nell'eliminazione della recensione", e);
+	    }
 	}
 
 	@Override
@@ -172,14 +200,24 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	@Override
 	public boolean rispostaRecensioni(String proprietario, String cliente, int idRistorante, String testo)
 			throws RemoteException {
-		// TODO Auto-generated method stub
-		return false;
+		try {
+	        return RecensioniDAO.rispondi(
+	                proprietario, cliente, idRistorante, testo);
+	    } catch (SQLException e) {
+	        throw new RemoteException(
+	                "Errore nell'inserimento della risposta", e);
+	    }
 	}
 
 	@Override
 	public boolean eliminaRisposta(String proprietario, String cliente, int idRistorante) throws RemoteException {
-		// TODO Auto-generated method stub
-		return false;
+		try {
+	        return RecensioniDAO.eliminaRisposta(
+	                proprietario, cliente, idRistorante);
+	    } catch (SQLException e) {
+	        throw new RemoteException(
+	                "Errore nell'eliminazione della risposta", e);
+	    }
 	}
 
 }
