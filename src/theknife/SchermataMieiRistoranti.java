@@ -60,7 +60,7 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		add(btnIndietro);
 
 		JButton btnRiepilogo = new JButton("MOSTRA DETTAGLI");
-		btnRiepilogo.setBounds(499, 662, 185, 43);
+		btnRiepilogo.setBounds(357, 661, 185, 43);
 		stilePulsante(btnRiepilogo, VERDE);
 		btnRiepilogo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -78,6 +78,22 @@ public class SchermataMieiRistoranti extends PannelloStile {
 			}
 		});
 		add(btnElimina);
+		
+		JButton btnRecensioni = new JButton("RECENSIONI");
+		btnRecensioni.setBounds(637, 661, 185, 43);
+		stilePulsante(btnRecensioni, VERDE);
+		btnRecensioni.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				// ristoranteSelezionato avvisa da solo se non è selezionato niente.
+				Ristorante r = ristoranteSelezionato(finestra);
+				if (r == null) {
+					return;
+				}
+				// Il ristoratore è il proprietario: nelle recensioni vedrà anche "Rispondi".
+				finestra.mostra(new SchermataRecensioni(finestra, r, SchermataMieiRistoranti.this));
+			}
+		});
+		add(btnRecensioni);
 	}
 
 	/** Chiede al server i ristoranti del ristoratore loggato e riempie la tabella. */

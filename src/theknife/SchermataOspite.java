@@ -75,7 +75,7 @@ public class SchermataOspite extends PannelloStile{
 			}
 		});
 		btnAnnulla.setBounds(91, 658, 185, 43);
-		stilePulsante(btnAnnulla,ARANCIONE);
+		stilePulsante(btnAnnulla,VERDE);
 		add(btnAnnulla);
 		
 		nazione = new JTextField();

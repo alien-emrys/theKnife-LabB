@@ -97,7 +97,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		add(btnIndietro);
 
 		JButton btnDettagli = new JButton("DETTAGLI");
-		btnDettagli.setBounds(918, 661, 185, 43);
+		btnDettagli.setBounds(499, 661, 185, 43);
 		stilePulsante(btnDettagli, VERDE);
 		btnDettagli.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -105,6 +105,25 @@ public class SchermataRistorantiVicini extends PannelloStile {
 			}
 		});
 		add(btnDettagli);
+		
+		JButton btnRecensioni = new JButton("RECENSIONI");
+		// Al centro, tra INDIETRO e DETTAGLI: (1184 - 185) / 2 = 499.
+		btnRecensioni.setBounds(918, 661, 185, 43);
+		stilePulsante(btnRecensioni, VERDE);
+		btnRecensioni.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int riga = tabella.getSelectedRow();
+				if (riga < 0) {
+					JOptionPane.showMessageDialog(finestra, "Seleziona prima un ristorante dalla tabella.");
+					return;
+				}
+				// Il terzo parametro è questa schermata: con "Indietro" si torna qui
+				// e la tabella ha ancora i risultati di prima.
+				finestra.mostra(new SchermataRecensioni(finestra, risultati.get(riga),
+						SchermataRistorantiVicini.this));
+			}
+		});
+		add(btnRecensioni);
 
 		// Appena si apre la schermata parte subito la ricerca nel luogo di partenza.
 		cerca(finestra);
@@ -172,5 +191,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
 					"Errore", JOptionPane.ERROR_MESSAGE);
 		}
+		
 	}
+	
 }

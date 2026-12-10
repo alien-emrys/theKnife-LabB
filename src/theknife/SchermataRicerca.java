@@ -156,7 +156,7 @@ public class SchermataRicerca extends PannelloStile {
 		Utente u = finestra.getUtente();
 		if (u != null && u.getRuolo().equals("cliente")) {
 			JButton btnPreferito = new JButton("PREFERITO");
-			btnPreferito.setBounds(497, 661, 185, 43);
+			btnPreferito.setBounds(357, 661, 185, 43);
 			stilePulsante(btnPreferito, ARANCIONE);
 			btnPreferito.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
@@ -175,6 +175,24 @@ public class SchermataRicerca extends PannelloStile {
 			}
 		});
 		add(btnDettagli);
+		
+		JButton btnRecensioni = new JButton("RECENSIONI");
+		btnRecensioni.setBounds(637, 661, 185, 43);
+		stilePulsante(btnRecensioni, VERDE);
+		btnRecensioni.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int riga = tabella.getSelectedRow();
+				if (riga < 0) {
+					JOptionPane.showMessageDialog(finestra, "Seleziona prima un ristorante dalla tabella.");
+					return;
+				}
+				// Il terzo parametro è questa schermata: con "Indietro" si torna qui
+				// e la tabella ha ancora i risultati della ricerca.
+				finestra.mostra(new SchermataRecensioni(finestra, risultati.get(riga),
+						SchermataRicerca.this));
+			}
+		});
+		add(btnRecensioni);
 	}
 
 	/** Crea etichetta + campo di testo e restituisce il campo (evita ripetizioni). */

@@ -236,6 +236,13 @@ public class SchermataRegistrazione extends PannelloStile {
 				JOptionPane.showMessageDialog(finestra, "La data di nascita non è valida.");
 				return;
 			}
+			// La data di nascita può essere al massimo quella di ieri:
+			// non sono ammesse né la data di oggi né date nel futuro.
+			LocalDate ieri = LocalDate.now().minusDays(1);
+			if (dataNascita.isAfter(ieri)) {
+				JOptionPane.showMessageDialog(finestra, "La data di nascita inserita non è valida");
+				return;
+			}
 		}
 		
 		// 5. Mette i dati in un oggetto Utente e lo manda al server.
