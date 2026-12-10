@@ -1,6 +1,8 @@
 package theknife;
 
 import javax.swing.*;
+
+import java.awt.Font;
 import java.awt.event.*;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
@@ -21,21 +23,21 @@ public class SchermataNuovoRistorante extends PannelloStile {
 
 		JLabel titolo = new JLabel("NUOVO RISTORANTE");
 		titolo.setHorizontalAlignment(SwingConstants.CENTER);
-		titolo.setBounds(421, 54, 341, 52);
+		titolo.setBounds(0, 54, 1184, 52);
 		stileTitolo(titolo, ARANCIONE);
 		add(titolo);
 
 		// --- Colonna sinistra: dati testuali ---
-		campoNome = aggiungiRiga("nome*", 186, 160, 292, 160, 224);
-		campoNazione = aggiungiRiga("nazione*", 186, 220, 292, 220, 224);
-		campoCitta = aggiungiRiga("città*", 186, 280, 292, 280, 224);
-		campoIndirizzo = aggiungiRiga("indirizzo*", 186, 340, 292, 340, 224);
-		campoLatitudine = aggiungiRiga("latitudine*", 186, 400, 292, 400, 224);
-		campoLongitudine = aggiungiRiga("longitudine*", 186, 460, 292, 460, 224);
+		campoNome = aggiungiRiga("nome*", 176, 160, 292, 160, 224);
+		campoNazione = aggiungiRiga("nazione*", 176, 220, 292, 220, 224);
+		campoCitta = aggiungiRiga("città*", 176, 280, 292, 280, 224);
+		campoIndirizzo = aggiungiRiga("indirizzo*", 176, 340, 292, 340, 224);
+		campoLatitudine = aggiungiRiga("latitudine*", 176, 400, 292, 400, 224);
+		campoLongitudine = aggiungiRiga("longitudine*", 176, 460, 292, 460, 224);
 
 		// --- Colonna destra: fascia, servizi, cucine ---
 		JLabel lblFascia = new JLabel("fascia di prezzo*");
-		lblFascia.setBounds(607, 160, 135, 35);
+		lblFascia.setBounds(600, 160, 145, 35);
 		stileScritta(lblFascia);
 		add(lblFascia);
 
@@ -45,10 +47,14 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		add(comboFascia);
 
 		checkDelivery = new JCheckBox("servizio delivery");
+		checkDelivery.setOpaque(false);
+		checkDelivery.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		checkDelivery.setBounds(749, 215, 224, 30);
 		add(checkDelivery);
 
 		checkPrenotazione = new JCheckBox("prenotazione online");
+		checkPrenotazione.setOpaque(false);
+		checkPrenotazione.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		checkPrenotazione.setBounds(749, 250, 224, 30);
 		add(checkPrenotazione);
 
@@ -103,7 +109,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	/** Crea etichetta + campo di testo e restituisce il campo (evita ripetizioni). */
 	private JTextField aggiungiRiga(String testo, int xL, int yL, int xC, int yC, int larghezza) {
 		JLabel etichetta = new JLabel(testo);
-		etichetta.setBounds(xL, yL, 99, 35);
+		etichetta.setBounds(xL, yL, 110, 35);
 		stileScritta(etichetta);
 		add(etichetta);
 		JTextField campo = new JTextField();

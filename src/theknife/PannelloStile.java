@@ -27,6 +27,16 @@ public class PannelloStile extends JPanel {
             g.drawImage(SFONDO, 0, 0, getWidth(), getHeight(), this);
         }
     }
+    
+	 // Mostra un pop-up con il testo centrato e senza icona.
+	 // Per andare a capo si scrive \n come al solito.
+	 protected static void messaggioBenvenuto(FinestraPrincipale finestra, String titolo, String testo) {
+	 	// Java sa centrare più righe solo se il testo è scritto in HTML:
+	 	// <div style='text-align:center;'> centra le righe, <br> va a capo al posto di \n.
+	 	JLabel scritta = new JLabel("<html><div style='text-align:center;'>"
+	 			+ testo.replace("\n", "<br>") + "</div></html>", SwingConstants.CENTER);
+	 	JOptionPane.showMessageDialog(finestra, scritta, titolo, JOptionPane.PLAIN_MESSAGE);
+	 }
 
 	 // Stile del titolo della schermata (per esempio "REGISTRAZIONE"):
 	 // grande, in grassetto e centrato.

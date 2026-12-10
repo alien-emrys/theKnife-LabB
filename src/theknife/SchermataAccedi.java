@@ -87,7 +87,7 @@ public class SchermataAccedi extends PannelloStile {
 			Utente utente = finestra.getServer().login(testoUsername, testoPassword);
 			
 			if(utente!=null) {
-				JOptionPane.showMessageDialog(finestra, "Accesso completato!\nBentornato "+utente.getUsername()+"!");
+				messaggioBenvenuto(finestra, "ACCESSO", "Accesso completato!\nBentornato " + utente.getUsername() + "!");
 				// Salva l'utente collegato nella finestra:
 				// da qui in poi tutte le schermate lo leggono con finestra.getUtente().
 				finestra.setUtente(utente);

@@ -252,7 +252,7 @@ public class SchermataRegistrazione extends PannelloStile {
 		try {
 			boolean registrato = finestra.getServer().registrazione(utente, testoPassword);
 			if (registrato) {
-				JOptionPane.showMessageDialog(finestra, "Registrazione completata!\nBenvenuto "+utente.getUsername()+"!");
+				messaggioBenvenuto(finestra, "REGISTRAZIONE", "Registrazione completata!\nBentornato " + utente.getUsername() + "!");
 				finestra.mostra(new MenuIniziale(finestra));
 			} else {
 				// false vuol dire che esiste già un utente con questo username.
