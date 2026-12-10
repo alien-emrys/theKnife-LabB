@@ -2,7 +2,6 @@ package theknife;
 
 import javax.swing.*;
 import javax.swing.border.*;
-import java.awt.*;
 import java.awt.event.*;
 
 
@@ -29,7 +28,6 @@ public class MenuIniziale extends PannelloStile {
 		JButton btnRegistrati = new JButton("Registrati");
 		btnRegistrati.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
 				 finestra.mostra(new SchermataRegistrazione(finestra));
 			}
 		});
