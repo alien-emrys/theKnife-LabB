@@ -22,6 +22,7 @@ public class MenuRistoratore extends PannelloStile {
 		JButton btnAggiungiUnRistorante = new JButton("Aggiungi un ristorante");
 		btnAggiungiUnRistorante.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataNuovoRistorante(finestra));
 			}
 		});
 		btnAggiungiUnRistorante.setBounds(476, 241, 232, 45);
@@ -29,6 +30,11 @@ public class MenuRistoratore extends PannelloStile {
 		add(btnAggiungiUnRistorante);
 		
 		JButton btnIMieiRistoranti = new JButton("I miei ristoranti");
+		btnIMieiRistoranti.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataMieiRistoranti(finestra));
+			}
+		});
 		btnIMieiRistoranti.setBounds(476, 334, 232, 45);
 		stilePulsante(btnIMieiRistoranti,VERDE);
 		add(btnIMieiRistoranti);
@@ -53,7 +59,6 @@ public class MenuRistoratore extends PannelloStile {
 		});
 		stilePulsante(btnEliminaAccount, ARANCIONE);
 		add(btnEliminaAccount);
-
 	}
 
 }
