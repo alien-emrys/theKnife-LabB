@@ -16,8 +16,8 @@ import java.util.List;
 public class SchermataRistorantiVicini extends PannelloStile {
 
 	private static final long serialVersionUID = 1L;
-
-	private JTextField campoNazione, campoCitta;
+	// Il luogo in cui cercare, deciso nel costruttore.
+	private String nazione, citta;
 	private JTable tabella;
 	private DefaultTableModel modelloTabella;
 	private JLabel lblEsito;
@@ -26,7 +26,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 	// serve per sapere quale ristorante e' stato selezionato.
 	private List<Ristorante> risultati = new ArrayList<>();
 
-	public SchermataRistorantiVicini(FinestraPrincipale finestra, String lblNazione, String lblCitta) {
+	public SchermataRistorantiVicini(FinestraPrincipale finestra, String ospiteNazione, String ospiteCitta) {
 		setLayout(null);
 
 		JLabel titolo = new JLabel("RISTORANTI VICINI A TE");
@@ -35,28 +35,22 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		stileTitolo(titolo, ARANCIONE);
 		add(titolo);
 
-		// --- Riga del luogo: nazione, città e pulsante CERCA ---
-		campoNazione = aggiungiRiga("nazione*", 76, 120, 180, 120, 224);
-		campoCitta = aggiungiRiga("città*", 440, 120, 530, 120, 224);
-
-		// Luogo di partenza: domicilio dell'utente o luogo dell'ospite.
+		// Luogo: domicilio dell'utente collegato oppure luogo indicato dall'ospite.
+		// In minuscolo, come i dati salvati nel database.
 		if (finestra.getUtente() != null) {
-			campoNazione.setText(finestra.getUtente().getNazione());
-			campoCitta.setText(finestra.getUtente().getCitta());
+			nazione = finestra.getUtente().getNazione().trim().toLowerCase();
+			citta = finestra.getUtente().getCitta().trim().toLowerCase();
 		} else {
-			campoNazione.setText(lblNazione);
-			campoCitta.setText(lblCitta);
+			nazione = ospiteNazione.trim().toLowerCase();
+			citta = ospiteCitta.trim().toLowerCase();
 		}
 
-		JButton btnCerca = new JButton("CERCA");
-		btnCerca.setBounds(918, 116, 185, 43);
-		stilePulsante(btnCerca, ARANCIONE);
-		btnCerca.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				cerca(finestra);
-			}
-		});
-		add(btnCerca);
+		// Al posto dei campi, una scritta che dice in quale luogo si sta cercando.
+		JLabel lblLuogo = new JLabel("luogo: " + citta + ", " + nazione);
+		lblLuogo.setHorizontalAlignment(SwingConstants.CENTER);
+		lblLuogo.setBounds(303, 120, 578, 35);
+		stileScritta(lblLuogo);
+		add(lblLuogo);
 
 		// --- Tabella dei risultati ---
 		// Le celle non sono modificabili: la tabella serve solo a leggere.
@@ -92,8 +86,7 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		btnIndietro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (finestra.getUtente() == null) {
-					// Ospite: torna al menu iniziale (login / registrazione / ospite).
-					finestra.mostra(new MenuIniziale(finestra));
+					finestra.mostra(new SchermataOspite(finestra));
 				} else {
 					// Utente loggato: torna al suo menu.
 					finestra.mostra(new MenuCliente(finestra));
@@ -116,32 +109,8 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		cerca(finestra);
 	}
 
-	/** Crea etichetta + campo di testo e restituisce il campo (evita ripetizioni). */
-	private JTextField aggiungiRiga(String testo, int xL, int yL, int xC, int yC, int larghezza) {
-		JLabel etichetta = new JLabel(testo);
-		etichetta.setBounds(xL, yL, 99, 35);
-		stileScritta(etichetta);
-		add(etichetta);
-		JTextField campo = new JTextField();
-		campo.setColumns(10);
-		campo.setBounds(xC, yC, larghezza, 35);
-		stileCampo(campo);
-		add(campo);
-		return campo;
-	}
-
 	// Chiede al server i ristoranti del luogo scritto nei campi e riempie la tabella.
 	private void cerca(FinestraPrincipale finestra) {
-
-		// 1. Legge i campi. In minuscolo, come i dati salvati nel database.
-		String nazione = campoNazione.getText().trim().toLowerCase();
-		String citta = campoCitta.getText().trim().toLowerCase();
-
-		// 2. Il luogo è obbligatorio (lo richiede anche il server).
-		if (nazione.isEmpty() || citta.isEmpty()) {
-			JOptionPane.showMessageDialog(finestra, "Inserisci nazione e città.");
-			return;
-		}
 
 		// 3. Chiamata al server (RMI).
 		try {
