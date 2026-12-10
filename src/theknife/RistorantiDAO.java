@@ -354,4 +354,22 @@ public class RistorantiDAO {
 		r.setProprietario(result.getString("proprietario"));
 		return r;
 	}
+	
+	/*
+	 * Elenco di tutti i tipi di cucina presenti nel database, in ordine alfabetico
+	 */
+	public static List<String> getCucine() throws SQLException {
+	    List<String> cucine = new ArrayList<>();
+	    String sql = "SELECT nome FROM Cucine ORDER BY nome";
+
+	    try (Connection connection = DatabaseConnection.getConnection();
+	         PreparedStatement ps = connection.prepareStatement(sql);
+	         ResultSet rs = ps.executeQuery()) {
+
+	        while (rs.next()) {
+	            cucine.add(rs.getString("nome"));
+	        }
+	    }
+	    return cucine;
+	}
 }
