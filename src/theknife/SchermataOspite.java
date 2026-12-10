@@ -28,6 +28,7 @@ public class SchermataOspite extends PannelloStile{
 		JButton btnRistorantiVicini = new JButton("Ristoranti vicini a me");
 		btnRistorantiVicini.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataRistorantiVicini(finestra));
 			}
 		});
 		btnRistorantiVicini.setBounds(476, 310, 232, 45);
@@ -37,6 +38,7 @@ public class SchermataOspite extends PannelloStile{
 		JButton btnCercaRistoranti = new JButton("Cerca ristoranti");
 		btnCercaRistoranti.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataRicerca(finestra));
 			}
 		});
 		btnCercaRistoranti.setBounds(476, 416, 232, 45);
