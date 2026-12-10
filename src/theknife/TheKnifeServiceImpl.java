@@ -169,6 +169,15 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 			throw new RemoteException("Errore nel database: " + e.getMessage());
 		}
 	}
+	
+	@Override
+	public List<String> getCucine() throws RemoteException {
+	    try {
+	        return RistorantiDAO.getCucine();
+	    } catch (SQLException e) {
+	        throw new RemoteException("Errore nel database: " + e.getMessage());
+	    }
+	}
 
 	@Override
 	public boolean eliminaRistorante(int id, String proprietario) throws RemoteException {
