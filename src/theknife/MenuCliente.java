@@ -43,6 +43,11 @@ public class MenuCliente extends PannelloStile {
 		JButton btnIMieiPreferiti = new JButton("I miei preferiti");
 		btnIMieiPreferiti.setBounds(476, 343, 232, 45);
 		stilePulsante(btnIMieiPreferiti,VERDE);
+		btnIMieiPreferiti.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				finestra.mostra(new SchermataPreferiti(finestra));
+			}
+		});
 		add(btnIMieiPreferiti);
 		
 		

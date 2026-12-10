@@ -153,9 +153,10 @@ public class SchermataRecensioni extends PannelloStile {
 
             for (Recensione recensione : recensioni) {
 
-                //solo il proprietario visualizza lo username del cliente
-                String cliente = proprietario
-                        ? recensione.getCliente() : "Anonimo";
+            	// L'ospite vede le recensioni in forma anonima
+            	// chi ha fatto l'accesso vede chi le ha scritte.
+            	String cliente = (finestra.getUtente() != null)
+            	        ? recensione.getCliente() : "Anonimo";
 
                 modello.addRow(new Object[] {
                         cliente,
