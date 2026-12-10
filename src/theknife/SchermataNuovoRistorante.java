@@ -1,0 +1,191 @@
+package theknife;
+
+import javax.swing.*;
+import java.awt.event.*;
+import java.rmi.RemoteException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class SchermataNuovoRistorante extends PannelloStile {
+
+	private static final long serialVersionUID = 1L;
+	
+	private JTextField campoNome, campoNazione, campoCitta, campoIndirizzo;
+	private JTextField campoLatitudine, campoLongitudine;
+	private JComboBox<String> comboFascia;
+	private JCheckBox checkDelivery, checkPrenotazione;
+	private JList<String> listaCucine;
+
+	public SchermataNuovoRistorante(FinestraPrincipale finestra) {
+		setLayout(null);
+
+		JLabel titolo = new JLabel("NUOVO RISTORANTE");
+		titolo.setHorizontalAlignment(SwingConstants.CENTER);
+		titolo.setBounds(421, 54, 341, 52);
+		stileTitolo(titolo, ARANCIONE);
+		add(titolo);
+
+		// --- Colonna sinistra: dati testuali ---
+		campoNome = aggiungiRiga("nome*", 186, 160, 292, 160, 224);
+		campoNazione = aggiungiRiga("nazione*", 186, 220, 292, 220, 224);
+		campoCitta = aggiungiRiga("città*", 186, 280, 292, 280, 224);
+		campoIndirizzo = aggiungiRiga("indirizzo*", 186, 340, 292, 340, 224);
+		campoLatitudine = aggiungiRiga("latitudine*", 186, 400, 292, 400, 224);
+		campoLongitudine = aggiungiRiga("longitudine*", 186, 460, 292, 460, 224);
+
+		// --- Colonna destra: fascia, servizi, cucine ---
+		JLabel lblFascia = new JLabel("fascia di prezzo*");
+		lblFascia.setBounds(607, 160, 135, 35);
+		stileScritta(lblFascia);
+		add(lblFascia);
+
+		comboFascia = new JComboBox<>(new String[] {"€", "€€", "€€€", "€€€€"});
+		comboFascia.setBounds(749, 160, 224, 35);
+		stileTendina(comboFascia);
+		add(comboFascia);
+
+		checkDelivery = new JCheckBox("servizio delivery");
+		checkDelivery.setBounds(749, 215, 224, 30);
+		add(checkDelivery);
+
+		checkPrenotazione = new JCheckBox("prenotazione online");
+		checkPrenotazione.setBounds(749, 250, 224, 30);
+		add(checkPrenotazione);
+
+		JLabel lblCucine = new JLabel("cucine* (CTRL+clic per più di una)");
+		lblCucine.setBounds(607, 295, 366, 30);
+		stileScritta(lblCucine);
+		add(lblCucine);
+
+		// Le cucine vengono dal database: le chiediamo al server.
+		DefaultListModel<String> modello = new DefaultListModel<>();
+		try {
+			for (String c : finestra.getServer().getCucine()) modello.addElement(c);
+		} catch (RemoteException ex) {
+			JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
+					"Errore", JOptionPane.ERROR_MESSAGE);
+		}
+		listaCucine = new JList<>(modello);
+		listaCucine.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+		JScrollPane scroll = new JScrollPane(listaCucine);
+		scroll.setBounds(749, 330, 224, 190);
+		add(scroll);
+
+		JLabel lblObbligatori = new JLabel("i campi contrassegnati da (*) sono obbligatori.");
+		lblObbligatori.setHorizontalAlignment(SwingConstants.CENTER);
+		lblObbligatori.setBounds(303, 594, 578, 30);
+		stileScritta(lblObbligatori);
+		add(lblObbligatori);
+
+		// --- Pulsanti ---
+		JButton btnAnnulla = new JButton("ANNULLA");
+		btnAnnulla.setBounds(76, 661, 185, 43);
+		stilePulsante(btnAnnulla, VERDE);
+		btnAnnulla.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				// ADATTA: la schermata a cui tornare (es. il menu del ristoratore)
+				warningAnnulla(finestra, new MenuRistoratore(finestra), "i dati inseriti andranno persi.");
+			}
+		});
+		add(btnAnnulla);
+
+		JButton btnConferma = new JButton("CONFERMA");
+		btnConferma.setBounds(918, 661, 185, 43);
+		stilePulsante(btnConferma, ARANCIONE);
+		btnConferma.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				registra(finestra);
+			}
+		});
+		add(btnConferma);
+	}
+
+	/** Crea etichetta + campo di testo e restituisce il campo (evita ripetizioni). */
+	private JTextField aggiungiRiga(String testo, int xL, int yL, int xC, int yC, int larghezza) {
+		JLabel etichetta = new JLabel(testo);
+		etichetta.setBounds(xL, yL, 99, 35);
+		stileScritta(etichetta);
+		add(etichetta);
+		JTextField campo = new JTextField();
+		campo.setColumns(10);
+		campo.setBounds(xC, yC, larghezza, 35);
+		stileCampo(campo);
+		add(campo);
+		return campo;
+	}
+
+	private void registra(FinestraPrincipale finestra) {
+
+		// 1. Legge i campi. I testi vanno in minuscolo come i dati di dati.sql,
+		//    altrimenti la ricerca per città troverebbe "milano" ma non "Milano".
+		String nome = campoNome.getText().trim().toLowerCase();
+		String nazione = campoNazione.getText().trim().toLowerCase();
+		String citta = campoCitta.getText().trim().toLowerCase();
+		String indirizzo = campoIndirizzo.getText().trim().toLowerCase();
+		String testoLat = campoLatitudine.getText().trim().replace(',', '.');
+		String testoLon = campoLongitudine.getText().trim().replace(',', '.');
+		List<String> cucine = new ArrayList<>(listaCucine.getSelectedValuesList());
+
+		// 2. Campi obbligatori.
+		if (nome.isEmpty() || nazione.isEmpty() || citta.isEmpty() || indirizzo.isEmpty()
+				|| testoLat.isEmpty() || testoLon.isEmpty()) {
+			JOptionPane.showMessageDialog(finestra, "Compila tutti i campi obbligatori (*).");
+			return;
+		}
+		if (cucine.isEmpty()) {
+			JOptionPane.showMessageDialog(finestra, "Seleziona almeno un tipo di cucina.");
+			return;
+		}
+
+		// 3. Coordinate: devono essere numeri e rientrare nei limiti accettati dal DB.
+		double lat, lon;
+		try {
+			lat = Double.parseDouble(testoLat);
+			lon = Double.parseDouble(testoLon);
+		} catch (NumberFormatException ex) {
+			JOptionPane.showMessageDialog(finestra, "Latitudine e longitudine devono essere numeri (es. 45.4642).");
+			return;
+		}
+		if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+			JOptionPane.showMessageDialog(finestra,
+					"Latitudine tra -90 e 90, longitudine tra -180 e 180.");
+			return;
+		}
+
+		// 4. Fascia: la posizione scelta nel menu (0..3) + 1 dà 1..4.
+		int fascia = comboFascia.getSelectedIndex() + 1;
+
+		// 5. Crea l'oggetto e lo manda al server.
+//	    Il proprietario è l'utente loggato; l'id non si imposta (lo genera il database).
+	try {
+		// ADATTA: come ottenete l'utente loggato dalla finestra
+		String proprietario = finestra.getUtente().getUsername();
+
+		Ristorante r = new Ristorante();
+		r.setNome(nome);
+		r.setNazione(nazione);
+		r.setCitta(citta);
+		r.setIndirizzo(indirizzo);
+		r.setLatitudine(lat);
+		r.setLongitudine(lon);
+		r.setFascia(fascia);
+		r.setDelivery(checkDelivery.isSelected());
+		r.setPrenotazioneOnline(checkPrenotazione.isSelected());
+		r.setProprietario(proprietario);
+		r.setCucine(cucine);
+
+		boolean inserito = finestra.getServer().aggiungiRistorante(r);
+		if (inserito) {
+			JOptionPane.showMessageDialog(finestra, "Ristorante aggiunto!");
+			// ADATTA: schermata del ristoratore
+			finestra.mostra(new MenuRistoratore(finestra));
+		} else {
+			JOptionPane.showMessageDialog(finestra,
+					"Esiste già un ristorante con questo nome e questo indirizzo.");
+		}
+	} catch (RemoteException ex) {
+		JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
+				"Errore", JOptionPane.ERROR_MESSAGE);
+	}
+	}
+}
