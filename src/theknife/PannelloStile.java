@@ -28,6 +28,34 @@ public class PannelloStile extends JPanel {
         }
     }
     
+	 // Controlla che un testo non superi la lunghezza massima della sua colonna nel database.
+	 // Se la supera avvisa l'utente (es. "Lo username può avere al massimo 30 caratteri.")
+	 // e restituisce true; altrimenti restituisce false.
+	 protected static boolean controlloLunghezza(FinestraPrincipale finestra, String campo, String testo, int massimo) {
+		 if (testo.length() > massimo) {
+			 JOptionPane.showMessageDialog(finestra, campo + " può avere al massimo " + massimo + " caratteri.");
+			 return true;
+		 }
+		 return false;
+	 }
+
+	 // Controlla che un testo contenga solo lettere (anche accentate), spazi, apostrofi e trattini,
+	 // per esempio "D'Angelo" o "Maria-Luisa". Con puntoAmmesso a true va bene anche il punto,
+	 // che serve per città e nazioni come "St. Moritz".
+	 // Se il testo contiene altro (numeri, simboli) avvisa l'utente e restituisce true.
+	 protected static boolean controlloSintassi(FinestraPrincipale finestra, String campo, String testo, boolean puntoAmmesso) {
+		 // \p{L} vuol dire "qualsiasi lettera"; il + vuol dire "uno o più di questi caratteri".
+		 String regola = puntoAmmesso ? "[\\p{L} '’\\-.]+" : "[\\p{L} '’\\-]+";
+		 if (!testo.matches(regola)) {
+			 String ammessi = puntoAmmesso
+					 ? "lettere, spazi, apostrofi, trattini e punti"
+					 : "lettere, spazi, apostrofi e trattini";
+			 JOptionPane.showMessageDialog(finestra, campo + " può contenere solo " + ammessi + ".");
+			 return true;
+		 }
+		 return false;
+	 }
+
 	 // Mostra un pop-up con il testo centrato e senza icona.
 	 // Per andare a capo si scrive \n come al solito.
 	 protected static void messaggioBenvenuto(FinestraPrincipale finestra, String titolo, String testo) {

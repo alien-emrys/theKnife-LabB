@@ -49,6 +49,10 @@ public class SchermataOspite extends PannelloStile{
 					JOptionPane.showMessageDialog(finestra, "Inserisci la nazione e la città.");
 					return;
 				}
+				if (controlloSintassi(finestra, "La nazione", nazione.getText().trim(), true)
+						|| controlloSintassi(finestra, "La città", citta.getText().trim(), true)) {
+					return;
+				}
 				finestra.mostra(new SchermataRistorantiVicini(finestra, nazione.getText().trim(), citta.getText().trim()));
 			}
 		});
@@ -61,6 +65,10 @@ public class SchermataOspite extends PannelloStile{
 			public void actionPerformed(ActionEvent e) {
 				if (nazione.getText().trim().isEmpty() || citta.getText().trim().isEmpty()) {
 					JOptionPane.showMessageDialog(finestra, "Inserisci la nazione e la città.");
+					return;
+				}
+				if (controlloSintassi(finestra, "La nazione", nazione.getText().trim(), true)
+						|| controlloSintassi(finestra, "La città", citta.getText().trim(), true)) {
 					return;
 				}
 				finestra.mostra(new SchermataRicerca(finestra, nazione.getText().trim(), citta.getText().trim()));

@@ -137,6 +137,20 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			JOptionPane.showMessageDialog(finestra, "Compila tutti i campi obbligatori (*).");
 			return;
 		}
+
+		// I testi non devono superare la lunghezza delle colonne della tabella RistorantiTheKnife.
+		if (controlloLunghezza(finestra, "Il nome", nome, 100)
+				|| controlloLunghezza(finestra, "La nazione", nazione, 60)
+				|| controlloLunghezza(finestra, "La città", citta, 60)
+				|| controlloLunghezza(finestra, "L'indirizzo", indirizzo, 200)) {
+			return;
+		}
+
+		// Città e nazione non possono contenere numeri o simboli.
+		if (controlloSintassi(finestra, "La nazione", nazione, true)
+				|| controlloSintassi(finestra, "La città", citta, true)) {
+			return;
+		}
 		if (cucine.isEmpty()) {
 			JOptionPane.showMessageDialog(finestra, "Seleziona almeno un tipo di cucina.");
 			return;

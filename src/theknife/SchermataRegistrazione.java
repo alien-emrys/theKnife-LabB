@@ -218,6 +218,30 @@ public class SchermataRegistrazione extends PannelloStile {
 			JOptionPane.showMessageDialog(finestra, "Compila tutti i campi obbligatori (*).");
 			return;
 		}
+
+		// I testi non devono superare la lunghezza delle colonne della tabella Utenti.
+		if (controlloLunghezza(finestra, "Lo username", testoUsername, 30)
+				|| controlloLunghezza(finestra, "Il nome", testoNome, 50)
+				|| controlloLunghezza(finestra, "Il cognome", testoCognome, 50)
+				|| controlloLunghezza(finestra, "L'indirizzo", testoIndirizzo, 100)
+				|| controlloLunghezza(finestra, "La città", testoCitta, 60)
+				|| controlloLunghezza(finestra, "La nazione", testoNazione, 60)) {
+			return;
+		}
+
+		// Lo username non può avere spazi in mezzo (quelli all'inizio e alla fine li ha già tolti trim).
+		if (testoUsername.contains(" ")) {
+			JOptionPane.showMessageDialog(finestra, "Lo username non può contenere spazi.");
+			return;
+		}
+
+		// Nome, cognome, città e nazione non possono contenere numeri o simboli.
+		if (controlloSintassi(finestra, "Il nome", testoNome, false)
+				|| controlloSintassi(finestra, "Il cognome", testoCognome, false)
+				|| controlloSintassi(finestra, "La città", testoCitta, true)
+				|| controlloSintassi(finestra, "La nazione", testoNazione, true)) {
+			return;
+		}
 		
 		// 3. Controlla che le due password siano uguali.
 		if (!testoPassword.equals(testoConferma)) {
