@@ -61,5 +61,4 @@ public class MenuRistoratore extends PannelloStile {
 		stilePulsante(btnEliminaAccount, ARANCIONE);
 		add(btnEliminaAccount);
 	}
-
 }
