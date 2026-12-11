@@ -7,6 +7,8 @@ import java.awt.event.*;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class SchermataNuovoRistorante extends PannelloStile {
 
@@ -17,8 +19,10 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	private JComboBox<String> comboFascia;
 	private JCheckBox checkDelivery, checkPrenotazione;
 	private JList<String> listaCucine;
-
+	private JTextField campoNuovaCucina;
+	
 	public SchermataNuovoRistorante(FinestraPrincipale finestra) {
+		
 		setLayout(null);
 
 		JLabel titolo = new JLabel("NUOVO RISTORANTE");
@@ -41,7 +45,8 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		stileScritta(lblFascia);
 		add(lblFascia);
 
-		comboFascia = new JComboBox<>(new String[] {"€", "€€", "€€€", "€€€€"});
+		comboFascia = new JComboBox<String>();
+		comboFascia.setModel(new DefaultComboBoxModel<String>(new String[] {"€", "€€", "€€€", "€€€€"}));
 		comboFascia.setBounds(749, 160, 224, 35);
 		stileTendina(comboFascia);
 		add(comboFascia);
@@ -74,9 +79,21 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		listaCucine = new JList<>(modello);
 		listaCucine.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 		JScrollPane scroll = new JScrollPane(listaCucine);
-		scroll.setBounds(749, 330, 224, 190);
+		scroll.setBounds(749, 330, 224, 150);
 		add(scroll);
 
+		//campo per scrivere cucine che non sono nella lista
+		JLabel lblNuova = new JLabel ("altre cucine (separate da virgole)");
+		lblNuova.setBounds(607, 487, 366, 30);
+		stileScritta(lblNuova);
+		add(lblNuova);
+		
+		campoNuovaCucina = new JTextField();
+		campoNuovaCucina.setColumns(10);
+		campoNuovaCucina.setBounds(749, 520, 224, 35);
+		stileCampo(campoNuovaCucina);
+		add(campoNuovaCucina);
+		
 		JLabel lblObbligatori = new JLabel("i campi contrassegnati da (*) sono obbligatori.");
 		lblObbligatori.setHorizontalAlignment(SwingConstants.CENTER);
 		lblObbligatori.setBounds(303, 594, 578, 30);
@@ -129,7 +146,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		String indirizzo = campoIndirizzo.getText().trim().toLowerCase();
 		String testoLat = campoLatitudine.getText().trim().replace(',', '.');
 		String testoLon = campoLongitudine.getText().trim().replace(',', '.');
-		List<String> cucine = new ArrayList<>(listaCucine.getSelectedValuesList());
 
 		// 2. Campi obbligatori.
 		if (nome.isEmpty() || nazione.isEmpty() || citta.isEmpty() || indirizzo.isEmpty()
@@ -151,10 +167,32 @@ public class SchermataNuovoRistorante extends PannelloStile {
 				|| controlloSintassi(finestra, "La città", citta, true)) {
 			return;
 		}
-		if (cucine.isEmpty()) {
-			JOptionPane.showMessageDialog(finestra, "Seleziona almeno un tipo di cucina.");
+		
+		// Unisce le cucine scelte dalla lista e quelle scritte a mano.
+		// Il Set elimina da solo i duplicati (es. "pizza" scelta e anche riscritta).
+		Set<String> cucineScelte = new LinkedHashSet<>(listaCucine.getSelectedValuesList());
+
+		// Le cucine scritte a mano sono separate da virgole: split(",") le divide.
+		for (String pezzo : campoNuovaCucina.getText().split(",")) {
+			// trim: toglie spazi ai bordi; toLowerCase: tutto minuscolo, come nel database;
+			// replaceAll("\\s+", " "): più spazi di fila diventano uno solo.
+			String nuova = pezzo.trim().toLowerCase().replaceAll("\\s+", " ");
+			if (nuova.isEmpty()) {
+				continue;   // es. "pizza,,sushi" oppure campo lasciato vuoto
+			}
+			// Stessi controlli degli altri campi: lunghezza (Cucine.nome è VARCHAR(50)) e caratteri ammessi.
+			if (controlloLunghezza(finestra, "Il tipo di cucina \"" + nuova + "\"", nuova, 50)
+					|| controlloSintassi(finestra, "Il tipo di cucina \"" + nuova + "\"", nuova, false)) {
+				return;
+			}
+			cucineScelte.add(nuova);
+		}
+
+		if (cucineScelte.isEmpty()) {
+			JOptionPane.showMessageDialog(finestra, "Seleziona o scrivi almeno un tipo di cucina.");
 			return;
 		}
+		List<String> cucine = new ArrayList<>(cucineScelte);
 
 		// 3. Coordinate: devono essere numeri e rientrare nei limiti accettati dal DB.
 		double lat, lon;
