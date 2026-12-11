@@ -1,10 +1,9 @@
 package theknife;
 
 import javax.swing.*;
-import javax.swing.border.*;
 import javax.swing.text.MaskFormatter;
 
-import java.awt.*;
+
 import java.awt.event.*;
 import java.rmi.RemoteException;
 import java.text.ParseException;

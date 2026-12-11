@@ -1,6 +1,5 @@
 package theknife;
 
-import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.JButton;
