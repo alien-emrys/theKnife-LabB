@@ -66,7 +66,7 @@ public class MenuCliente extends PannelloStile {
 		btnEsci.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				finestra.setUtente(null);
-				finestra.mostra(new SchermataAccedi(finestra));
+				finestra.mostra(new MenuIniziale(finestra));
 			}
 		});
 		btnEsci.setBounds(476, 517, 232, 45);

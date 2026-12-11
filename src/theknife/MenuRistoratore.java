@@ -46,7 +46,7 @@ public class MenuRistoratore extends PannelloStile {
 		btnEsci.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				finestra.setUtente(null);
-				finestra.mostra(new SchermataAccedi(finestra));
+				finestra.mostra(new MenuIniziale(finestra));
 			}
 		});
 		add(btnEsci);
