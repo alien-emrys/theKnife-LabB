@@ -39,7 +39,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 
 		campoNome = new JTextField();
 		campoNome.setColumns(10);
-		campoNome.setBounds(292, 160, 224, 35);
+		campoNome.setBounds(330, 160, 224, 35);
 		stileCampo(campoNome);
 		add(campoNome);
 
@@ -50,7 +50,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 
 		campoNazione = new JTextField();
 		campoNazione.setColumns(10);
-		campoNazione.setBounds(292, 220, 224, 35);
+		campoNazione.setBounds(330, 220, 224, 35);
 		stileCampo(campoNazione);
 		add(campoNazione);
 
@@ -61,7 +61,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 
 		campoCitta = new JTextField();
 		campoCitta.setColumns(10);
-		campoCitta.setBounds(292, 280, 224, 35);
+		campoCitta.setBounds(330, 280, 224, 35);
 		stileCampo(campoCitta);
 		add(campoCitta);
 
@@ -72,7 +72,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 
 		campoIndirizzo = new JTextField();
 		campoIndirizzo.setColumns(10);
-		campoIndirizzo.setBounds(292, 340, 224, 35);
+		campoIndirizzo.setBounds(330, 340, 224, 35);
 		stileCampo(campoIndirizzo);
 		add(campoIndirizzo);
 
@@ -83,24 +83,24 @@ public class SchermataNuovoRistorante extends PannelloStile {
 
 		campoLatitudine = new JTextField();
 		campoLatitudine.setColumns(10);
-		campoLatitudine.setBounds(292, 400, 224, 35);
+		campoLatitudine.setBounds(330, 400, 224, 35);
 		stileCampo(campoLatitudine);
 		add(campoLatitudine);
 
 		JLabel lblLongitudine = new JLabel("longitudine*");
-		lblLongitudine.setBounds(176, 460, 110, 35);
+		lblLongitudine.setBounds(176, 460, 142, 35);
 		stileScritta(lblLongitudine);
 		add(lblLongitudine);
 
 		campoLongitudine = new JTextField();
 		campoLongitudine.setColumns(10);
-		campoLongitudine.setBounds(292, 460, 224, 35);
+		campoLongitudine.setBounds(330, 460, 224, 35);
 		stileCampo(campoLongitudine);
 		add(campoLongitudine);
 
 		// --- Colonna destra: fascia, servizi, cucine ---
 		JLabel lblFascia = new JLabel("fascia di prezzo*");
-		lblFascia.setBounds(600, 160, 145, 35);
+		lblFascia.setBounds(572, 160, 165, 35);
 		stileScritta(lblFascia);
 		add(lblFascia);
 
@@ -123,7 +123,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		add(checkPrenotazione);
 
 		JLabel lblCucine = new JLabel("cucine* (CTRL+clic per più di una)");
-		lblCucine.setBounds(607, 295, 366, 30);
+		lblCucine.setBounds(572, 295, 366, 30);
 		stileScritta(lblCucine);
 		add(lblCucine);
 
@@ -143,13 +143,13 @@ public class SchermataNuovoRistorante extends PannelloStile {
 
 		//campo per scrivere cucine che non sono nella lista
 		JLabel lblNuova = new JLabel ("altre cucine (separate da virgole)");
-		lblNuova.setBounds(607, 487, 366, 30);
+		lblNuova.setBounds(572, 490, 366, 30);
 		stileScritta(lblNuova);
 		add(lblNuova);
 		
 		campoNuovaCucina = new JTextField();
 		campoNuovaCucina.setColumns(10);
-		campoNuovaCucina.setBounds(749, 520, 224, 35);
+		campoNuovaCucina.setBounds(749, 530, 224, 35);
 		stileCampo(campoNuovaCucina);
 		add(campoNuovaCucina);
 		
