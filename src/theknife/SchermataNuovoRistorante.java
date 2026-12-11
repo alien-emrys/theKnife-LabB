@@ -32,12 +32,71 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		add(titolo);
 
 		// --- Colonna sinistra: dati testuali ---
-		campoNome = aggiungiRiga("nome*", 176, 160, 292, 160, 224);
-		campoNazione = aggiungiRiga("nazione*", 176, 220, 292, 220, 224);
-		campoCitta = aggiungiRiga("città*", 176, 280, 292, 280, 224);
-		campoIndirizzo = aggiungiRiga("indirizzo*", 176, 340, 292, 340, 224);
-		campoLatitudine = aggiungiRiga("latitudine*", 176, 400, 292, 400, 224);
-		campoLongitudine = aggiungiRiga("longitudine*", 176, 460, 292, 460, 224);
+		JLabel lblNome = new JLabel("nome*");
+		lblNome.setBounds(176, 160, 110, 35);
+		stileScritta(lblNome);
+		add(lblNome);
+
+		campoNome = new JTextField();
+		campoNome.setColumns(10);
+		campoNome.setBounds(292, 160, 224, 35);
+		stileCampo(campoNome);
+		add(campoNome);
+
+		JLabel lblNazione = new JLabel("nazione*");
+		lblNazione.setBounds(176, 220, 110, 35);
+		stileScritta(lblNazione);
+		add(lblNazione);
+
+		campoNazione = new JTextField();
+		campoNazione.setColumns(10);
+		campoNazione.setBounds(292, 220, 224, 35);
+		stileCampo(campoNazione);
+		add(campoNazione);
+
+		JLabel lblCitta = new JLabel("città*");
+		lblCitta.setBounds(176, 280, 110, 35);
+		stileScritta(lblCitta);
+		add(lblCitta);
+
+		campoCitta = new JTextField();
+		campoCitta.setColumns(10);
+		campoCitta.setBounds(292, 280, 224, 35);
+		stileCampo(campoCitta);
+		add(campoCitta);
+
+		JLabel lblIndirizzo = new JLabel("indirizzo*");
+		lblIndirizzo.setBounds(176, 340, 110, 35);
+		stileScritta(lblIndirizzo);
+		add(lblIndirizzo);
+
+		campoIndirizzo = new JTextField();
+		campoIndirizzo.setColumns(10);
+		campoIndirizzo.setBounds(292, 340, 224, 35);
+		stileCampo(campoIndirizzo);
+		add(campoIndirizzo);
+
+		JLabel lblLatitudine = new JLabel("latitudine*");
+		lblLatitudine.setBounds(176, 400, 110, 35);
+		stileScritta(lblLatitudine);
+		add(lblLatitudine);
+
+		campoLatitudine = new JTextField();
+		campoLatitudine.setColumns(10);
+		campoLatitudine.setBounds(292, 400, 224, 35);
+		stileCampo(campoLatitudine);
+		add(campoLatitudine);
+
+		JLabel lblLongitudine = new JLabel("longitudine*");
+		lblLongitudine.setBounds(176, 460, 110, 35);
+		stileScritta(lblLongitudine);
+		add(lblLongitudine);
+
+		campoLongitudine = new JTextField();
+		campoLongitudine.setColumns(10);
+		campoLongitudine.setBounds(292, 460, 224, 35);
+		stileCampo(campoLongitudine);
+		add(campoLongitudine);
 
 		// --- Colonna destra: fascia, servizi, cucine ---
 		JLabel lblFascia = new JLabel("fascia di prezzo*");
@@ -120,20 +179,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			}
 		});
 		add(btnConferma);
-	}
-
-	/** Crea etichetta + campo di testo e restituisce il campo (evita ripetizioni). */
-	private JTextField aggiungiRiga(String testo, int xL, int yL, int xC, int yC, int larghezza) {
-		JLabel etichetta = new JLabel(testo);
-		etichetta.setBounds(xL, yL, 110, 35);
-		stileScritta(etichetta);
-		add(etichetta);
-		JTextField campo = new JTextField();
-		campo.setColumns(10);
-		campo.setBounds(xC, yC, larghezza, 35);
-		stileCampo(campo);
-		add(campo);
-		return campo;
 	}
 
 	private void registra(FinestraPrincipale finestra) {
