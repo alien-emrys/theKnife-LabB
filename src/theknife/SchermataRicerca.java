@@ -32,6 +32,7 @@ public class SchermataRicerca extends PannelloStile {
 	private List<Ristorante> risultati = new ArrayList<>();
 
 	public SchermataRicerca(FinestraPrincipale finestra,String ospiteNazione, String ospiteCitta) {
+		 
 		setLayout(null);
 
 		JLabel titolo = new JLabel("CERCA RISTORANTI");
@@ -41,9 +42,28 @@ public class SchermataRicerca extends PannelloStile {
 		add(titolo);
 
 		// --- Colonna sinistra: luogo e filtri ---
-		campoNazione = aggiungiRiga("nazione*", 76, 120, 180, 120, 224);
-		campoCitta = aggiungiRiga("città*", 440, 120, 530, 120, 224);
+		JLabel lblNazione = new JLabel("nazione*");
+		lblNazione.setBounds(76, 120, 99, 35);
+		stileScritta(lblNazione);
+		add(lblNazione);
+		
+		campoNazione = new JTextField();
+		campoNazione.setColumns(10);
+		campoNazione.setBounds(214, 120, 210, 35);
+		stileCampo(campoNazione);
+		add(campoNazione);
 
+		JLabel lblCitta = new JLabel("città*");
+		lblCitta.setBounds(452, 120, 80, 35);
+		stileScritta(lblCitta);
+		add(lblCitta);
+
+		campoCitta = new JTextField();
+		campoCitta.setColumns(10);
+		campoCitta.setBounds(544, 120, 210, 35);
+		stileCampo(campoCitta);
+		add(campoCitta);
+		
 		// Luogo di partenza: domicilio dell'utente o luogo dell'ospite.
 		if (finestra.getUtente() != null) {
 			campoNazione.setText(finestra.getUtente().getNazione());
@@ -53,15 +73,35 @@ public class SchermataRicerca extends PannelloStile {
 			campoCitta.setText(ospiteCitta);
 		}
 
-		campoPrezzoMin = aggiungiRiga("prezzo da", 76, 180, 180, 180, 100);
-		campoPrezzoMax = aggiungiRiga("a (€)", 300, 180, 390, 180, 100);
+		JLabel lblPrezzoMin = new JLabel("prezzo da (€)");
+		lblPrezzoMin.setBounds(76, 180, 126, 35);
+		stileScritta(lblPrezzoMin);
+		add(lblPrezzoMin);
 
+		campoPrezzoMin = new JTextField();
+		campoPrezzoMin.setColumns(10);
+		campoPrezzoMin.setBounds(214, 180, 100, 35);
+		stileCampo(campoPrezzoMin);
+		add(campoPrezzoMin);
+
+		JLabel lblPrezzoMax = new JLabel("a (€)");
+		lblPrezzoMax.setBounds(339, 180, 50, 35);
+		stileScritta(lblPrezzoMax);
+		add(lblPrezzoMax);
+
+		campoPrezzoMax = new JTextField();
+		campoPrezzoMax.setColumns(10);
+		campoPrezzoMax.setBounds(390, 180, 100, 35);
+		stileCampo(campoPrezzoMax);
+		add(campoPrezzoMax);
+		
 		JLabel lblStelle = new JLabel("stelle min");
 		lblStelle.setBounds(530, 180, 99, 35);
 		stileScritta(lblStelle);
 		add(lblStelle);
 
-		comboStelle = new JComboBox<>(new String[] {"qualsiasi", "1", "2", "3", "4", "5"});
+		comboStelle = new JComboBox<String>();
+		comboStelle.setModel(new DefaultComboBoxModel<String>(new String[] {"qualsiasi", "1", "2", "3", "4", "5"}));
 		comboStelle.setBounds(630, 180, 124, 35);
 		stileTendina(comboStelle);
 		add(comboStelle);
@@ -196,20 +236,6 @@ public class SchermataRicerca extends PannelloStile {
 			}
 		});
 		add(btnRecensioni);
-	}
-
-	/** Crea etichetta + campo di testo e restituisce il campo (evita ripetizioni). */
-	private JTextField aggiungiRiga(String testo, int xL, int yL, int xC, int yC, int larghezza) {
-		JLabel etichetta = new JLabel(testo);
-		etichetta.setBounds(xL, yL, 99, 35);
-		stileScritta(etichetta);
-		add(etichetta);
-		JTextField campo = new JTextField();
-		campo.setColumns(10);
-		campo.setBounds(xC, yC, larghezza, 35);
-		stileCampo(campo);
-		add(campo);
-		return campo;
 	}
 
 	// Legge i filtri, li manda al server e riempie la tabella con i risultati.
