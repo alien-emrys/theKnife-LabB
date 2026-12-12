@@ -248,6 +248,12 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			JOptionPane.showMessageDialog(finestra, "Latitudine e longitudine devono essere numeri (es. 45.4642).");
 			return;
 		}
+		// parseDouble accetta anche la parola "NaN" ("non è un numero"), che non è né minore
+		// né maggiore di niente: i controlli sui limiti qui sotto la lascerebbero passare.
+		if (Double.isNaN(lat) || Double.isNaN(lon)) {
+			JOptionPane.showMessageDialog(finestra, "Latitudine e longitudine devono essere numeri (es. 45.4642).");
+			return;
+		}
 		if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
 			JOptionPane.showMessageDialog(finestra,
 					"Latitudine tra -90 e 90, longitudine tra -180 e 180.");
