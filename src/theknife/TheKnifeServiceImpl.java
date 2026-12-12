@@ -210,6 +210,18 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 	}
 
 	@Override
+	public boolean modificaRisposta(String proprietario, String cliente, int idRistorante, String testo)
+			throws RemoteException {
+		try {
+	        return RecensioniDAO.modificaRisposta(
+	                proprietario, cliente, idRistorante, testo);
+	    } catch (SQLException e) {
+	        throw new RemoteException(
+	                "Errore nella modifica della risposta", e);
+	    }
+	}
+
+	@Override
 	public boolean eliminaRisposta(String proprietario, String cliente, int idRistorante) throws RemoteException {
 		try {
 	        return RecensioniDAO.eliminaRisposta(

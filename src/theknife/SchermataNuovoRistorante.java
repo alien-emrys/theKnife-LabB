@@ -213,6 +213,11 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			return;
 		}
 		
+		// L'indirizzo deve essere scritto come "via, numero civico, CAP".
+		if (controlloIndirizzo(finestra, indirizzo)) {
+			return;
+		}
+
 		// Unisce le cucine scelte dalla lista e quelle scritte a mano.
 		// Il Set elimina da solo i duplicati (es. "pizza" scelta e anche riscritta).
 		Set<String> cucineScelte = new LinkedHashSet<>(listaCucine.getSelectedValuesList());
@@ -293,5 +298,58 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
 				"Errore", JOptionPane.ERROR_MESSAGE);
 	}
+	}
+
+	// Controlla che l'indirizzo sia scritto come "via, numero civico, CAP", per esempio
+	// "via Roma, 12a, 20100": tre parti separate da virgole, la via di almeno 3 caratteri,
+	// il civico di 1-3 cifre seguite al massimo da una lettera, il CAP di esattamente 5 cifre.
+	// Se qualcosa non va avvisa l'utente e restituisce true, altrimenti restituisce false.
+	private boolean controlloIndirizzo(FinestraPrincipale finestra, String indirizzo) {
+		String esempio = "\nScrivilo come: via, numero civico, CAP (es. via Roma, 12a, 20100).";
+
+		// split(",", -1) divide il testo a ogni virgola (il -1 tiene anche le parti vuote,
+		// per esempio dopo una virgola in fondo): devono uscire esattamente tre parti.
+		String[] parti = indirizzo.split(",", -1);
+		if (parti.length != 3) {
+			JOptionPane.showMessageDialog(finestra,
+					"L'indirizzo deve avere via, numero civico e CAP separati da virgole." + esempio);
+			return true;
+		}
+		String via = parti[0].trim();
+		String civico = parti[1].trim();
+		String cap = parti[2].trim();
+
+		if (via.length() < 3) {
+			JOptionPane.showMessageDialog(finestra, "La via deve avere almeno 3 caratteri." + esempio);
+			return true;
+		}
+
+		// Numero civico: conta le cifre iniziali, poi guarda cosa resta dopo.
+		int cifre = 0;
+		while (cifre < civico.length() && civico.charAt(cifre) >= '0' && civico.charAt(cifre) <= '9') {
+			cifre++;
+		}
+		int resto = civico.length() - cifre;
+		boolean civicoValido = cifre >= 1 && cifre <= 3
+				&& (resto == 0 || (resto == 1 && Character.isLetter(civico.charAt(cifre))));
+		if (!civicoValido) {
+			JOptionPane.showMessageDialog(finestra,
+					"Il numero civico deve avere da 1 a 3 cifre, seguite al massimo da una lettera (es. 12 o 12a)."
+							+ esempio);
+			return true;
+		}
+
+		// CAP: esattamente 5 caratteri, tutti cifre.
+		boolean capValido = cap.length() == 5;
+		for (int i = 0; i < cap.length(); i++) {
+			if (cap.charAt(i) < '0' || cap.charAt(i) > '9') {
+				capValido = false;
+			}
+		}
+		if (!capValido) {
+			JOptionPane.showMessageDialog(finestra, "Il CAP deve avere esattamente 5 cifre." + esempio);
+			return true;
+		}
+		return false;
 	}
 }

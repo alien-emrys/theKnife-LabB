@@ -371,6 +371,51 @@ public class RecensioniDAO {
 
 
     /**
+     * Modifica il testo di una risposta già data dal ristoratore.
+     * Verifica che il ristorante appartenga al ristoratore
+     * e che la risposta esista già.
+     */
+    public static boolean modificaRisposta(String proprietario,
+                                           String cliente,
+                                           int idRistorante,
+                                           String testo)
+            throws SQLException {
+
+        if (proprietario == null || cliente == null) {
+            return false;
+        }
+
+        //il testo della risposta è obbligatorio e ha al massimo 250 caratteri
+        if (testo == null || testo.trim().isEmpty()
+                || testo.length() > 250) {
+            return false;
+        }
+
+        String sql = "UPDATE recensioni rec "
+                   + "SET risposta = ? "
+                   + "FROM ristorantitheknife ris "
+                   + "JOIN utenti u ON ris.proprietario = u.username "
+                   + "WHERE rec.ristorante = ris.id "
+                   + "AND rec.cliente = ? "
+                   + "AND rec.ristorante = ? "
+                   + "AND ris.proprietario = ? "
+                   + "AND u.ruolo = 'ristoratore' "
+                   + "AND rec.risposta IS NOT NULL";   //si modifica solo una risposta che esiste già
+
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+
+            ps.setString(1, testo);
+            ps.setString(2, cliente.toLowerCase(Locale.ROOT));
+            ps.setInt(3, idRistorante);
+            ps.setString(4, proprietario.toLowerCase(Locale.ROOT));
+
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+
+    /**
      * Elimina la risposta del ristoratore senza eliminare la recensione del cliente.
      * Verifica che il ristorante appartenga al ristoratore.
      */

@@ -96,8 +96,10 @@ public class SchermataRecensioni extends PannelloStile {
         });
         add(btnIndietro);
 
+        // Pulsanti del proprietario: Rispondi, Modifica risposta ed Elimina risposta,
+        // in fila con INDIETRO (stessa larghezza e stessa distanza tra uno e l'altro).
         JButton btnRispondi = new JButton("Rispondi");
-        btnRispondi.setBounds(618, 658, 232, 45);
+        btnRispondi.setBounds(348, 658, 232, 45);
         stilePulsante(btnRispondi, VERDE);
         btnRispondi.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -106,6 +108,17 @@ public class SchermataRecensioni extends PannelloStile {
         });
         btnRispondi.setVisible(proprietario);
         add(btnRispondi);
+
+        JButton btnModificaRisposta = new JButton("Modifica risposta");
+        btnModificaRisposta.setBounds(604, 658, 232, 45);
+        stilePulsante(btnModificaRisposta, VERDE);
+        btnModificaRisposta.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                modificaRisposta(finestra);
+            }
+        });
+        btnModificaRisposta.setVisible(proprietario);
+        add(btnModificaRisposta);
 
         JButton btnEliminaRisposta = new JButton("Elimina risposta");
         btnEliminaRisposta.setBounds(860, 658, 232, 45);
@@ -234,45 +247,15 @@ public class SchermataRecensioni extends PannelloStile {
         if (recensione.getRisposta() != null) {
 
             JOptionPane.showMessageDialog(finestra,
-                    "Hai già risposto a questa recensione.");
+                    "Hai già risposto a questa recensione.\nPer cambiarla usa \"Modifica risposta\".");
             return;
         }
 
-        JTextArea campoRisposta = new JTextArea(5, 35);
-        campoRisposta.setFont(new Font("Segoe UI", Font.PLAIN, 18));
-        campoRisposta.setForeground(VERDE);
-        campoRisposta.setLineWrap(true);
-        campoRisposta.setWrapStyleWord(true);
+        String testo = chiediRisposta(finestra, "", "RISPONDI ALLA RECENSIONE");
 
-        Object[] contenuto = {
-                "Inserisci la risposta (massimo 250 caratteri):",
-                new JScrollPane(campoRisposta)
-        };
-
-        String testo;
-
-        while (true) {
-
-            int scelta = JOptionPane.showConfirmDialog(finestra,
-                    contenuto, "RISPONDI ALLA RECENSIONE",
-                    JOptionPane.OK_CANCEL_OPTION,
-                    JOptionPane.QUESTION_MESSAGE);
-
-            if (scelta != JOptionPane.OK_OPTION) {
-                return;
-            }
-
-            testo = campoRisposta.getText().trim();
-
-            if (testo.isEmpty() || testo.length() > 250) {
-
-                JOptionPane.showMessageDialog(finestra,
-                        "Inserisci una risposta da 1 a 250 caratteri.");
-
-            } else {
-
-                break;
-            }
+        //null: il ristoratore ha premuto Annulla
+        if (testo == null) {
+            return;
         }
 
         try {
@@ -302,6 +285,107 @@ public class SchermataRecensioni extends PannelloStile {
             JOptionPane.showMessageDialog(finestra,
                     "Errore di comunicazione con il server.",
                     "Errore", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    //permette al proprietario di cambiare il testo di una risposta già data
+    private void modificaRisposta(FinestraPrincipale finestra) {
+
+        if (!proprietario) {
+            return;
+        }
+
+        Recensione recensione = selezionaRecensione(finestra);
+
+        if (recensione == null) {
+            return;
+        }
+
+        //si può modificare solo una risposta che esiste già
+        if (recensione.getRisposta() == null) {
+
+            JOptionPane.showMessageDialog(finestra,
+                    "Questa recensione non ha ancora una risposta.\nPer scriverla usa \"Rispondi\".");
+            return;
+        }
+
+        //il pop-up parte con il testo attuale della risposta, da correggere
+        String testo = chiediRisposta(finestra, recensione.getRisposta(), "MODIFICA RISPOSTA");
+
+        //null: il ristoratore ha premuto Annulla
+        if (testo == null) {
+            return;
+        }
+
+        try {
+
+            String username = finestra.getUtente().getUsername();
+
+            boolean modificata = finestra.getServer().modificaRisposta(
+                    username, recensione.getCliente(),
+                    ristorante.getId(), testo);
+
+            if (modificata) {
+
+                JOptionPane.showMessageDialog(finestra,
+                        "Risposta modificata.");
+
+                caricaRecensioni(finestra);
+
+            } else {
+
+                JOptionPane.showMessageDialog(finestra,
+                        "Non è stato possibile modificare la risposta.",
+                        "Errore", JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (RemoteException e) {
+
+            JOptionPane.showMessageDialog(finestra,
+                    "Errore di comunicazione con il server.",
+                    "Errore", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    //pop-up in cui il ristoratore scrive (o corregge) il testo di una risposta.
+    //Ripete la richiesta finché il testo non ha da 1 a 250 caratteri;
+    //restituisce il testo scritto, oppure null se il ristoratore preme Annulla.
+    private String chiediRisposta(FinestraPrincipale finestra, String testoIniziale, String titolo) {
+
+        JTextArea campoRisposta = new JTextArea(5, 35);
+        campoRisposta.setFont(new Font("Segoe UI", Font.PLAIN, 18));
+        campoRisposta.setForeground(VERDE);
+        campoRisposta.setLineWrap(true);
+        campoRisposta.setWrapStyleWord(true);
+        campoRisposta.setText(testoIniziale);
+
+        Object[] contenuto = {
+                "Inserisci la risposta (massimo 250 caratteri):",
+                new JScrollPane(campoRisposta)
+        };
+
+        while (true) {
+
+            int scelta = JOptionPane.showConfirmDialog(finestra,
+                    contenuto, titolo,
+                    JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.QUESTION_MESSAGE);
+
+            if (scelta != JOptionPane.OK_OPTION) {
+                return null;
+            }
+
+            String testo = campoRisposta.getText().trim();
+
+            if (testo.isEmpty() || testo.length() > 250) {
+
+                JOptionPane.showMessageDialog(finestra,
+                        "Inserisci una risposta da 1 a 250 caratteri.");
+
+            } else {
+
+                return testo;
+            }
         }
     }
 

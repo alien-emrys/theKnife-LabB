@@ -57,5 +57,8 @@ public interface TheKnifeService extends Remote {
     boolean rispostaRecensioni(String proprietario, String cliente, int idRistorante, String testo)
             throws RemoteException;
 
+    boolean modificaRisposta(String proprietario, String cliente, int idRistorante, String testo)
+            throws RemoteException;
+
     boolean eliminaRisposta(String proprietario, String cliente, int idRistorante) throws RemoteException;
 }

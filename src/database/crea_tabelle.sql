@@ -1,7 +1,7 @@
 -- =====================================================================
 -- TheKnife - Creazione delle tabelle del database (PostgreSQL)
 -- Traduzione dello schema logico:
---   Utenti(username, nome, cognome, password, data_nascita*, indirizzo, citta, ruolo)
+--   Utenti(username, nome, cognome, password, data_nascita*, indirizzo, citta, nazione, ruolo)
 --   RistorantiTheKnife(id, nome, nazione, citta, indirizzo, latitudine, longitudine,
 --                      fascia, delivery, prenotazione_online, proprietario*)
 --   Cucine(nome)

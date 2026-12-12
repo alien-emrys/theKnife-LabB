@@ -220,6 +220,7 @@ public class SchermataRegistrazione extends PannelloStile {
 
 		// I testi non devono superare la lunghezza delle colonne della tabella Utenti.
 		if (controlloLunghezza(finestra, "Lo username", testoUsername, 30)
+				|| controlloLunghezza(finestra, "La password", testoPassword, 10)
 				|| controlloLunghezza(finestra, "Il nome", testoNome, 50)
 				|| controlloLunghezza(finestra, "Il cognome", testoCognome, 50)
 				|| controlloLunghezza(finestra, "L'indirizzo", testoIndirizzo, 100)

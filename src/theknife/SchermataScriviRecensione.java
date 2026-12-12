@@ -82,7 +82,7 @@ public class SchermataScriviRecensione extends PannelloStile {
         comboBoxStelle.setForeground(VERDE);
         add(comboBoxStelle);
 
-        JLabel lblTesto = new JLabel("Testo della recensione:");
+        JLabel lblTesto = new JLabel("Testo della recensione (facoltativo):");
         lblTesto.setBounds(242, 280, 400, 35);
         stileScritta(lblTesto);
         lblTesto.setForeground(VERDE);
@@ -176,10 +176,11 @@ public class SchermataScriviRecensione extends PannelloStile {
         Integer stelle = (Integer) comboBoxStelle.getSelectedItem();
         String testo = campoTesto.getText().trim();
 
-        if (stelle == null || testo.isEmpty()) {
+        //le stelle sono obbligatorie, il testo è facoltativo
+        if (stelle == null) {
 
             JOptionPane.showMessageDialog(finestra,
-                    "Inserisci il numero di stelle e il testo della recensione.");
+                    "Scegli il numero di stelle.");
             return;
         }
 
@@ -206,8 +207,10 @@ public class SchermataScriviRecensione extends PannelloStile {
 
         String cliente = finestra.getUtente().getUsername();
 
+        //se il testo è rimasto vuoto si salva null: la recensione ha solo le stelle
         Recensione recensione = new Recensione(
-                cliente, idRistorante, null, stelle, testo, null);
+                cliente, idRistorante, null, stelle,
+                testo.isEmpty() ? null : testo, null);
 
         try {
 

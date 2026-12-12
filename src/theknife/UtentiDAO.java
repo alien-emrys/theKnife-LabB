@@ -8,7 +8,13 @@ public class UtentiDAO {
 
 	public static boolean registrazione(String username,String nome,String cognome,String password,LocalDate dataNascita,
 			String indirizzo,String citta,String ruolo,String nazione) throws SQLException{
-		
+
+		// La password ha al massimo 10 caratteri. Il controllo si fa qui e non nel database,
+		// perché il database non vede mai la password vera: riceve solo l'hash, che è sempre di 64 caratteri.
+		if (password == null || password.length() > 10) {
+			return false;
+		}
+
 		String query = "INSERT INTO Utenti (username,nome,cognome,password,data_nascita,indirizzo,citta,ruolo,nazione) "
 				+ "VALUES (?,?,?,?,?,?,?,?,?)";
 		
