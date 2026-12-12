@@ -1,5 +1,4 @@
 
--- Ristoranti
 INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online) VALUES (1, 'steirereck im stadtpark', 'austria', 'vienna', 'am heumarkt 2a, 1030', 48.204397, 16.381567, 4, TRUE, TRUE);
 INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online) VALUES (2, 'amador', 'austria', 'vienna', 'grinzinger straße 86, 1190', 48.253975, 16.358653, 4, TRUE, FALSE);
 INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online) VALUES (3, 'jungsik new york', 'usa', 'new york', '2 harrison st., 10013', 40.718726, -74.009111, 4, FALSE, FALSE);
@@ -103,10 +102,10 @@ INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine,
 INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online) VALUES (101, 'green garden', 'francia', 'parigi', 'rue saint-honoré 33, 75002', 48.8656, 2.3444, 2, FALSE, TRUE);
 INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online) VALUES (102, 'sushi & co', 'italia', 'milano', 'corso como 10, 20121', 45.485, 9.203, 4, FALSE, FALSE);
 
--- I prossimi ristoranti inseriti dai ristoratori ricevono id dal 103 in poi.
+
 SELECT setval(pg_get_serial_sequence('ristorantitheknife', 'id'), (SELECT MAX(id) FROM RistorantiTheKnife));
 
--- Tipi di cucina (39)
+
 INSERT INTO Cucine (nome) VALUES ('alpina');
 INSERT INTO Cucine (nome) VALUES ('americana');
 INSERT INTO Cucine (nome) VALUES ('asiatica');
@@ -147,7 +146,7 @@ INSERT INTO Cucine (nome) VALUES ('taizhou');
 INSERT INTO Cucine (nome) VALUES ('vegana');
 INSERT INTO Cucine (nome) VALUES ('vegetariana');
 
--- Tipi di cucina offerti da ogni ristorante
+
 INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (1, 'creativa');
 INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (1, 'contemporanea');
 INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (2, 'creativa');
