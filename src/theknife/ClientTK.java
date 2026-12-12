@@ -8,19 +8,14 @@ import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 
 public class ClientTK {
-
     public static void main(String[] args) {
-    	
     	UIManager.put("OptionPane.yesButtonText", "Sì");
     	UIManager.put("OptionPane.noButtonText", "No");
     	UIManager.put("OptionPane.cancelButtonText", "Annulla");
 
-        // Prova subito a collegarsi al server sullo stesso PC, senza chiedere niente.
         String host = "localhost";
         TheKnifeService server = collega(host);
 
-        // Solo se non lo trova, chiede l'indirizzo e riprova,
-        // finche' non si collega o l'utente preme Annulla.
         while (server == null) {
             host = JOptionPane.showInputDialog(null,
                     "Server non trovato su \"" + host + "\".\nInserisci l'indirizzo del server:",
@@ -35,14 +30,11 @@ public class ClientTK {
             server = collega(host);
         }
 
-        // Collegato: apre la finestra con il menu iniziale.
         FinestraPrincipale finestra = new FinestraPrincipale(server);
         finestra.mostra(new MenuIniziale(finestra));
         finestra.setVisible(true);
     }
 
-    // Prova a collegarsi al server all'indirizzo indicato.
-    // Restituisce lo stub, oppure null se il server non risponde.
     private static TheKnifeService collega(String host) {
         try {
             Registry registry = LocateRegistry.getRegistry(host, TheKnifeService.PORTA);

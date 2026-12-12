@@ -5,10 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CriteriRicerca implements Serializable {
-	
-    /** Versione della classe per la serializzazione. */
     private static final long serialVersionUID = 1L;
-     
+
     private String nazione;
     private String citta;
     private List <String> cucine = new ArrayList<>();
@@ -17,11 +15,10 @@ public class CriteriRicerca implements Serializable {
     private boolean soloDelivery;
     private boolean soloPrenotazione;
     private Integer stelleMin;
-    
+
     public CriteriRicerca() {
-    	
     }
-    
+
     public CriteriRicerca(String nazione, String citta, List <String> cucine, Integer prezzoMin, Integer prezzoMax, boolean soloDelivery, boolean soloPrenotazione, Integer stelleMin) {
         this.nazione = nazione;
     	this.citta = citta;
@@ -36,11 +33,11 @@ public class CriteriRicerca implements Serializable {
     public String getNazione() {
     	return nazione;
     }
-    
+
     public void setNazione(String nazione) {
     	this.nazione = nazione;
     }
-    
+
 	public String getCitta() {
 		return citta;
 	}
@@ -103,6 +100,5 @@ public class CriteriRicerca implements Serializable {
 				+ ", prezzoMax=" + prezzoMax + ", soloDelivery=" + soloDelivery + ", soloPrenotazione="
 				+ soloPrenotazione + ", stelleMin=" + stelleMin + "]";
 	}
-	
 
 }

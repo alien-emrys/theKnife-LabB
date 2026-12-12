@@ -10,8 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SchermataMieRecensioni extends PannelloStile {
-	
-
     private static final long serialVersionUID = 1L;
 
     private JTable tabella;
@@ -19,7 +17,6 @@ public class SchermataMieRecensioni extends PannelloStile {
     private List<Recensione> recensioni = new ArrayList<>();
 
     public SchermataMieRecensioni(FinestraPrincipale finestra) {
-
         setLayout(null);
 
         JLabel lblTitolo = new JLabel("LE MIE RECENSIONI");
@@ -33,10 +30,8 @@ public class SchermataMieRecensioni extends PannelloStile {
         lblSeleziona.setForeground(VERDE);
         add(lblSeleziona);
 
-        //le celle della tabella non possono essere modificate direttamente.
         modello = new DefaultTableModel(new String[] {"Ristorante", "Stelle", "Recensione", "Risposta"}, 0) {
             private static final long serialVersionUID = 1L;
-
 
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -77,7 +72,6 @@ public class SchermataMieRecensioni extends PannelloStile {
         stilePulsante(btnModifica, VERDE);
         btnModifica.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-
                 Recensione recensione = selezionaRecensione(finestra);
 
                 if (recensione != null) {
@@ -101,15 +95,12 @@ public class SchermataMieRecensioni extends PannelloStile {
         caricaRecensioni(finestra);
     }
 
-    //recupera dal server tutte le recensioni del cliente collegato
     private void caricaRecensioni(FinestraPrincipale finestra) {
-
         if (finestra == null || finestra.getUtente() == null) {
             return;
         }
 
         try {
-
             String cliente = finestra.getUtente().getUsername();
 
             recensioni = finestra.getServer().recensioniCliente(cliente);
@@ -117,7 +108,6 @@ public class SchermataMieRecensioni extends PannelloStile {
             modello.setRowCount(0);
 
             for (Recensione recensione : recensioni) {
-
                 modello.addRow(new Object[] {
                         recensione.getNomeRistorante(),
                         recensione.getStelle() + "/5",
@@ -127,22 +117,17 @@ public class SchermataMieRecensioni extends PannelloStile {
                                 : recensione.getRisposta()
                 });
             }
-
         } catch (RemoteException e) {
-
             JOptionPane.showMessageDialog(finestra,
                     "Errore di comunicazione con il server.",
                     "Errore", JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    //restituisce la recensione corrispondente alla riga selezionata
     private Recensione selezionaRecensione(FinestraPrincipale finestra) {
-
         int riga = tabella.getSelectedRow();
 
         if (riga == -1) {
-
             JOptionPane.showMessageDialog(finestra,
                     "Seleziona prima una recensione.");
             return null;
@@ -152,7 +137,6 @@ public class SchermataMieRecensioni extends PannelloStile {
     }
 
     private void eliminaRecensione(FinestraPrincipale finestra) {
-
         Recensione recensione = selezionaRecensione(finestra);
 
         if (recensione == null) {
@@ -167,32 +151,25 @@ public class SchermataMieRecensioni extends PannelloStile {
         }
 
         try {
-
             String cliente = finestra.getUtente().getUsername();
 
             boolean eliminata = finestra.getServer().eliminaRecensione(
                     cliente, recensione.getIdRistorante());
 
             if (eliminata) {
-
                 JOptionPane.showMessageDialog(finestra,
                         "Recensione eliminata.");
 
                 caricaRecensioni(finestra);
-
             } else {
-
                 JOptionPane.showMessageDialog(finestra,
                         "Non è stato possibile eliminare la recensione.",
                         "Errore", JOptionPane.ERROR_MESSAGE);
             }
-
         } catch (RemoteException e) {
-
             JOptionPane.showMessageDialog(finestra,
                     "Errore di comunicazione con il server.",
                     "Errore", JOptionPane.ERROR_MESSAGE);
         }
     }
-
 }

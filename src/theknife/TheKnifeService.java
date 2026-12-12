@@ -4,17 +4,7 @@ import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.util.List;
 
-/*interfaccia che contiene i metodi che il client chiama e che il server esegue (RMI)
- * il client tramite questa interfaccia sa cosa può chiedere di fare al server, senza sapere come lo fa.
- * lo stub quindi sarà di tipo TheKnifeService.
- * 
- * Estende Remote perché i suoi metodi possono essere chiamati in remoto dal client, tramite lo stub
- * 
- * RMI riceva la richiesta e chiama i metodi dell'oggetto registrato che è invece di tipo TheKnifeServiceImpl, dove 
- * i metodi sono effettivamente implementati*/
-
 public interface TheKnifeService extends Remote {
-
     int PORTA = 1099;
     String NOME = "TheKnife";
 
@@ -29,7 +19,7 @@ public interface TheKnifeService extends Remote {
     List<Recensione> recensioniCliente(String cliente) throws RemoteException;
 
     boolean aggiungiRecensione(Recensione recensione) throws RemoteException;
-    
+
     boolean modificaRecensione(Recensione recensione) throws RemoteException;
 
     boolean eliminaRecensione(String cliente, int idRistorante) throws RemoteException;
@@ -47,7 +37,7 @@ public interface TheKnifeService extends Remote {
     Ristorante visualizzaRistorante(int id) throws RemoteException;
 
     boolean aggiungiRistorante(Ristorante ristorante) throws RemoteException;
-    
+
     List<String> getCucine() throws RemoteException;
 
     boolean eliminaRistorante(int id, String proprietario) throws RemoteException;

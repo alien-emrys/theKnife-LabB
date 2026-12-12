@@ -3,10 +3,7 @@ package theknife;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-
 public class Utente implements Serializable {
-
-    
     private static final long serialVersionUID = 1L;
 
     private String username;
@@ -31,18 +28,16 @@ public class Utente implements Serializable {
         this.citta = citta;
         this.ruolo = ruolo;
         this.nazione = nazione;
-
     }
-
 
     public String getUsername() {
         return username;
     }
-    
+
     public void setNazione(String nazione) {
     	this.nazione = nazione;
     }
-    
+
     public String getNazione() {
         return nazione;
     }

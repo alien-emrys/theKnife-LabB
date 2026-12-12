@@ -1,4 +1,3 @@
-
 package theknife;
 
 import javax.swing.*;
@@ -9,11 +8,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.rmi.RemoteException;
 
-//per inserire una recensione: new SchermataScriviRecensione(finestra, ristorante, this);
-//per modificare una recensione: new SchermataScriviRecensione(finestra, recensione);
-
 public class SchermataScriviRecensione extends PannelloStile {
-
     private static final long serialVersionUID = 1L;
 
     private JComboBox<Integer> comboBoxStelle;
@@ -24,30 +19,24 @@ public class SchermataScriviRecensione extends PannelloStile {
     private boolean modifica;
     private JPanel schermataPrecedente;
 
-    //costruttore utilizzato per inserire una nuova recensione
     public SchermataScriviRecensione(FinestraPrincipale finestra,
             Ristorante ristorante, JPanel schermataPrecedente) {
-
         this(finestra, ristorante.getId(), ristorante.getNome(),
                 null, schermataPrecedente);
     }
 
-    //costruttore utilizzato per modificare una recensione esistente
     public SchermataScriviRecensione(FinestraPrincipale finestra,
             Recensione recensione) {
-
         this(finestra, recensione.getIdRistorante(),
                 recensione.getNomeRistorante(), recensione, null);
     }
 
-    //costruttore comune alle due operazioni
     /**
      * @wbp.parser.constructor
      */
     private SchermataScriviRecensione(FinestraPrincipale finestra,
             int idRistorante, String nomeRistorante,
             Recensione recensione, JPanel schermataPrecedente) {
-
         this.idRistorante = idRistorante;
         this.modifica = recensione != null;
         this.schermataPrecedente = schermataPrecedente;
@@ -105,9 +94,7 @@ public class SchermataScriviRecensione extends PannelloStile {
         lblCaratteri.setForeground(VERDE);
         add(lblCaratteri);
 
-        //aggiorna il contatore ogni volta che il testo cambia
         campoTesto.getDocument().addDocumentListener(new DocumentListener() {
-
             public void insertUpdate(DocumentEvent e) {
                 aggiornaContatore();
             }
@@ -121,14 +108,10 @@ public class SchermataScriviRecensione extends PannelloStile {
             }
         });
 
-        //in caso di modifica, mostra i valori della recensione precedente
         if (modifica) {
-
             comboBoxStelle.setSelectedItem(recensione.getStelle());
             campoTesto.setText(recensione.getTesto());
-
         } else {
-
             comboBoxStelle.setSelectedIndex(-1);
         }
 
@@ -137,7 +120,6 @@ public class SchermataScriviRecensione extends PannelloStile {
         stilePulsante(btnAnnulla, VERDE);
         btnAnnulla.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-
                 int scelta = JOptionPane.showConfirmDialog(finestra,
                         "Vuoi davvero annullare l'operazione? "
                                 + "Le modifiche andranno perse.",
@@ -164,7 +146,6 @@ public class SchermataScriviRecensione extends PannelloStile {
     }
 
     private void aggiornaContatore() {
-
         int caratteri = campoTesto.getText().length();
 
         lblCaratteri.setText(caratteri + "/250 caratteri");
@@ -172,20 +153,16 @@ public class SchermataScriviRecensione extends PannelloStile {
     }
 
     private void salvaRecensione(FinestraPrincipale finestra) {
-
         Integer stelle = (Integer) comboBoxStelle.getSelectedItem();
         String testo = campoTesto.getText().trim();
 
-        //le stelle sono obbligatorie, il testo è facoltativo
         if (stelle == null) {
-
             JOptionPane.showMessageDialog(finestra,
                     "Scegli il numero di stelle.");
             return;
         }
 
         if (testo.length() > 250) {
-
             JOptionPane.showMessageDialog(finestra,
                     "La recensione non può superare i 250 caratteri.");
             return;
@@ -199,7 +176,6 @@ public class SchermataScriviRecensione extends PannelloStile {
 
         if (finestra.getUtente() == null
                 || !"cliente".equals(finestra.getUtente().getRuolo())) {
-
             JOptionPane.showMessageDialog(finestra,
                     "Devi accedere come cliente.");
             return;
@@ -207,44 +183,33 @@ public class SchermataScriviRecensione extends PannelloStile {
 
         String cliente = finestra.getUtente().getUsername();
 
-        //se il testo è rimasto vuoto si salva null: la recensione ha solo le stelle
         Recensione recensione = new Recensione(
                 cliente, idRistorante, null, stelle,
                 testo.isEmpty() ? null : testo, null);
 
         try {
-
             boolean salvata;
 
-            // Chiama il metodo RMI corrispondente all'operazione.
             if (modifica) {
-
                 salvata = finestra.getServer().modificaRecensione(recensione);
-
             } else {
-
                 salvata = finestra.getServer().aggiungiRecensione(recensione);
             }
 
             if (salvata) {
-
                 JOptionPane.showMessageDialog(finestra,
                         modifica ? "Recensione modificata."
                                 : "Recensione inserita.");
 
                 tornaIndietro(finestra);
-
             } else {
-
                 JOptionPane.showMessageDialog(finestra,
                         modifica
                                 ? "Non è stato possibile modificare la recensione."
                                 : "Inserimento non riuscito. Potresti aver già recensito il ristorante.",
                         "Errore", JOptionPane.ERROR_MESSAGE);
             }
-
         } catch (RemoteException e) {
-
             JOptionPane.showMessageDialog(finestra,
                     "Errore di comunicazione con il server.",
                     "Errore", JOptionPane.ERROR_MESSAGE);
@@ -252,15 +217,10 @@ public class SchermataScriviRecensione extends PannelloStile {
     }
 
     private void tornaIndietro(FinestraPrincipale finestra) {
-
         if (modifica) {
-
             finestra.mostra(new SchermataMieRecensioni(finestra));
-
         } else if (schermataPrecedente != null) {
-
             if (schermataPrecedente instanceof SchermataRecensioni) {
-
                 SchermataRecensioni schermata =
                         (SchermataRecensioni) schermataPrecedente;
 
@@ -268,11 +228,8 @@ public class SchermataScriviRecensione extends PannelloStile {
             }
 
             finestra.mostra(schermataPrecedente);
-
         } else {
-
             finestra.mostra(new MenuCliente(finestra));
         }
     }
 }
-

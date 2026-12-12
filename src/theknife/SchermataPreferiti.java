@@ -7,9 +7,7 @@ import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class SchermataPreferiti extends PannelloStile {
-
 	private static final long serialVersionUID = 1L;
 
 	private JTable tabella;
@@ -84,7 +82,7 @@ public class SchermataPreferiti extends PannelloStile {
 				if (r == null) {
 					return;
 				}
-				
+
 				finestra.mostra(new SchermataRecensioni(finestra, r, SchermataPreferiti.this));
 			}
 		});
@@ -103,10 +101,7 @@ public class SchermataPreferiti extends PannelloStile {
 		caricaPreferiti(finestra);
 	}
 
-
 	private void caricaPreferiti(FinestraPrincipale finestra) {
-
-
 		try {
 			String cliente = finestra.getUtente().getUsername();
 			preferiti = finestra.getServer().visualizzaPreferiti(cliente);
@@ -116,17 +111,15 @@ public class SchermataPreferiti extends PannelloStile {
 			return;
 		}
 
-		
 		modelloTabella.setRowCount(0);
 		for (Ristorante r : preferiti) {
 			modelloTabella.addRow(new Object[] {
 					r.getNome(), r.getCitta(), r.getIndirizzo(),
-					"€".repeat(r.getFascia()),            // fascia 3 -> "€€€"
+					"€".repeat(r.getFascia()),
 					r.isDelivery() ? "sì" : "no",
 					r.isPrenotazioneOnline() ? "sì" : "no" });
 		}
 
-		
 		if (preferiti.isEmpty()) {
 			lblEsito.setText("non hai ancora ristoranti preferiti.");
 		} else {
@@ -134,9 +127,8 @@ public class SchermataPreferiti extends PannelloStile {
 		}
 	}
 
-	
 	private Ristorante ristoranteSelezionato(FinestraPrincipale finestra) {
-		int riga = tabella.getSelectedRow();   // -1 se nessuna riga è selezionata
+		int riga = tabella.getSelectedRow();
 		if (riga < 0) {
 			JOptionPane.showMessageDialog(finestra, "Seleziona prima un ristorante dalla tabella.");
 			return null;
@@ -144,7 +136,6 @@ public class SchermataPreferiti extends PannelloStile {
 		return preferiti.get(riga);
 	}
 
-	
 	private void rimuovi(FinestraPrincipale finestra) {
 		Ristorante r = ristoranteSelezionato(finestra);
 		if (r == null) {
@@ -159,7 +150,6 @@ public class SchermataPreferiti extends PannelloStile {
 		try {
 			String cliente = finestra.getUtente().getUsername();
 			if (finestra.getServer().rimuoviPreferito(cliente, r.getId())) {
-				// Ricarica la tabella: il ristorante tolto non c'è più.
 				caricaPreferiti(finestra);
 			} else {
 				JOptionPane.showMessageDialog(finestra, "Il ristorante non era più tra i preferiti.");
@@ -171,14 +161,12 @@ public class SchermataPreferiti extends PannelloStile {
 		}
 	}
 
-	
 	private void mostraDettagli(FinestraPrincipale finestra) {
 		Ristorante selezionato = ristoranteSelezionato(finestra);
 		if (selezionato == null) {
 			return;
 		}
 		try {
-			
 			Ristorante r = finestra.getServer().visualizzaRistorante(selezionato.getId());
 			if (r == null) {
 				JOptionPane.showMessageDialog(finestra, "Il ristorante non esiste più.");

@@ -11,18 +11,16 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class SchermataNuovoRistorante extends PannelloStile {
-
 	private static final long serialVersionUID = 1L;
-	
+
 	private JTextField campoNome, campoNazione, campoCitta, campoIndirizzo;
 	private JTextField campoLatitudine, campoLongitudine;
 	private JComboBox<String> comboFascia;
 	private JCheckBox checkDelivery, checkPrenotazione;
 	private JList<String> listaCucine;
 	private JTextField campoNuovaCucina;
-	
+
 	public SchermataNuovoRistorante(FinestraPrincipale finestra) {
-		
 		setLayout(null);
 
 		JLabel titolo = new JLabel("NUOVO RISTORANTE");
@@ -31,7 +29,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		stileTitolo(titolo, ARANCIONE);
 		add(titolo);
 
-		// --- Colonna sinistra: dati testuali ---
 		JLabel lblNome = new JLabel("nome*");
 		lblNome.setBounds(176, 160, 110, 35);
 		stileScritta(lblNome);
@@ -98,7 +95,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		stileCampo(campoLongitudine);
 		add(campoLongitudine);
 
-		// --- Colonna destra: fascia, servizi, cucine ---
 		JLabel lblFascia = new JLabel("fascia di prezzo*");
 		lblFascia.setBounds(572, 160, 165, 35);
 		stileScritta(lblFascia);
@@ -127,7 +123,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		stileScritta(lblCucine);
 		add(lblCucine);
 
-		// Le cucine vengono dal database: le chiediamo al server.
 		DefaultListModel<String> modello = new DefaultListModel<>();
 		try {
 			for (String c : finestra.getServer().getCucine()) modello.addElement(c);
@@ -141,25 +136,23 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		scroll.setBounds(749, 330, 224, 150);
 		add(scroll);
 
-		//campo per scrivere cucine che non sono nella lista
 		JLabel lblNuova = new JLabel ("altre cucine (separate da virgole)");
 		lblNuova.setBounds(572, 490, 366, 30);
 		stileScritta(lblNuova);
 		add(lblNuova);
-		
+
 		campoNuovaCucina = new JTextField();
 		campoNuovaCucina.setColumns(10);
 		campoNuovaCucina.setBounds(749, 530, 224, 35);
 		stileCampo(campoNuovaCucina);
 		add(campoNuovaCucina);
-		
+
 		JLabel lblObbligatori = new JLabel("i campi contrassegnati da (*) sono obbligatori.");
 		lblObbligatori.setHorizontalAlignment(SwingConstants.CENTER);
 		lblObbligatori.setBounds(303, 594, 578, 30);
 		stileScritta(lblObbligatori);
 		add(lblObbligatori);
 
-		// --- Pulsanti ---
 		JButton btnAnnulla = new JButton("ANNULLA");
 		btnAnnulla.setBounds(76, 661, 185, 43);
 		stilePulsante(btnAnnulla, VERDE);
@@ -182,9 +175,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	}
 
 	private void registra(FinestraPrincipale finestra) {
-
-		// 1. Legge i campi. I testi vanno in minuscolo come i dati di dati.sql,
-		//    altrimenti la ricerca per città troverebbe "milano" ma non "Milano".
 		String nome = campoNome.getText().trim().toLowerCase();
 		String nazione = campoNazione.getText().trim().toLowerCase();
 		String citta = campoCitta.getText().trim().toLowerCase();
@@ -192,14 +182,12 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		String testoLat = campoLatitudine.getText().trim().replace(',', '.');
 		String testoLon = campoLongitudine.getText().trim().replace(',', '.');
 
-		// 2. Campi obbligatori.
 		if (nome.isEmpty() || nazione.isEmpty() || citta.isEmpty() || indirizzo.isEmpty()
 				|| testoLat.isEmpty() || testoLon.isEmpty()) {
 			JOptionPane.showMessageDialog(finestra, "Compila tutti i campi obbligatori (*).");
 			return;
 		}
 
-		// I testi non devono superare la lunghezza delle colonne della tabella RistorantiTheKnife.
 		if (controlloLunghezza(finestra, "Il nome", nome, 100)
 				|| controlloLunghezza(finestra, "La nazione", nazione, 60)
 				|| controlloLunghezza(finestra, "La città", citta, 60)
@@ -207,30 +195,22 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			return;
 		}
 
-		// Città e nazione non possono contenere numeri o simboli.
 		if (controlloSintassi(finestra, "La nazione", nazione, true)
 				|| controlloSintassi(finestra, "La città", citta, true)) {
 			return;
 		}
-		
-		// L'indirizzo deve essere scritto come "via, numero civico, CAP".
+
 		if (controlloIndirizzo(finestra, indirizzo)) {
 			return;
 		}
 
-		// Unisce le cucine scelte dalla lista e quelle scritte a mano.
-		// Il Set elimina da solo i duplicati (es. "pizza" scelta e anche riscritta).
 		Set<String> cucineScelte = new LinkedHashSet<>(listaCucine.getSelectedValuesList());
 
-		// Le cucine scritte a mano sono separate da virgole: split(",") le divide.
 		for (String pezzo : campoNuovaCucina.getText().split(",")) {
-			// trim: toglie spazi ai bordi; toLowerCase: tutto minuscolo, come nel database;
-			// replaceAll("\\s+", " "): più spazi di fila diventano uno solo.
 			String nuova = pezzo.trim().toLowerCase().replaceAll("\\s+", " ");
 			if (nuova.isEmpty()) {
-				continue;   // es. "pizza,,sushi" oppure campo lasciato vuoto
+				continue;
 			}
-			// Stessi controlli degli altri campi: lunghezza (Cucine.nome è VARCHAR(50)) e caratteri ammessi.
 			if (controlloLunghezza(finestra, "Il tipo di cucina \"" + nuova + "\"", nuova, 50)
 					|| controlloSintassi(finestra, "Il tipo di cucina \"" + nuova + "\"", nuova, false)) {
 				return;
@@ -244,7 +224,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		}
 		List<String> cucine = new ArrayList<>(cucineScelte);
 
-		// 3. Coordinate: devono essere numeri e rientrare nei limiti accettati dal DB.
 		double lat, lon;
 		try {
 			lat = Double.parseDouble(testoLat);
@@ -253,8 +232,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			JOptionPane.showMessageDialog(finestra, "Latitudine e longitudine devono essere numeri (es. 45.4642).");
 			return;
 		}
-		// parseDouble accetta anche la parola "NaN" ("non è un numero"), che non è né minore
-		// né maggiore di niente: i controlli sui limiti qui sotto la lascerebbero passare.
 		if (Double.isNaN(lat) || Double.isNaN(lon)) {
 			JOptionPane.showMessageDialog(finestra, "Latitudine e longitudine devono essere numeri (es. 45.4642).");
 			return;
@@ -265,11 +242,8 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			return;
 		}
 
-		// 4. Fascia: la posizione scelta nel menu (0..3) + 1 dà 1..4.
 		int fascia = comboFascia.getSelectedIndex() + 1;
 
-		// 5. Crea l'oggetto e lo manda al server.
-//	    Il proprietario è l'utente loggato; l'id non si imposta (lo genera il database).
 	try {
 		String proprietario = finestra.getUtente().getUsername();
 
@@ -300,15 +274,9 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	}
 	}
 
-	// Controlla che l'indirizzo sia scritto come "via, numero civico, CAP", per esempio
-	// "via Roma, 12a, 20100": tre parti separate da virgole, la via di almeno 3 caratteri,
-	// il civico di 1-3 cifre seguite al massimo da una lettera, il CAP di esattamente 5 cifre.
-	// Se qualcosa non va avvisa l'utente e restituisce true, altrimenti restituisce false.
 	private boolean controlloIndirizzo(FinestraPrincipale finestra, String indirizzo) {
 		String esempio = "\nScrivilo come: via, numero civico, CAP (es. via Roma, 12a, 20100).";
 
-		// split(",", -1) divide il testo a ogni virgola (il -1 tiene anche le parti vuote,
-		// per esempio dopo una virgola in fondo): devono uscire esattamente tre parti.
 		String[] parti = indirizzo.split(",", -1);
 		if (parti.length != 3) {
 			JOptionPane.showMessageDialog(finestra,
@@ -324,7 +292,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			return true;
 		}
 
-		// Numero civico: conta le cifre iniziali, poi guarda cosa resta dopo.
 		int cifre = 0;
 		while (cifre < civico.length() && civico.charAt(cifre) >= '0' && civico.charAt(cifre) <= '9') {
 			cifre++;
@@ -339,7 +306,6 @@ public class SchermataNuovoRistorante extends PannelloStile {
 			return true;
 		}
 
-		// CAP: esattamente 5 caratteri, tutti cifre.
 		boolean capValido = cap.length() == 5;
 		for (int i = 0; i < cap.length(); i++) {
 			if (cap.charAt(i) < '0' || cap.charAt(i) > '9') {

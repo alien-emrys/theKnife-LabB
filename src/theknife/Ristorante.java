@@ -6,10 +6,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class Ristorante implements Serializable {
-	
-    /** Versione della classe per la serializzazione. */
     private static final long serialVersionUID = 1L;
-    
+
     private int id;
     private String nome;
     private String nazione;
@@ -24,7 +22,7 @@ public class Ristorante implements Serializable {
     private List <String> cucine = new ArrayList<>();
     private double mediaStelle;
     private int numeroRecensioni;
-    
+
     public Ristorante() {
     }
 
@@ -42,7 +40,7 @@ public class Ristorante implements Serializable {
         this.proprietario = proprietario;
         this.cucine = cucine;
     }
-    
+
 	public static int fasciaDaPrezzo(int prezzo) {
 		if (prezzo < 15) {
 			return 1;
@@ -175,5 +173,4 @@ public class Ristorante implements Serializable {
 				+ proprietario + ", cucine=" + cucine + ", mediaStelle=" + mediaStelle + ", numeroRecensioni="
 				+ numeroRecensioni + "]";
 	}
-	
 }

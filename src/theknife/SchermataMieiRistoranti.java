@@ -8,14 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SchermataMieiRistoranti extends PannelloStile {
-
 	private static final long serialVersionUID = 1L;
-	
+
 	private JTable tabella;
 	private DefaultTableModel modelloTabella;
 
-	// Stessi ristoranti della tabella, nello stesso ordine: la riga i della tabella
-	// corrisponde a ristoranti.get(i). Serve per ritrovare l'id del ristorante selezionato.
 	private List<Ristorante> ristoranti = new ArrayList<>();
 
 	public SchermataMieiRistoranti(FinestraPrincipale finestra) {
@@ -27,9 +24,7 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		stileTitolo(titolo, ARANCIONE);
 		add(titolo);
 
-		// --- Tabella ---
 		String[] colonne = {"nome", "città", "indirizzo", "fascia", "media stelle", "recensioni"};
-		// Si ridefinisce isCellEditable per rendere la tabella di sola lettura.
 		modelloTabella = new DefaultTableModel(colonne, 0) {
 			private static final long serialVersionUID = 1L;
 
@@ -49,7 +44,6 @@ public class SchermataMieiRistoranti extends PannelloStile {
 
 		caricaRistoranti(finestra);
 
-		// --- Pulsanti ---
 		JButton btnIndietro = new JButton("INDIETRO");
 		btnIndietro.setBounds(76, 661, 185, 43);
 		stilePulsante(btnIndietro, VERDE);
@@ -79,27 +73,24 @@ public class SchermataMieiRistoranti extends PannelloStile {
 			}
 		});
 		add(btnElimina);
-		
+
 		JButton btnRecensioni = new JButton("RECENSIONI");
 		btnRecensioni.setBounds(637, 661, 185, 43);
 		stilePulsante(btnRecensioni, VERDE);
 		btnRecensioni.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// ristoranteSelezionato avvisa da solo se non è selezionato niente.
 				Ristorante r = ristoranteSelezionato(finestra);
 				if (r == null) {
 					return;
 				}
-				// Il ristoratore è il proprietario: nelle recensioni vedrà anche "Rispondi".
 				finestra.mostra(new SchermataRecensioni(finestra, r, SchermataMieiRistoranti.this));
 			}
 		});
 		add(btnRecensioni);
 	}
 
-	/** Chiede al server i ristoranti del ristoratore loggato e riempie la tabella. */
 	private void caricaRistoranti(FinestraPrincipale finestra) {
-		modelloTabella.setRowCount(0);   // svuota la tabella (utile quando si ricarica dopo un'eliminazione)
+		modelloTabella.setRowCount(0);
 		ristoranti.clear();
 		try {
 			String proprietario = finestra.getUtente().getUsername();
@@ -121,9 +112,8 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		}
 	}
 
-	/** Restituisce il ristorante selezionato, o null (con avviso) se non ce n'è nessuno. */
 	private Ristorante ristoranteSelezionato(FinestraPrincipale finestra) {
-		int riga = tabella.getSelectedRow();   // -1 se nessuna riga è selezionata
+		int riga = tabella.getSelectedRow();
 		if (riga == -1) {
 			JOptionPane.showMessageDialog(finestra, "Seleziona prima un ristorante dalla tabella.");
 			return null;
@@ -135,7 +125,6 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		Ristorante selezionato = ristoranteSelezionato(finestra);
 		if (selezionato == null) return;
 		try {
-			// Si chiede al server il ristorante completo (la lista non contiene le cucine)
 			Ristorante r = finestra.getServer().visualizzaRistorante(selezionato.getId());
 			if (r == null) {
 				JOptionPane.showMessageDialog(finestra, "Ristorante non trovato.");
@@ -160,7 +149,7 @@ public class SchermataMieiRistoranti extends PannelloStile {
 		try {
 			String proprietario = finestra.getUtente().getUsername();
 			if (finestra.getServer().eliminaRistorante(r.getId(), proprietario)) {
-				caricaRistoranti(finestra);   // ricarica la lista aggiornata
+				caricaRistoranti(finestra);
 			} else {
 				JOptionPane.showMessageDialog(finestra, "Eliminazione non riuscita.");
 			}
@@ -169,5 +158,4 @@ public class SchermataMieiRistoranti extends PannelloStile {
 					"Errore", JOptionPane.ERROR_MESSAGE);
 		}
 	}
-
 }
