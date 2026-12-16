@@ -1,8 +1,8 @@
 /*
  * TheKnife - Laboratorio Interdisciplinare B
- * Salvati Giuseppina, matricola 756443
- * Loffredo Emily, matricola 753548
- * Beretta Alberto, matricola 754525
+ * Salvati Giuseppina, matricola 756443, sede VA
+ * Loffredo Emily, matricola 753548, sede VA
+ * Beretta Alberto, matricola 754525, sede VA
  */
 
 /**

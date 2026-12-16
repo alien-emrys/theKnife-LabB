@@ -1,5 +1,5 @@
-Salvati Giuseppina 756443
-Loffredo Emily 753548
-Beretta Alberto 754525
+Salvati Giuseppina 756443 VA
+Loffredo Emily 753548 VA
+Beretta Alberto 754525 VA
 
 Repository GitHub del progetto: https://github.com/alien-emrys/theKnife-LabB
