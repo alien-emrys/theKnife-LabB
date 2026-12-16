@@ -25,7 +25,8 @@ public class RistorantiDAO {
 	 * tutto o niente.
 	 *
 	 * @param ristorante il ristorante da salvare
-	 * @return <code>true</code> se è stato salvato, <code>false</code> se esiste già
+	 * @return <code>true</code> se è stato salvato, <code>false</code> se esiste già o se il
+	 *         proprietario non è registrato
 	 * @throws SQLException se c'è un errore del database
 	 */
 	public static boolean aggiungiRistorante(Ristorante ristorante) throws SQLException {
@@ -209,6 +210,7 @@ public class RistorantiDAO {
 	 * @param c i filtri della ricerca
 	 * @return la lista dei ristoranti trovati, in ordine alfabetico
 	 * @throws SQLException se c'è un errore del database
+	 * @throws IllegalArgumentException se mancano la nazione o la città
 	 */
 	public static List<Ristorante> cercaRistorante(CriteriRicerca c) throws SQLException {
 	    if (c.getNazione() == null || c.getNazione().isBlank() || c.getCitta() == null || c.getCitta().isBlank()) {

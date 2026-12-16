@@ -31,6 +31,7 @@ public class CifraPassword {
 	 *
 	 * @param password la password scritta dall'utente
 	 * @return l'hash in esadecimale, sempre di 64 caratteri
+	 * @throws RuntimeException se Java non conosce SHA-256, cosa che non dovrebbe mai succedere
 	 */
 	public static String cifra(String password) {
 		try {
