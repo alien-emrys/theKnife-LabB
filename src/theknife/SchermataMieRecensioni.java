@@ -1,3 +1,10 @@
+/*
+ * TheKnife - Laboratorio Interdisciplinare B
+ * Salvati Giuseppina, matricola 756443
+ * Loffredo Emily, matricola 753548
+ * Beretta Alberto, matricola 754525
+ */
+
 package theknife;
 
 import javax.swing.*;
@@ -13,8 +20,8 @@ import java.util.List;
  * Schermata con le recensioni scritte dal cliente, che da qui può modificarle o eliminarle.
  *
  * @author Giuseppina Salvati
- * @author Emily COGNOME
- * @author Alberto COGNOME
+ * @author Emily Loffredo
+ * @author Alberto Beretta
  */
 public class SchermataMieRecensioni extends PannelloStile {
     /**

@@ -1,3 +1,10 @@
+/*
+ * TheKnife - Laboratorio Interdisciplinare B
+ * Salvati Giuseppina, matricola 756443
+ * Loffredo Emily, matricola 753548
+ * Beretta Alberto, matricola 754525
+ */
+
 package theknife;
 
 import java.io.Serializable;
@@ -9,8 +16,8 @@ import java.util.List;
  * altri filtri valgono <code>null</code>, vuoto o <code>false</code> quando non vengono usati.
  *
  * @author Giuseppina Salvati
- * @author Emily COGNOME
- * @author Alberto COGNOME
+ * @author Emily Loffredo
+ * @author Alberto Beretta
  */
 public class CriteriRicerca implements Serializable {
     /**

@@ -1,3 +1,10 @@
+/*
+ * TheKnife - Laboratorio Interdisciplinare B
+ * Salvati Giuseppina, matricola 756443
+ * Loffredo Emily, matricola 753548
+ * Beretta Alberto, matricola 754525
+ */
+
 package theknife;
 
 import java.sql.Connection;
@@ -16,8 +23,8 @@ import java.util.Locale;
  * Legge e modifica nel database le recensioni dei clienti e le risposte dei ristoratori.
  *
  * @author Giuseppina Salvati
- * @author Emily COGNOME
- * @author Alberto COGNOME
+ * @author Emily Loffredo
+ * @author Alberto Beretta
  */
 public class RecensioniDAO {
     /**

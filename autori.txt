@@ -1,5 +1,5 @@
-Cognome, Nome, Matricola, Sede (VA o CO)
-Cognome, Nome, Matricola, Sede (VA o CO)
-Cognome, Nome, Matricola, Sede (VA o CO)
+Salvati, Giuseppina, 756443
+Loffredo, Emily, 753548
+Beretta, Alberto, 754525
 
 Repository GitHub del progetto: https://github.com/alien-emrys/theKnife-LabB

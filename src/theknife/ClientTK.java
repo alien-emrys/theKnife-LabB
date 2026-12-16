@@ -1,3 +1,10 @@
+/*
+ * TheKnife - Laboratorio Interdisciplinare B
+ * Salvati Giuseppina, matricola 756443
+ * Loffredo Emily, matricola 753548
+ * Beretta Alberto, matricola 754525
+ */
+
 package theknife;
 
 import java.rmi.NotBoundException;
@@ -11,8 +18,8 @@ import javax.swing.UIManager;
  * Avvia il programma usato da ospiti, clienti e ristoratori.
  *
  * @author Giuseppina Salvati
- * @author Emily COGNOME
- * @author Alberto COGNOME
+ * @author Emily Loffredo
+ * @author Alberto Beretta
  */
 public class ClientTK {
     /**
