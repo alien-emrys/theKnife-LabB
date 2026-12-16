@@ -9,13 +9,39 @@ import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Schermata con le recensioni scritte dal cliente, che da qui può modificarle o eliminarle.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataMieRecensioni extends PannelloStile {
+    /**
+     * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+     */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Tabella con le recensioni.
+     */
     private JTable tabella;
+
+    /**
+     * Righe mostrate nella tabella.
+     */
     private DefaultTableModel modello;
+
+    /**
+     * Recensioni nello stesso ordine delle righe della tabella.
+     */
     private List<Recensione> recensioni = new ArrayList<>();
 
+    /**
+     * Crea la schermata e carica le recensioni del cliente.
+     *
+     * @param finestra la finestra principale del programma
+     */
     public SchermataMieRecensioni(FinestraPrincipale finestra) {
         setLayout(null);
 
@@ -95,6 +121,11 @@ public class SchermataMieRecensioni extends PannelloStile {
         caricaRecensioni(finestra);
     }
 
+    /**
+     * Chiede al server le recensioni del cliente e riempie la tabella.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void caricaRecensioni(FinestraPrincipale finestra) {
         if (finestra == null || finestra.getUtente() == null) {
             return;
@@ -124,6 +155,12 @@ public class SchermataMieRecensioni extends PannelloStile {
         }
     }
 
+    /**
+     * Trova la recensione selezionata nella tabella. Se non c'è, avvisa l'utente.
+     *
+     * @param finestra la finestra principale del programma
+     * @return la recensione selezionata, oppure <code>null</code>
+     */
     private Recensione selezionaRecensione(FinestraPrincipale finestra) {
         int riga = tabella.getSelectedRow();
 
@@ -136,6 +173,11 @@ public class SchermataMieRecensioni extends PannelloStile {
         return recensioni.get(tabella.convertRowIndexToModel(riga));
     }
 
+    /**
+     * Elimina la recensione selezionata, dopo aver chiesto conferma.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void eliminaRecensione(FinestraPrincipale finestra) {
         Recensione recensione = selezionaRecensione(finestra);
 

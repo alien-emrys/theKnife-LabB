@@ -8,20 +8,74 @@ import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Schermata per cercare i ristoranti con uno o più filtri.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataRicerca extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Campi per il luogo in cui cercare.
+	 */
 	private JTextField campoNazione, campoCitta;
+
+	/**
+	 * Campi per il prezzo minimo e massimo in euro.
+	 */
 	private JTextField campoPrezzoMin, campoPrezzoMax;
+
+	/**
+	 * Menu a tendina per la media minima delle stelle.
+	 */
 	private JComboBox<String> comboStelle;
+
+	/**
+	 * Caselle per la consegna a domicilio e la prenotazione online.
+	 */
 	private JCheckBox checkDelivery, checkPrenotazione;
+
+	/**
+	 * Elenco dei tipi di cucina tra cui scegliere.
+	 */
 	private JList<String> listaCucine;
+
+	/**
+	 * Tabella con i ristoranti trovati.
+	 */
 	private JTable tabella;
+
+	/**
+	 * Righe mostrate nella tabella.
+	 */
 	private DefaultTableModel modelloTabella;
+
+	/**
+	 * Scritta con il numero di ristoranti trovati.
+	 */
 	private JLabel lblEsito;
 
+	/**
+	 * Ristoranti nello stesso ordine delle righe della tabella.
+	 */
 	private List<Ristorante> risultati = new ArrayList<>();
 
+	/**
+	 * Crea la schermata. Il luogo parte già compilato con il domicilio dell'utente oppure con il
+	 * luogo scritto dall'ospite.
+	 *
+	 * @param finestra la finestra principale del programma
+	 * @param ospiteNazione la nazione indicata dall'ospite, <code>null</code> se l'utente ha fatto
+	 *         l'accesso
+	 * @param ospiteCitta la città indicata dall'ospite, <code>null</code> se l'utente ha fatto
+	 *         l'accesso
+	 */
 	public SchermataRicerca(FinestraPrincipale finestra,String ospiteNazione, String ospiteCitta) {
 		setLayout(null);
 
@@ -217,6 +271,11 @@ public class SchermataRicerca extends PannelloStile {
 		add(btnRecensioni);
 	}
 
+	/**
+	 * Legge i filtri, chiede al server i ristoranti e riempie la tabella.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void cerca(FinestraPrincipale finestra) {
 		String nazione = campoNazione.getText().trim().toLowerCase();
 		String citta = campoCitta.getText().trim().toLowerCase();
@@ -276,6 +335,11 @@ public class SchermataRicerca extends PannelloStile {
 		}
 	}
 
+	/**
+	 * Apre la finestra con i dettagli del ristorante selezionato.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void mostraDettagli(FinestraPrincipale finestra) {
 		int riga = tabella.getSelectedRow();
 		if (riga < 0) {
@@ -296,6 +360,11 @@ public class SchermataRicerca extends PannelloStile {
 		}
 	}
 
+	/**
+	 * Aggiunge il ristorante selezionato ai preferiti del cliente.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void aggiungiAiPreferiti(FinestraPrincipale finestra) {
 		int riga = tabella.getSelectedRow();
 		if (riga < 0) {

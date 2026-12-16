@@ -10,11 +10,34 @@ import java.awt.event.ActionListener;
 import java.rmi.RemoteException;
 import java.awt.event.ActionEvent;
 
+/**
+ * Schermata per entrare con username e password.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataAccedi extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Campo per lo username.
+	 */
 	private JTextField username;
+
+	/**
+	 * Campo per la password.
+	 */
 	private JPasswordField passwordField;
 
+	/**
+	 * Crea la schermata con i campi e i pulsanti.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	public SchermataAccedi(FinestraPrincipale finestra) {
 		setLayout(null);
 
@@ -72,6 +95,12 @@ public class SchermataAccedi extends PannelloStile {
 		add(btnConferma);
 	}
 
+	/**
+	 * Chiede al server di controllare username e password. Se sono giusti salva l'utente nella
+	 * finestra e apre il menu del suo ruolo.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void verifica(FinestraPrincipale finestra) {
 		String testoUsername = username.getText().trim();
 		String testoPassword = new String(passwordField.getPassword());

@@ -5,7 +5,22 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Legge e modifica nel database i ristoranti e i tipi di cucina.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class RistorantiDAO {
+	/**
+	 * Salva un nuovo ristorante con le sue cucine. Le query sono in una transazione: o si salva
+	 * tutto o niente.
+	 *
+	 * @param ristorante il ristorante da salvare
+	 * @return <code>true</code> se è stato salvato, <code>false</code> se esiste già
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static boolean aggiungiRistorante(Ristorante ristorante) throws SQLException {
 		String sqlInserimento = """
 				INSERT INTO RistorantiTheKnife (nome, nazione, citta, indirizzo,
@@ -64,6 +79,15 @@ public class RistorantiDAO {
 		}
 	}
 
+	/**
+	 * Elimina un ristorante, se appartiene al ristoratore indicato.
+	 *
+	 * @param idRistorante il codice del ristorante
+	 * @param proprietario lo username del ristoratore
+	 * @return <code>true</code> se è stato eliminato, <code>false</code> se non esiste o è di un
+	 *         altro ristoratore
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static boolean eliminaRistorante(int idRistorante, String proprietario) throws SQLException {
 		String sql = "DELETE FROM RistorantiTheKnife WHERE id = ? AND proprietario = ?";
 
@@ -75,6 +99,14 @@ public class RistorantiDAO {
 		}
 	}
 
+	/**
+	 * Legge tutti i dati di un ristorante, con le cucine, la media delle stelle e il numero di
+	 * recensioni.
+	 *
+	 * @param id il codice del ristorante
+	 * @return il ristorante, oppure <code>null</code> se non esiste
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static Ristorante visualizzaRistorante(int id) throws SQLException {
 	    String sqlRistorante = """
 	            SELECT r.*,
@@ -126,6 +158,13 @@ public class RistorantiDAO {
 	    }
 	}
 
+	/**
+	 * Legge i ristoranti di un ristoratore, con la media delle stelle e il numero di recensioni.
+	 *
+	 * @param proprietario lo username del ristoratore
+	 * @return la lista dei ristoranti in ordine alfabetico, vuota se non ce ne sono
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static List<Ristorante> listaRistoranti(String proprietario) throws SQLException {
 	    List<Ristorante> risultati = new ArrayList<>();
 
@@ -156,6 +195,14 @@ public class RistorantiDAO {
 	    return risultati;
 	}
 
+	/**
+	 * Cerca i ristoranti che rispettano i filtri scelti. La query viene composta aggiungendo solo
+	 * le condizioni che servono.
+	 *
+	 * @param c i filtri della ricerca
+	 * @return la lista dei ristoranti trovati, in ordine alfabetico
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static List<Ristorante> cercaRistorante(CriteriRicerca c) throws SQLException {
 	    if (c.getNazione() == null || c.getNazione().isBlank() || c.getCitta() == null || c.getCitta().isBlank()) {
 	        throw new IllegalArgumentException("La località è obbligatoria");
@@ -213,6 +260,14 @@ public class RistorantiDAO {
 	    return risultati;
 	}
 
+	/**
+	 * Cerca i ristoranti che si trovano in una città.
+	 *
+	 * @param nazione la nazione in cui cercare
+	 * @param citta la città in cui cercare
+	 * @return la lista dei ristoranti trovati, in ordine alfabetico
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static List<Ristorante> cercaVicini(String nazione, String citta) throws SQLException {
 	    CriteriRicerca c = new CriteriRicerca();
 	    c.setNazione(nazione);
@@ -220,6 +275,13 @@ public class RistorantiDAO {
 	    return cercaRistorante(c);
 	}
 
+	/**
+	 * Crea un ristorante con i dati della riga corrente di una query.
+	 *
+	 * @param result il risultato della query, già posizionato sulla riga da leggere
+	 * @return il ristorante con i dati letti, senza le cucine
+	 * @throws SQLException se la riga non si può leggere
+	 */
 	public static Ristorante leggiRiga(ResultSet result) throws SQLException {
 		Ristorante r = new Ristorante();
 		r.setId(result.getInt("id"));
@@ -236,6 +298,12 @@ public class RistorantiDAO {
 		return r;
 	}
 
+	/**
+	 * Legge tutti i tipi di cucina presenti nel database.
+	 *
+	 * @return i tipi di cucina in ordine alfabetico
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static List<String> getCucine() throws SQLException {
 	    List<String> cucine = new ArrayList<>();
 	    String sql = "SELECT nome FROM Cucine ORDER BY nome";

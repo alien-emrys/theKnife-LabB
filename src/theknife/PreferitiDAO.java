@@ -4,7 +4,23 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Legge e modifica nel database le liste dei ristoranti preferiti.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class PreferitiDAO {
+	/**
+	 * Aggiunge un ristorante ai preferiti di un cliente.
+	 *
+	 * @param cliente lo username del cliente
+	 * @param idRistorante il codice del ristorante
+	 * @return <code>true</code> se è stato aggiunto, <code>false</code> se c'era già o se il
+	 *         ristorante non esiste
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static boolean aggiungi(String cliente, int idRistorante) throws SQLException {
 		String query = "INSERT INTO Preferiti(cliente,ristorante) VALUES (?,?) ";
 		try(Connection c = DatabaseConnection.getConnection();
@@ -21,6 +37,14 @@ public class PreferitiDAO {
 		}
 	}
 
+	/**
+	 * Toglie un ristorante dai preferiti di un cliente.
+	 *
+	 * @param cliente lo username del cliente
+	 * @param idRistorante il codice del ristorante
+	 * @return <code>true</code> se è stato tolto, <code>false</code> se non era tra i preferiti
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static boolean rimuovi(String cliente, int idRistorante) throws SQLException {
 			String query = "DELETE FROM Preferiti WHERE cliente = ? AND ristorante = ?";
 			try(Connection c = DatabaseConnection.getConnection();
@@ -32,6 +56,13 @@ public class PreferitiDAO {
 			}
 	}
 
+	/**
+	 * Legge i ristoranti preferiti di un cliente, in ordine alfabetico.
+	 *
+	 * @param cliente lo username del cliente
+	 * @return la lista dei preferiti, vuota se non ce ne sono
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static List<Ristorante> visualizza(String cliente) throws SQLException {
 		String query = "SELECT r.* FROM Preferiti p JOIN RistorantiTheKnife r "
 			+"ON r.id = p.ristorante WHERE p.cliente = ? ORDER BY r.nome";

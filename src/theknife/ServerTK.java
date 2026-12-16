@@ -9,7 +9,20 @@ import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
+/**
+ * Avvia il server: si collega al database e rende disponibili i servizi ai client.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class ServerTK {
+	/**
+	 * Chiede i dati per collegarsi al database finché non sono giusti, poi registra i servizi e
+	 * resta acceso fino a quando si preme il pulsante per spegnerlo.
+	 *
+	 * @param args non usati
+	 */
 	public static void main(String[] args) {
 		JTextField campoHost = new JTextField("localhost", 20);
 		JTextField campoUtente = new JTextField("postgres", 20);

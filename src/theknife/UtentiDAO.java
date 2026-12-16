@@ -4,7 +4,30 @@ import java.sql.*;
 
 import java.time.LocalDate;
 
+/**
+ * Legge e modifica nel database gli utenti registrati.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class UtentiDAO {
+	/**
+	 * Salva un nuovo utente. La password viene cifrata e i testi sono portati in minuscolo.
+	 *
+	 * @param username lo username scelto
+	 * @param nome il nome
+	 * @param cognome il cognome
+	 * @param password la password scelta, di massimo 10 caratteri
+	 * @param dataNascita la data di nascita, oppure <code>null</code>
+	 * @param indirizzo l'indirizzo del domicilio
+	 * @param citta la città del domicilio
+	 * @param ruolo "cliente" oppure "ristoratore"
+	 * @param nazione la nazione del domicilio
+	 * @return <code>true</code> se l'utente è stato salvato, <code>false</code> se lo username
+	 *         esiste già o la password è troppo lunga
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static boolean registrazione(String username,String nome,String cognome,String password,LocalDate dataNascita,
 			String indirizzo,String citta,String ruolo,String nazione) throws SQLException{
 		if (password == null || password.length() > 10) {
@@ -37,6 +60,14 @@ public class UtentiDAO {
 		}
 	}
 
+	/**
+	 * Cerca l'utente con lo username e la password indicati.
+	 *
+	 * @param username lo username dell'utente
+	 * @param password la password, non ancora cifrata
+	 * @return i dati dell'utente, oppure <code>null</code> se username o password sono sbagliati
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static Utente login(String username,String password) throws SQLException{
 		String query = "SELECT * FROM Utenti WHERE username = ? AND password = ?";
 
@@ -64,6 +95,13 @@ public class UtentiDAO {
 		}
 	}
 
+	/**
+	 * Elimina un utente. I dati collegati vengono eliminati a cascata dal database.
+	 *
+	 * @param username lo username dell'utente
+	 * @return <code>true</code> se l'utente è stato eliminato, <code>false</code> se non esiste
+	 * @throws SQLException se c'è un errore del database
+	 */
 	public static boolean eliminaAccount(String username) throws SQLException{
 		String query = "DELETE FROM Utenti WHERE username = ?";
 		try(Connection c = DatabaseConnection.getConnection();

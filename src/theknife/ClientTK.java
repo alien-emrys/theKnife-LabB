@@ -7,7 +7,20 @@ import java.rmi.registry.Registry;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 
+/**
+ * Avvia il programma usato da ospiti, clienti e ristoratori.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class ClientTK {
+    /**
+     * Si collega al server e apre il menu iniziale. Se il server non si trova su questo computer,
+     * ne chiede l'indirizzo finché il collegamento riesce o l'utente annulla.
+     *
+     * @param args non usati
+     */
     public static void main(String[] args) {
     	UIManager.put("OptionPane.yesButtonText", "Sì");
     	UIManager.put("OptionPane.noButtonText", "No");
@@ -35,6 +48,13 @@ public class ClientTK {
         finestra.setVisible(true);
     }
 
+    /**
+     * Cerca il server all'indirizzo indicato.
+     *
+     * @param host l'indirizzo del computer su cui gira il server
+     * @return l'oggetto con i servizi del server, oppure <code>null</code> se il server non si
+     *         trova
+     */
     private static TheKnifeService collega(String host) {
         try {
             Registry registry = LocateRegistry.getRegistry(host, TheKnifeService.PORTA);

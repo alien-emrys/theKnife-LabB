@@ -7,15 +7,44 @@ import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Schermata con i ristoranti preferiti del cliente.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataPreferiti extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Tabella con i preferiti.
+	 */
 	private JTable tabella;
+
+	/**
+	 * Righe mostrate nella tabella.
+	 */
 	private DefaultTableModel modelloTabella;
+
+	/**
+	 * Scritta con il numero di preferiti.
+	 */
 	private JLabel lblEsito;
 
+	/**
+	 * Ristoranti nello stesso ordine delle righe della tabella.
+	 */
 	private List<Ristorante> preferiti = new ArrayList<>();
 
+	/**
+	 * Crea la schermata e carica i preferiti del cliente.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	public SchermataPreferiti(FinestraPrincipale finestra) {
 		setLayout(null);
 
@@ -101,6 +130,11 @@ public class SchermataPreferiti extends PannelloStile {
 		caricaPreferiti(finestra);
 	}
 
+	/**
+	 * Chiede al server i preferiti del cliente e riempie la tabella.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void caricaPreferiti(FinestraPrincipale finestra) {
 		try {
 			String cliente = finestra.getUtente().getUsername();
@@ -127,6 +161,12 @@ public class SchermataPreferiti extends PannelloStile {
 		}
 	}
 
+	/**
+	 * Trova il ristorante selezionato nella tabella. Se non c'è, avvisa l'utente.
+	 *
+	 * @param finestra la finestra principale del programma
+	 * @return il ristorante selezionato, oppure <code>null</code>
+	 */
 	private Ristorante ristoranteSelezionato(FinestraPrincipale finestra) {
 		int riga = tabella.getSelectedRow();
 		if (riga < 0) {
@@ -136,6 +176,11 @@ public class SchermataPreferiti extends PannelloStile {
 		return preferiti.get(riga);
 	}
 
+	/**
+	 * Toglie dai preferiti il ristorante selezionato, dopo aver chiesto conferma.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void rimuovi(FinestraPrincipale finestra) {
 		Ristorante r = ristoranteSelezionato(finestra);
 		if (r == null) {
@@ -161,6 +206,11 @@ public class SchermataPreferiti extends PannelloStile {
 		}
 	}
 
+	/**
+	 * Apre la finestra con i dettagli del ristorante selezionato.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void mostraDettagli(FinestraPrincipale finestra) {
 		Ristorante selezionato = ristoranteSelezionato(finestra);
 		if (selezionato == null) {

@@ -9,18 +9,57 @@ import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Schermata con le recensioni di un ristorante. Il cliente può scriverne una, il proprietario può
+ * rispondere, l'ospite le legge in forma anonima.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataRecensioni extends PannelloStile {
+    /**
+     * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+     */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Tabella con le recensioni.
+     */
     private JTable tabella;
+
+    /**
+     * Righe mostrate nella tabella.
+     */
     private DefaultTableModel modello;
+
+    /**
+     * Scritta con la media delle stelle e il numero di recensioni.
+     */
     private JLabel lblRiepilogo;
 
+    /**
+     * Recensioni nello stesso ordine delle righe della tabella.
+     */
     private List<Recensione> recensioni = new ArrayList<>();
 
+    /**
+     * Ristorante di cui si vedono le recensioni.
+     */
     private Ristorante ristorante;
+
+    /**
+     * <code>true</code> se l'utente collegato è il proprietario del ristorante.
+     */
     private boolean proprietario;
 
+    /**
+     * Crea la schermata, mostrando solo i pulsanti che l'utente può usare.
+     *
+     * @param finestra la finestra principale del programma
+     * @param ristorante il ristorante di cui mostrare le recensioni
+     * @param schermataPrecedente la schermata a cui tornare con il pulsante INDIETRO
+     */
     public SchermataRecensioni(FinestraPrincipale finestra,
             Ristorante ristorante, JPanel schermataPrecedente) {
         this.ristorante = ristorante;
@@ -149,6 +188,11 @@ public class SchermataRecensioni extends PannelloStile {
         caricaRecensioni(finestra);
     }
 
+    /**
+     * Chiede al server le recensioni, riempie la tabella e calcola la media delle stelle.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void caricaRecensioni(FinestraPrincipale finestra) {
         if (finestra == null) {
             return;
@@ -195,6 +239,12 @@ public class SchermataRecensioni extends PannelloStile {
         }
     }
 
+    /**
+     * Trova la recensione selezionata nella tabella. Se non c'è, avvisa l'utente.
+     *
+     * @param finestra la finestra principale del programma
+     * @return la recensione selezionata, oppure <code>null</code>
+     */
     private Recensione selezionaRecensione(FinestraPrincipale finestra) {
         int riga = tabella.getSelectedRow();
 
@@ -207,6 +257,11 @@ public class SchermataRecensioni extends PannelloStile {
         return recensioni.get(tabella.convertRowIndexToModel(riga));
     }
 
+    /**
+     * Fa scrivere al proprietario la risposta alla recensione selezionata e la manda al server.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void rispondi(FinestraPrincipale finestra) {
         if (!proprietario) {
             return;
@@ -254,6 +309,11 @@ public class SchermataRecensioni extends PannelloStile {
         }
     }
 
+    /**
+     * Fa cambiare al proprietario la risposta già data alla recensione selezionata.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void modificaRisposta(FinestraPrincipale finestra) {
         if (!proprietario) {
             return;
@@ -301,6 +361,14 @@ public class SchermataRecensioni extends PannelloStile {
         }
     }
 
+    /**
+     * Mostra la finestra in cui scrivere la risposta e la ripropone finché il testo non va bene.
+     *
+     * @param finestra la finestra principale del programma
+     * @param testoIniziale il testo già presente nella casella
+     * @param titolo il titolo della finestra
+     * @return il testo scritto, oppure <code>null</code> se l'utente annulla
+     */
     private String chiediRisposta(FinestraPrincipale finestra, String testoIniziale, String titolo) {
         JTextArea campoRisposta = new JTextArea(5, 35);
         campoRisposta.setFont(new Font("Segoe UI", Font.PLAIN, 18));
@@ -335,6 +403,11 @@ public class SchermataRecensioni extends PannelloStile {
         }
     }
 
+    /**
+     * Elimina la risposta alla recensione selezionata, dopo aver chiesto conferma.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void eliminaRisposta(FinestraPrincipale finestra) {
         if (!proprietario) {
             return;
@@ -382,6 +455,11 @@ public class SchermataRecensioni extends PannelloStile {
         }
     }
 
+    /**
+     * Ricarica le recensioni, per esempio dopo che ne è stata scritta una nuova.
+     *
+     * @param finestra la finestra principale del programma
+     */
     public void aggiorna(FinestraPrincipale finestra) {
         caricaRecensioni(finestra);
     }

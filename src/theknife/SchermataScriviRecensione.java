@@ -8,23 +8,68 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.rmi.RemoteException;
 
+/**
+ * Schermata per scrivere una recensione o per modificarne una già scritta.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataScriviRecensione extends PannelloStile {
+    /**
+     * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+     */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Menu a tendina per le stelle.
+     */
     private JComboBox<Integer> comboBoxStelle;
+
+    /**
+     * Casella per il testo della recensione, che è facoltativo.
+     */
     private JTextArea campoTesto;
+
+    /**
+     * Scritta con il numero di caratteri usati.
+     */
     private JLabel lblCaratteri;
 
+    /**
+     * Codice del ristorante da recensire.
+     */
     private int idRistorante;
+
+    /**
+     * <code>true</code> se si modifica una recensione già scritta, <code>false</code> se è nuova.
+     */
     private boolean modifica;
+
+    /**
+     * Schermata a cui tornare quando si finisce.
+     */
     private JPanel schermataPrecedente;
 
+    /**
+     * Crea la schermata per scrivere una nuova recensione.
+     *
+     * @param finestra la finestra principale del programma
+     * @param ristorante il ristorante da recensire
+     * @param schermataPrecedente la schermata a cui tornare
+     */
     public SchermataScriviRecensione(FinestraPrincipale finestra,
             Ristorante ristorante, JPanel schermataPrecedente) {
         this(finestra, ristorante.getId(), ristorante.getNome(),
                 null, schermataPrecedente);
     }
 
+    /**
+     * Crea la schermata per modificare una recensione, con i campi già compilati.
+     *
+     * @param finestra la finestra principale del programma
+     * @param recensione la recensione da modificare
+     */
     public SchermataScriviRecensione(FinestraPrincipale finestra,
             Recensione recensione) {
         this(finestra, recensione.getIdRistorante(),
@@ -32,6 +77,13 @@ public class SchermataScriviRecensione extends PannelloStile {
     }
 
     /**
+     * Costruttore usato dagli altri due: crea i componenti della schermata.
+     *
+     * @param finestra la finestra principale del programma
+     * @param idRistorante il codice del ristorante da recensire
+     * @param nomeRistorante il nome del ristorante, da mostrare sotto il titolo
+     * @param recensione la recensione da modificare, oppure <code>null</code> se è nuova
+     * @param schermataPrecedente la schermata a cui tornare, oppure <code>null</code>
      * @wbp.parser.constructor
      */
     private SchermataScriviRecensione(FinestraPrincipale finestra,
@@ -145,6 +197,9 @@ public class SchermataScriviRecensione extends PannelloStile {
         add(btnConferma);
     }
 
+    /**
+     * Aggiorna il numero di caratteri e lo colora di arancione se si superano i 250.
+     */
     private void aggiornaContatore() {
         int caratteri = campoTesto.getText().length();
 
@@ -152,6 +207,11 @@ public class SchermataScriviRecensione extends PannelloStile {
         lblCaratteri.setForeground(caratteri > 250 ? ARANCIONE : VERDE);
     }
 
+    /**
+     * Controlla i dati e chiede al server di salvare o modificare la recensione.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void salvaRecensione(FinestraPrincipale finestra) {
         Integer stelle = (Integer) comboBoxStelle.getSelectedItem();
         String testo = campoTesto.getText().trim();
@@ -216,6 +276,11 @@ public class SchermataScriviRecensione extends PannelloStile {
         }
     }
 
+    /**
+     * Torna alla schermata da cui si era partiti.
+     *
+     * @param finestra la finestra principale del programma
+     */
     private void tornaIndietro(FinestraPrincipale finestra) {
         if (modifica) {
             finestra.mostra(new SchermataMieRecensioni(finestra));

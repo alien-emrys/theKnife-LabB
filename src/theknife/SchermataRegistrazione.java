@@ -11,19 +11,74 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 
+/**
+ * Schermata per registrarsi come cliente o come ristoratore.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataRegistrazione extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Campo per lo username.
+	 */
 	private JTextField username;
+
+	/**
+	 * Campo per la password.
+	 */
 	private JPasswordField passwordField;
+
+	/**
+	 * Campo per ripetere la password.
+	 */
 	private JPasswordField passwordField_1;
+
+	/**
+	 * Campo per il nome.
+	 */
 	private JTextField nome;
+
+	/**
+	 * Campo per il cognome.
+	 */
 	private JTextField cognome;
+
+	/**
+	 * Campo per l'indirizzo.
+	 */
 	private JTextField campoIndirizzo;
+
+	/**
+	 * Campo per la città.
+	 */
 	private JTextField campoCitta;
+
+	/**
+	 * Campo per la nazione.
+	 */
 	private JTextField campoNazione;
+
+	/**
+	 * Campo per la data di nascita, nel formato giorno/mese/anno.
+	 */
 	private JFormattedTextField campoData;
+
+	/**
+	 * Menu a tendina per scegliere il ruolo.
+	 */
 	private JComboBox<String> comboBoxRuolo;
 
+	/**
+	 * Crea la schermata con i campi e i pulsanti.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	public SchermataRegistrazione(FinestraPrincipale finestra) {
 		setLayout(null);
 
@@ -186,6 +241,11 @@ public class SchermataRegistrazione extends PannelloStile {
 		add(comboBoxRuolo);
 	}
 
+	/**
+	 * Controlla i dati inseriti e, se vanno bene, chiede al server di registrare l'utente.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void registra(FinestraPrincipale finestra) {
 		String testoUsername = username.getText().trim();
 		String testoPassword = new String(passwordField.getPassword());

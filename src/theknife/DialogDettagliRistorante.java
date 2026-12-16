@@ -4,11 +4,31 @@ import javax.swing.*;
 import java.awt.Dimension;
 import java.awt.event.*;
 
+/**
+ * Finestra che mostra tutti i dettagli di un ristorante, con il numero di recensioni e la media
+ * delle stelle.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class DialogDettagliRistorante extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Posizione verticale della prossima riga da scrivere.
+	 */
 	private int y = 90;
 
+	/**
+	 * Scrive i dettagli del ristorante e aggiunge il pulsante per chiudere.
+	 *
+	 * @param r il ristorante da mostrare
+	 * @param dialog la finestra che contiene questo pannello
+	 */
 	public DialogDettagliRistorante(Ristorante r, JDialog dialog) {
 		setLayout(null);
 		setPreferredSize(new Dimension(900, 600));
@@ -46,6 +66,13 @@ public class DialogDettagliRistorante extends PannelloStile {
 		add(btnChiudi);
 	}
 
+	/**
+	 * Aggiunge una riga con il nome del dato e il suo valore.
+	 *
+	 * @param etichetta il nome del dato, per esempio "nome" o "cucine"
+	 * @param valore il valore da mostrare
+	 * @param altezza l'altezza della riga in pixel, maggiore se il testo può andare a capo
+	 */
 	private void riga(String etichetta, String valore, int altezza) {
 		JLabel lblEtichetta = new JLabel(etichetta);
 		lblEtichetta.setBounds(60, y, 220, 28);
@@ -61,6 +88,12 @@ public class DialogDettagliRistorante extends PannelloStile {
 		y += altezza + 6;
 	}
 
+	/**
+	 * Apre la finestra dei dettagli e aspetta che venga chiusa.
+	 *
+	 * @param finestra la finestra principale del programma
+	 * @param r il ristorante da mostrare
+	 */
 	public static void mostra(FinestraPrincipale finestra, Ristorante r) {
 		JDialog dialog = new JDialog(finestra, "Dettagli del ristorante", true);
 		dialog.setContentPane(new DialogDettagliRistorante(r, dialog));

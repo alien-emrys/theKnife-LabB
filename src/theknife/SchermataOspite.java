@@ -8,11 +8,37 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.JTextField;
 
+/**
+ * Schermata in cui l'ospite indica dove si trova, prima di vedere i ristoranti vicini o di cercare.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataOspite extends PannelloStile{
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Campo per la nazione.
+	 */
 	private JTextField nazione;
+
+	/**
+	 * Campo per la città.
+	 */
 	private JTextField citta;
 
+	/**
+	 * Crea la schermata. I due campi partono già compilati quando l'ospite torna indietro da
+	 * un'altra schermata.
+	 *
+	 * @param finestra la finestra principale del programma
+	 * @param ospiteNazione la nazione da scrivere nel campo, oppure <code>null</code>
+	 * @param ospiteCitta la città da scrivere nel campo, oppure <code>null</code>
+	 */
 	public SchermataOspite(FinestraPrincipale finestra, String ospiteNazione, String ospiteCitta) {
 		setLayout(null);
 

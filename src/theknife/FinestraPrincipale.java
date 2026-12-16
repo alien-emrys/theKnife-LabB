@@ -5,13 +5,35 @@ import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+/**
+ * La finestra del client. Mostra una schermata alla volta e conserva le informazioni che servono a
+ * tutte: il collegamento con il server e l'utente che ha fatto l'accesso.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class FinestraPrincipale extends JFrame {
+    /**
+     * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+     */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Il server a cui le schermate chiedono i servizi.
+     */
     private final TheKnifeService server;
 
+    /**
+     * Utente che ha fatto l'accesso, oppure <code>null</code> per l'ospite.
+     */
     private Utente utente;
 
+    /**
+     * Prepara la finestra: titolo, icona e dimensioni fisse.
+     *
+     * @param server il server a cui è collegato il client
+     */
     public FinestraPrincipale(TheKnifeService server) {
         super("TheKnife");
 
@@ -30,18 +52,38 @@ public class FinestraPrincipale extends JFrame {
 	     }
     }
 
+    /**
+     * Restituisce il server a cui è collegato il client.
+     *
+     * @return l'oggetto con i servizi del server
+     */
     public TheKnifeService getServer() {
         return server;
     }
 
+    /**
+     * Restituisce l'utente che ha fatto l'accesso, oppure <code>null</code> per l'ospite.
+     *
+     * @return l'utente che ha fatto l'accesso, oppure <code>null</code> per l'ospite
+     */
     public Utente getUtente() {
         return utente;
     }
 
+    /**
+     * Cambia l'utente che ha fatto l'accesso, oppure <code>null</code> per l'ospite.
+     *
+     * @param utente l'utente che ha fatto l'accesso, oppure <code>null</code> per l'ospite
+     */
     public void setUtente(Utente utente) {
         this.utente = utente;
     }
 
+    /**
+     * Cambia la schermata visualizzata nella finestra.
+     *
+     * @param schermata la schermata da mostrare
+     */
     public void mostra(JPanel schermata) {
         setContentPane(schermata);
 

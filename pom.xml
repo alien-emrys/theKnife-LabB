@@ -126,6 +126,12 @@
                 <configuration>
                     <show>private</show>
                     <doclint>none</doclint>
+                    <tags>
+                        <tag>
+                            <name>wbp.parser.constructor</name>
+                            <placement>X</placement>
+                        </tag>
+                    </tags>
                     <reportOutputDirectory>${project.basedir}/doc</reportOutputDirectory>
                     <destDir>javadoc</destDir>
                 </configuration>

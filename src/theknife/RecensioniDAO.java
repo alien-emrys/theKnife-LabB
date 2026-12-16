@@ -12,10 +12,27 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Legge e modifica nel database le recensioni dei clienti e le risposte dei ristoratori.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class RecensioniDAO {
+    /**
+     * Costruttore privato: la classe ha solo metodi statici.
+     */
     private RecensioniDAO() {
     }
 
+    /**
+     * Legge tutte le recensioni di un ristorante.
+     *
+     * @param idRistorante il codice del ristorante
+     * @return la lista delle recensioni, vuota se non ce ne sono
+     * @throws SQLException se c'è un errore del database
+     */
     public static List<Recensione> perRistorante(int idRistorante)
             throws SQLException {
         List<Recensione> recensioni = new ArrayList<>();
@@ -47,6 +64,13 @@ public class RecensioniDAO {
         return recensioni;
     }
 
+    /**
+     * Legge tutte le recensioni scritte da un cliente, con il nome dei ristoranti.
+     *
+     * @param cliente lo username del cliente
+     * @return la lista delle recensioni, vuota se non ce ne sono
+     * @throws SQLException se c'è un errore del database
+     */
     public static List<Recensione> perCliente(String cliente)
             throws SQLException {
         List<Recensione> recensioni = new ArrayList<>();
@@ -86,6 +110,15 @@ public class RecensioniDAO {
         return recensioni;
     }
 
+    /**
+     * Salva una nuova recensione. L'autore deve essere un cliente e può recensire ogni ristorante
+     * una volta sola.
+     *
+     * @param recensione la recensione da salvare
+     * @return <code>true</code> se è stata salvata, <code>false</code> se i dati non vanno bene o
+     *         se esiste già
+     * @throws SQLException se c'è un errore del database
+     */
     public static boolean aggiungi(Recensione recensione)
             throws SQLException {
         if (recensione == null || recensione.getCliente() == null) {
@@ -131,6 +164,15 @@ public class RecensioniDAO {
         }
     }
 
+    /**
+     * Cambia le stelle e il testo di una recensione. Se uno dei due è diverso da prima, la risposta
+     * del ristoratore viene cancellata.
+     *
+     * @param recensione la recensione con i nuovi dati
+     * @return <code>true</code> se è stata modificata, <code>false</code> se i dati non vanno bene
+     *         o se non esiste
+     * @throws SQLException se c'è un errore del database
+     */
     public static boolean modifica(Recensione recensione)
             throws SQLException {
         if (recensione == null || recensione.getCliente() == null) {
@@ -170,6 +212,14 @@ public class RecensioniDAO {
         }
     }
 
+    /**
+     * Elimina una recensione, insieme alla sua eventuale risposta.
+     *
+     * @param cliente lo username del cliente
+     * @param idRistorante il codice del ristorante
+     * @return <code>true</code> se è stata eliminata, <code>false</code> se non esiste
+     * @throws SQLException se c'è un errore del database
+     */
     public static boolean elimina(String cliente, int idRistorante)
 
             throws SQLException {
@@ -190,6 +240,17 @@ public class RecensioniDAO {
         }
     }
 
+    /**
+     * Salva la risposta a una recensione. Può rispondere solo il proprietario del ristorante, e
+     * solo se non ha già risposto.
+     *
+     * @param proprietario lo username del ristoratore
+     * @param cliente lo username del cliente
+     * @param idRistorante il codice del ristorante
+     * @param testo il testo della risposta, da 1 a 250 caratteri
+     * @return <code>true</code> se la risposta è stata salvata, <code>false</code> altrimenti
+     * @throws SQLException se c'è un errore del database
+     */
     public static boolean rispondi(String proprietario,
                                    String cliente,
                                    int idRistorante,
@@ -229,6 +290,16 @@ public class RecensioniDAO {
         }
     }
 
+    /**
+     * Cambia il testo di una risposta già data dal proprietario del ristorante.
+     *
+     * @param proprietario lo username del ristoratore
+     * @param cliente lo username del cliente
+     * @param idRistorante il codice del ristorante
+     * @param testo il nuovo testo della risposta, da 1 a 250 caratteri
+     * @return <code>true</code> se la risposta è stata modificata, <code>false</code> altrimenti
+     * @throws SQLException se c'è un errore del database
+     */
     public static boolean modificaRisposta(String proprietario,
                                            String cliente,
                                            int idRistorante,
@@ -265,6 +336,15 @@ public class RecensioniDAO {
         }
     }
 
+    /**
+     * Elimina la risposta del proprietario e lascia la recensione del cliente.
+     *
+     * @param proprietario lo username del ristoratore
+     * @param cliente lo username del cliente
+     * @param idRistorante il codice del ristorante
+     * @return <code>true</code> se la risposta è stata eliminata, <code>false</code> altrimenti
+     * @throws SQLException se c'è un errore del database
+     */
     public static boolean eliminaRisposta(String proprietario,
                                           String cliente,
                                           int idRistorante)

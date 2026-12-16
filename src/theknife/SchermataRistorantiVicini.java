@@ -8,15 +8,53 @@ import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Schermata con i ristoranti della città in cui abita l'utente o in cui si trova l'ospite.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataRistorantiVicini extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Nazione e città in cui cercare.
+	 */
 	private String nazione, citta;
+
+	/**
+	 * Tabella con i ristoranti trovati.
+	 */
 	private JTable tabella;
+
+	/**
+	 * Righe mostrate nella tabella.
+	 */
 	private DefaultTableModel modelloTabella;
+
+	/**
+	 * Scritta con il numero di ristoranti trovati.
+	 */
 	private JLabel lblEsito;
 
+	/**
+	 * Ristoranti nello stesso ordine delle righe della tabella.
+	 */
 	private List<Ristorante> risultati = new ArrayList<>();
 
+	/**
+	 * Crea la schermata e fa subito la ricerca.
+	 *
+	 * @param finestra la finestra principale del programma
+	 * @param ospiteNazione la nazione indicata dall'ospite, <code>null</code> se l'utente ha fatto
+	 *         l'accesso
+	 * @param ospiteCitta la città indicata dall'ospite, <code>null</code> se l'utente ha fatto
+	 *         l'accesso
+	 */
 	public SchermataRistorantiVicini(FinestraPrincipale finestra, String ospiteNazione, String ospiteCitta) {
 		setLayout(null);
 
@@ -122,6 +160,11 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		cerca(finestra);
 	}
 
+	/**
+	 * Chiede al server i ristoranti della città e riempie la tabella.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void cerca(FinestraPrincipale finestra) {
 		try {
 			risultati = finestra.getServer().ristorantiVicini(nazione, citta);
@@ -147,6 +190,11 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		}
 	}
 
+	/**
+	 * Apre la finestra con i dettagli del ristorante selezionato.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void mostraDettagli(FinestraPrincipale finestra) {
 		int riga = tabella.getSelectedRow();
 		if (riga < 0) {
@@ -167,6 +215,11 @@ public class SchermataRistorantiVicini extends PannelloStile {
 		}
 	}
 
+	/**
+	 * Aggiunge il ristorante selezionato ai preferiti del cliente.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void aggiungiAiPreferiti(FinestraPrincipale finestra) {
 		int riga = tabella.getSelectedRow();
 		if (riga < 0) {

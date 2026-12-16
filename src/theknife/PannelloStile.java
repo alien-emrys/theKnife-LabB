@@ -6,12 +6,35 @@ import java.rmi.RemoteException;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.*;
 
+/**
+ * Base di tutte le schermate. Disegna lo sfondo e raccoglie i metodi comuni per l'aspetto dei
+ * componenti, i controlli sui dati scritti dall'utente e i messaggi.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class PannelloStile extends JPanel {
+    /**
+     * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+     */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Posizione dell'immagine di sfondo.
+     */
     private static final URL PERCORSO = PannelloStile.class.getResource("/immagini/sfondo.png");
+
+    /**
+     * Immagine di sfondo, oppure <code>null</code> se il file non c'è.
+     */
     private static final Image SFONDO = (PERCORSO != null) ? new ImageIcon(PERCORSO).getImage() : null;
 
+    /**
+     * Disegna l'immagine di sfondo, adattata alle dimensioni del pannello.
+     *
+     * @param g l'oggetto usato per disegnare
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -20,6 +43,15 @@ public class PannelloStile extends JPanel {
         }
     }
 
+	 /**
+	  * Controlla che un testo non superi la lunghezza massima. Se la supera mostra un avviso.
+	  *
+	  * @param finestra la finestra principale del programma
+	  * @param campo il nome del campo, da scrivere nell'avviso
+	  * @param testo il testo da controllare
+	  * @param massimo il numero massimo di caratteri
+	  * @return <code>true</code> se il testo è troppo lungo, <code>false</code> se va bene
+	  */
 	 protected static boolean controlloLunghezza(FinestraPrincipale finestra, String campo, String testo, int massimo) {
 		 if (testo.length() > massimo) {
 			 JOptionPane.showMessageDialog(finestra, campo + " può avere al massimo " + massimo + " caratteri.");
@@ -28,6 +60,18 @@ public class PannelloStile extends JPanel {
 		 return false;
 	 }
 
+	 /**
+	  * Controlla che un testo contenga solo lettere, spazi, apostrofi e trattini. Se c'è altro
+	  * mostra un avviso.
+	  *
+	  * @param finestra la finestra principale del programma
+	  * @param campo il nome del campo, da scrivere nell'avviso
+	  * @param testo il testo da controllare
+	  * @param puntoAmmesso <code>true</code> se è permesso anche il punto, come per le città e le
+	  *         nazioni
+	  * @return <code>true</code> se il testo contiene caratteri non ammessi, <code>false</code> se
+	  *         va bene
+	  */
 	 protected static boolean controlloSintassi(FinestraPrincipale finestra, String campo, String testo, boolean puntoAmmesso) {
 		 String regola = puntoAmmesso ? "[\\p{L} '’\\-.]+" : "[\\p{L} '’\\-]+";
 		 if (!testo.matches(regola)) {
@@ -40,29 +84,65 @@ public class PannelloStile extends JPanel {
 		 return false;
 	 }
 
+	 /**
+	  * Mostra un messaggio con il testo centrato.
+	  *
+	  * @param finestra la finestra principale del programma
+	  * @param titolo il titolo della finestra del messaggio
+	  * @param testo il testo da mostrare
+	  */
 	 protected static void messaggioBenvenuto(FinestraPrincipale finestra, String titolo, String testo) {
 	 	JLabel scritta = new JLabel("<html><div style='text-align:center;'>"
 	 			+ testo.replace("\n", "<br>") + "</div></html>", SwingConstants.CENTER);
 	 	JOptionPane.showMessageDialog(finestra, scritta, titolo, JOptionPane.PLAIN_MESSAGE);
 	 }
 
+	 /**
+	  * Dà a una scritta l'aspetto dei titoli.
+	  *
+	  * @param titolo la scritta da modificare
+	  * @param colore il colore del testo
+	  */
 	 protected static void stileTitolo(JLabel titolo, Color colore) {
 	     titolo.setFont(new Font("Segoe UI", Font.BOLD, 40));
 	     titolo.setHorizontalAlignment(SwingConstants.CENTER);
 	     titolo.setForeground(colore);
 	 }
 
+	 /**
+	  * Dà a una scritta l'aspetto usato in tutte le schermate.
+	  *
+	  * @param scritta la scritta da modificare
+	  */
 	 protected static void stileScritta(JLabel scritta) {
 	     scritta.setFont(new Font("Segoe UI", Font.BOLD, 18));
 	 }
 
+	 /**
+	  * Dà a un campo di testo l'aspetto usato in tutte le schermate.
+	  *
+	  * @param campo il campo da modificare
+	  */
 	 protected static void stileCampo(JTextField campo) {
 	     campo.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 18));
 	 }
 
+    /**
+     * Verde usato per i pulsanti, i testi e le tabelle.
+     */
     public static final Color VERDE = new Color(0x004740);
+
+    /**
+     * Arancione usato per i titoli e per i pulsanti più importanti.
+     */
     public static final Color ARANCIONE = new Color(0xED351A);
 
+    /**
+     * Dà a un pulsante l'aspetto usato in tutte le schermate.
+     *
+     * @param pulsante il pulsante da modificare
+     * @param colore il colore di sfondo
+     */
     protected static void stilePulsante(JButton pulsante, Color colore) {
         pulsante.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 20));
         pulsante.setForeground(Color.WHITE);
@@ -74,6 +154,11 @@ public class PannelloStile extends JPanel {
         animaPulsante(pulsante);
     }
 
+	 /**
+	  * Scurisce il pulsante quando ci si passa sopra con il mouse e quando viene premuto.
+	  *
+	  * @param pulsante il pulsante da animare
+	  */
 	 protected static void animaPulsante(JButton pulsante) {
 	     Color normale = pulsante.getBackground();
 	     pulsante.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -89,11 +174,24 @@ public class PannelloStile extends JPanel {
 	     });
  }
 
+	/**
+	 * Dà a un menu a tendina l'aspetto usato in tutte le schermate.
+	 *
+	 * @param tendina il menu a tendina da modificare
+	 */
 	protected static void stileTendina(JComboBox<?> tendina) {
 	    tendina.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 18));
 	    tendina.setBackground(Color.WHITE);
 	}
 
+	 /**
+	  * Chiede se si vuole davvero annullare e, in caso di risposta positiva, passa a un'altra
+	  * schermata.
+	  *
+	  * @param finestra la finestra principale del programma
+	  * @param schermata la schermata da mostrare se si annulla
+	  * @param personalizza la frase da aggiungere alla domanda
+	  */
 	 protected static void warningAnnulla(FinestraPrincipale finestra,JPanel schermata,String personalizza) {
 		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero annullare l'operazione? "+personalizza,
 					"ANNULLA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
@@ -101,12 +199,24 @@ public class PannelloStile extends JPanel {
 				finestra.mostra(schermata);
      }
 
+	 /**
+	  * Chiede di confermare un'operazione.
+	  *
+	  * @param finestra la finestra principale del programma
+	  * @param personalizza la frase da aggiungere alla domanda
+	  * @return la risposta dell'utente, come costante di <code>JOptionPane</code>
+	  */
 	 protected static int warningConferma(FinestraPrincipale finestra,String personalizza) {
 		 int scelta = JOptionPane.showConfirmDialog(finestra, "Vuoi davvero confermare l'operazione? "+personalizza,
 				 "CONFERMA OPERAZIONE",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
 		 return scelta;
 	 }
 
+	/**
+	 * Chiede la password e, se è giusta, elimina l'account e torna al menu iniziale.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	protected static void warningEliminaAccount(FinestraPrincipale finestra) {
 		String messaggio = "Vuoi davvero eliminare il tuo account?\nL'operazione non si può annullare.";
 		if ("ristoratore".equals(finestra.getUtente().getRuolo())) {
@@ -147,6 +257,12 @@ public class PannelloStile extends JPanel {
 		}
 	}
 
+	/**
+	 * Dà a una tabella l'aspetto usato in tutte le schermate.
+	 *
+	 * @param tabella la tabella da modificare
+	 * @param scroll il pannello con la barra di scorrimento che contiene la tabella
+	 */
 	protected static void stileTabella(JTable tabella, JScrollPane scroll) {
 		tabella.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 16));
 		tabella.setForeground(VERDE);

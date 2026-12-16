@@ -4,9 +4,24 @@ import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.event.*;
 
+/**
+ * Prima schermata del programma: da qui ci si registra, si accede oppure si continua come ospite.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class MenuIniziale extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Crea il menu con i suoi pulsanti.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	public MenuIniziale(FinestraPrincipale finestra) {
 		setLayout(null);
 

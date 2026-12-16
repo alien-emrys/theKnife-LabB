@@ -6,9 +6,25 @@ import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
+/**
+ * Menu del ristoratore: inserimento di un ristorante, elenco dei propri ristoranti, uscita ed
+ * eliminazione dell'account.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class MenuRistoratore extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Crea il menu con i suoi pulsanti.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	public MenuRistoratore(FinestraPrincipale finestra) {
 		setLayout(null);
 

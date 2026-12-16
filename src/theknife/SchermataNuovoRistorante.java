@@ -10,16 +10,54 @@ import java.util.List;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+/**
+ * Schermata con cui il ristoratore inserisce un nuovo ristorante.
+ *
+ * @author Giuseppina Salvati
+ * @author Emily COGNOME
+ * @author Alberto COGNOME
+ */
 public class SchermataNuovoRistorante extends PannelloStile {
+	/**
+	 * Versione della classe, usata da Java quando trasforma gli oggetti in byte.
+	 */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Campi per nome, nazione, città e indirizzo.
+	 */
 	private JTextField campoNome, campoNazione, campoCitta, campoIndirizzo;
+
+	/**
+	 * Campi per le coordinate.
+	 */
 	private JTextField campoLatitudine, campoLongitudine;
+
+	/**
+	 * Menu a tendina per la fascia di prezzo.
+	 */
 	private JComboBox<String> comboFascia;
+
+	/**
+	 * Caselle per la consegna a domicilio e la prenotazione online.
+	 */
 	private JCheckBox checkDelivery, checkPrenotazione;
+
+	/**
+	 * Elenco dei tipi di cucina già presenti nel database.
+	 */
 	private JList<String> listaCucine;
+
+	/**
+	 * Campo per scrivere altri tipi di cucina, separati da virgole.
+	 */
 	private JTextField campoNuovaCucina;
 
+	/**
+	 * Crea la schermata e carica l'elenco delle cucine.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	public SchermataNuovoRistorante(FinestraPrincipale finestra) {
 		setLayout(null);
 
@@ -174,6 +212,11 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		add(btnConferma);
 	}
 
+	/**
+	 * Controlla i dati inseriti e, se vanno bene, chiede al server di salvare il ristorante.
+	 *
+	 * @param finestra la finestra principale del programma
+	 */
 	private void registra(FinestraPrincipale finestra) {
 		String nome = campoNome.getText().trim().toLowerCase();
 		String nazione = campoNazione.getText().trim().toLowerCase();
@@ -274,6 +317,14 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	}
 	}
 
+	/**
+	 * Controlla che l'indirizzo sia scritto come "via, numero civico, CAP". Se non lo è mostra un
+	 * avviso.
+	 *
+	 * @param finestra la finestra principale del programma
+	 * @param indirizzo l'indirizzo da controllare
+	 * @return <code>true</code> se l'indirizzo è sbagliato, <code>false</code> se va bene
+	 */
 	private boolean controlloIndirizzo(FinestraPrincipale finestra, String indirizzo) {
 		String esempio = "\nScrivilo come: via, numero civico, CAP (es. via Roma, 12a, 20100).";
 
