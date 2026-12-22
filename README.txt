@@ -32,17 +32,19 @@ Al posto di PASSWORD va scritta la password dell'utente postgres di PostgreSQL:
 
     mvn -Pdatabase "-Dpassword=PASSWORD"
 
-Il comando crea il database dbtk, le tabelle e i 102 ristoranti iniziali. Alla fine
-deve comparire BUILD SUCCESS.
+Il comando crea il database dbtk, le tabelle, i 102 ristoranti iniziali e i dati di
+prova (utenti, recensioni e preferiti, vedi il punto 4). Alla fine deve comparire
+BUILD SUCCESS.
 
 Se l'utente non è postgres, o se PostgreSQL è su un altro computer, si aggiungono:
 
     mvn -Pdatabase "-Dpassword=PASSWORD" "-Dutente=UTENTE" "-Dhost=INDIRIZZO"
 
 ATTENZIONE: il comando va usato solo la prima volta, oppure per ripartire da zero.
-Se il database esiste già, cancella gli utenti, le recensioni, i preferiti e i
-ristoranti aggiunti. In questo caso Maven segnala con un errore che dbtk esiste già,
-ma va avanti lo stesso: conta che alla fine ci sia BUILD SUCCESS.
+Se il database esiste già, cancella tutto quello che è stato aggiunto o modificato
+con il programma e rimette i dati iniziali e quelli di prova. In questo caso Maven
+segnala con un errore che dbtk esiste già, ma va avanti lo stesso: conta che alla
+fine ci sia BUILD SUCCESS.
 
 Senza Maven: creare da pgAdmin un database vuoto chiamato dbtk ed eseguire, in
 quest'ordine, src/database/crea_tabelle.sql e src/database/dati.sql.
@@ -77,8 +79,18 @@ Poi, da un altro terminale, si avvia il client. Se ne possono aprire più di uno
 Se il server è su un altro computer, il client ne chiede l'indirizzo. In questo caso il
 firewall del computer con il server deve permettere le connessioni a Java.
 
-Non ci sono utenti già registrati: si creano dal programma. Per provare la ricerca si
-può usare la città Tokyo, nazione Giappone.
+Nel database ci sono già questi utenti di prova (descritti nel manuale utente, 8.2):
+
+    username         password     ruolo
+    mario.rossi      mario123     cliente
+    giulia.bianchi   giulia123    cliente
+    luca.verdi       luca123      cliente
+    anna.neri        anna123      ristoratore
+    marco.ferri      marco123     ristoratore
+    sara.conti       sara123      ristoratore
+
+Altri utenti si possono registrare dal programma. Per provare la ricerca si può
+usare la città Tokyo, nazione Giappone.
 
 
 5. LIBRERIE USATE
