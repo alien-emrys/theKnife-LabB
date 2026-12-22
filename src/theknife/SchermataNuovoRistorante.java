@@ -181,6 +181,13 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		scroll.setBounds(749, 330, 224, 150);
 		add(scroll);
 
+		JLabel lblTogli = new JLabel("<html>per togliere una cucina<br>già scelta, fai di nuovo<br>CTRL+clic su di essa.</html>");
+		lblTogli.setVerticalAlignment(SwingConstants.TOP);
+		lblTogli.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 15));
+		lblTogli.setForeground(VERDE);
+		lblTogli.setBounds(572, 335, 170, 70);
+		add(lblTogli);
+
 		JLabel lblNuova = new JLabel ("altre cucine (separate da virgole)");
 		lblNuova.setBounds(572, 490, 366, 30);
 		stileScritta(lblNuova);
