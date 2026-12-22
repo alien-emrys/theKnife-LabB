@@ -235,9 +235,9 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	 * @param finestra la finestra principale del programma
 	 */
 	private void registra(FinestraPrincipale finestra) {
-		String nome = campoNome.getText().trim().toLowerCase();
-		String nazione = campoNazione.getText().trim().toLowerCase();
-		String citta = campoCitta.getText().trim().toLowerCase();
+		String nome = controlloSpaziIndirizzo(campoNome.getText()).toLowerCase();
+		String nazione = controlloSpaziIndirizzo(campoNazione.getText()).toLowerCase();
+		String citta = controlloSpaziIndirizzo(campoCitta.getText()).toLowerCase();
 		String indirizzo = campoIndirizzo.getText().trim().toLowerCase();
 		String testoLat = campoLatitudine.getText().trim().replace(',', '.');
 		String testoLon = campoLongitudine.getText().trim().replace(',', '.');
@@ -263,6 +263,11 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		if (controlloIndirizzo(finestra, indirizzo)) {
 			return;
 		}
+		int virgola1 = indirizzo.indexOf(',');
+		int virgola2 = indirizzo.indexOf(',', virgola1 + 1);
+		indirizzo = controlloSpaziIndirizzo(indirizzo.substring(0, virgola1)) + ", "
+				+ indirizzo.substring(virgola1 + 1, virgola2).trim() + ", "
+				+ indirizzo.substring(virgola2 + 1).trim();
 
 		Set<String> cucineScelte = new LinkedHashSet<>(listaCucine.getSelectedValuesList());
 
@@ -332,6 +337,24 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		JOptionPane.showMessageDialog(finestra, "Errore di comunicazione con il server.",
 				"Errore", JOptionPane.ERROR_MESSAGE);
 	}
+	}
+
+	/**
+	 * Toglie gli spazi all'inizio e alla fine del testo e riduce a uno solo gli spazi ripetuti.
+	 * Serve a salvare nomi e indirizzi sempre nello stesso modo, così che lo stesso ristorante
+	 * scritto con spazi diversi venga riconosciuto come già presente.
+	 *
+	 * @param testo il testo scritto dall'utente
+	 * @return il testo senza spazi in più
+	 */
+	private static String controlloSpaziIndirizzo(String testo) {
+		StringBuilder risultato = new StringBuilder();
+		for (char c : testo.trim().toCharArray()) {
+			if (c != ' ' || risultato.charAt(risultato.length() - 1) != ' ') {
+				risultato.append(c);
+			}
+		}
+		return risultato.toString();
 	}
 
 	/**

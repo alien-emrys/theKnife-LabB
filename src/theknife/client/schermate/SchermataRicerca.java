@@ -396,6 +396,8 @@ public class SchermataRicerca extends PannelloStile {
 			boolean aggiunto = finestra.getServer().aggiungiPreferito(finestra.getUtente().getUsername(), r.getId());
 			if (aggiunto) {
 				JOptionPane.showMessageDialog(finestra, "\"" + r.getNome() + "\" è stato aggiunto ai preferiti.");
+			} else if (finestra.getServer().visualizzaRistorante(r.getId()) == null) {
+				JOptionPane.showMessageDialog(finestra, "Il ristorante non esiste più.");
 			} else {
 				JOptionPane.showMessageDialog(finestra, "Questo ristorante è già tra i tuoi preferiti.");
 			}
