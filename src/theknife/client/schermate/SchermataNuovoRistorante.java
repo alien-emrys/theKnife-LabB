@@ -235,9 +235,9 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	 * @param finestra la finestra principale del programma
 	 */
 	private void registra(FinestraPrincipale finestra) {
-		String nome = controlloSpaziIndirizzo(campoNome.getText()).toLowerCase();
-		String nazione = controlloSpaziIndirizzo(campoNazione.getText()).toLowerCase();
-		String citta = controlloSpaziIndirizzo(campoCitta.getText()).toLowerCase();
+		String nome = sistemaSpazi(campoNome.getText()).toLowerCase();
+		String nazione = sistemaSpazi(campoNazione.getText()).toLowerCase();
+		String citta = sistemaSpazi(campoCitta.getText()).toLowerCase();
 		String indirizzo = campoIndirizzo.getText().trim().toLowerCase();
 		String testoLat = campoLatitudine.getText().trim().replace(',', '.');
 		String testoLon = campoLongitudine.getText().trim().replace(',', '.');
@@ -265,7 +265,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 		}
 		int virgola1 = indirizzo.indexOf(',');
 		int virgola2 = indirizzo.indexOf(',', virgola1 + 1);
-		indirizzo = controlloSpaziIndirizzo(indirizzo.substring(0, virgola1)) + ", "
+		indirizzo = sistemaSpazi(indirizzo.substring(0, virgola1)) + ", "
 				+ indirizzo.substring(virgola1 + 1, virgola2).trim() + ", "
 				+ indirizzo.substring(virgola2 + 1).trim();
 
@@ -347,7 +347,7 @@ public class SchermataNuovoRistorante extends PannelloStile {
 	 * @param testo il testo scritto dall'utente
 	 * @return il testo senza spazi in più
 	 */
-	private static String controlloSpaziIndirizzo(String testo) {
+	private static String sistemaSpazi(String testo) {
 		StringBuilder risultato = new StringBuilder();
 		for (char c : testo.trim().toCharArray()) {
 			if (c != ' ' || risultato.charAt(risultato.length() - 1) != ' ') {
