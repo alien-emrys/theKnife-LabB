@@ -62,21 +62,14 @@
                                 <filter>
                                     <artifact>theknife:theknife</artifact>
                                     <includes>
-                                        <include>theknife/ServerTK*.class</include>
-                                        <include>theknife/TheKnifeService*.class</include>
-                                        <include>theknife/DatabaseConnection*.class</include>
-                                        <include>theknife/CifraPassword*.class</include>
-                                        <include>theknife/*DAO*.class</include>
-                                        <include>theknife/Utente.class</include>
-                                        <include>theknife/Ristorante.class</include>
-                                        <include>theknife/Recensione.class</include>
-                                        <include>theknife/CriteriRicerca.class</include>
+                                        <include>theknife/*.class</include>
+                                        <include>theknife/server/**</include>
                                     </includes>
                                 </filter>
                             </filters>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>theknife.ServerTK</mainClass>
+                                    <mainClass>theknife.server.ServerTK</mainClass>
                                 </transformer>
                             </transformers>
                         </configuration>
@@ -98,17 +91,13 @@
                                 <filter>
                                     <artifact>theknife:theknife</artifact>
                                     <excludes>
-                                        <exclude>theknife/ServerTK*.class</exclude>
-                                        <exclude>theknife/TheKnifeServiceImpl*.class</exclude>
-                                        <exclude>theknife/DatabaseConnection*.class</exclude>
-                                        <exclude>theknife/CifraPassword*.class</exclude>
-                                        <exclude>theknife/*DAO*.class</exclude>
+                                        <exclude>theknife/server/**</exclude>
                                     </excludes>
                                 </filter>
                             </filters>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>theknife.ClientTK</mainClass>
+                                    <mainClass>theknife.client.ClientTK</mainClass>
                                 </transformer>
                             </transformers>
                         </configuration>

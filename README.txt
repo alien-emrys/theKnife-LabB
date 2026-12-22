@@ -6,7 +6,8 @@ Autori: vedi il file autori.txt
 
 CONTENUTO DEL REPOSITORY
 ------------------------
-src/       codice sorgente (package theknife), immagini dell'interfaccia (src/immagini)
+src/       codice sorgente (package theknife con i sotto-package server, server.dao,
+           client e client.schermate), immagini dell'interfaccia (src/immagini)
            e script SQL per creare il database (src/database)
 lib/       librerie esterne (driver JDBC di PostgreSQL)
 bin/       eseguibili: serverTK.jar e clientTK.jar

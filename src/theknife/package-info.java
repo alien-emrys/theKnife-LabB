@@ -6,16 +6,15 @@
  */
 
 /**
- * Contiene tutte le classi di TheKnife, un'applicazione per cercare e recensire ristoranti.
+ * Contiene le classi comuni di TheKnife, un'applicazione per cercare e recensire ristoranti.
  * <p>
- * Le classi si dividono in tre gruppi: quelle del server, che lavora sul database, quelle del
- * client, con le schermate, e quelle usate da tutti e due per scambiarsi i dati.
+ * Qui si trovano l'interfaccia remota {@link theknife.TheKnifeService}, con cui client e server
+ * comunicano, e le classi dei dati che si scambiano: utenti, ristoranti, recensioni e criteri di
+ * ricerca. Le classi del server sono nel package {@link theknife.server}, quelle del client nel
+ * package {@link theknife.client}.
  *
- * @see theknife.ServerTK
- * @see theknife.TheKnifeServiceImpl
- * @see theknife.ClientTK
- * @see theknife.FinestraPrincipale
- * @see theknife.TheKnifeService
+ * @see theknife.server.ServerTK
+ * @see theknife.client.ClientTK
  *
  * @author Giuseppina Salvati
  * @author Emily Loffredo

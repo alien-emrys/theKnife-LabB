@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"theknife"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"theknife"},{"l":"theknife.client"},{"l":"theknife.client.schermate"},{"l":"theknife.server"},{"l":"theknife.server.dao"}];updateSearchResults();
