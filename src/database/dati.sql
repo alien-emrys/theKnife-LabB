@@ -298,3 +298,34 @@ INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (101, 'vegana');
 INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (101, 'biologica');
 INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (102, 'giapponese');
 INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (102, 'sushi');
+
+
+INSERT INTO Utenti (username, nome, cognome, password, data_nascita, indirizzo, citta, ruolo, nazione) VALUES ('mario.rossi', 'mario', 'rossi', 'b4728a4cdc82644eb648f4f4a26844e94557d56356b1b615c6698e81f7907601', '1998-03-12', 'via garibaldi 10', 'milano', 'cliente', 'italia');
+INSERT INTO Utenti (username, nome, cognome, password, data_nascita, indirizzo, citta, ruolo, nazione) VALUES ('giulia.bianchi', 'giulia', 'bianchi', '6ae18f5442e4a04220c72227f73079ceb470095a448bbc4030d99eecab059be5', '1995-07-21', 'corso buenos aires 5', 'milano', 'cliente', 'italia');
+INSERT INTO Utenti (username, nome, cognome, password, data_nascita, indirizzo, citta, ruolo, nazione) VALUES ('luca.verdi', 'luca', 'verdi', '0490537906e872405d9ddfd76f58676fe267bb8655f6b097011e9931963346d9', NULL, 'via roma 3', 'torino', 'cliente', 'italia');
+INSERT INTO Utenti (username, nome, cognome, password, data_nascita, indirizzo, citta, ruolo, nazione) VALUES ('anna.neri', 'anna', 'neri', '7f92063f461ca1991c0f734dca11d2c98d30e14f08c0e5a7f8e631eca3bc1b52', '1980-01-15', 'via dante 15', 'milano', 'ristoratore', 'italia');
+INSERT INTO Utenti (username, nome, cognome, password, data_nascita, indirizzo, citta, ruolo, nazione) VALUES ('marco.ferri', 'marco', 'ferri', '729205b953d3ed92521af557c6384d88964c37c38798772f2e107232a6d1ad7b', '1975-05-10', 'via po 20', 'torino', 'ristoratore', 'italia');
+INSERT INTO Utenti (username, nome, cognome, password, data_nascita, indirizzo, citta, ruolo, nazione) VALUES ('sara.conti', 'sara', 'conti', '926b4b8a00cfab44b758450fa6bf188d4bf8541c2fd6b3d9b93d152d43a99f64', '1988-09-03', 'via del corso 50', 'roma', 'ristoratore', 'italia');
+
+INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online, proprietario) VALUES (103, 'trattoria da anna', 'italia', 'milano', 'via dante, 15, 20121', 45.466900, 9.185500, 2, TRUE, FALSE, 'anna.neri');
+INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online, proprietario) VALUES (104, 'pizzeria da marco', 'italia', 'torino', 'via po, 20, 10123', 45.068600, 7.693000, 1, TRUE, FALSE, 'marco.ferri');
+INSERT INTO RistorantiTheKnife (id, nome, nazione, citta, indirizzo, latitudine, longitudine, fascia, delivery, prenotazione_online, proprietario) VALUES (105, 'la cucina di sara', 'italia', 'roma', 'via del corso, 50, 00186', 41.901000, 12.480000, 3, FALSE, TRUE, 'sara.conti');
+SELECT setval(pg_get_serial_sequence('ristorantitheknife', 'id'), (SELECT MAX(id) FROM RistorantiTheKnife));
+INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (103, 'italiana');
+INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (103, 'cucina tradizionale');
+INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (104, 'pizza');
+INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (104, 'italiana');
+INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (105, 'mediterranea');
+INSERT INTO RistorantiCucine (ristorante, cucina) VALUES (105, 'pesce e frutti di mare');
+
+INSERT INTO Recensioni (cliente, ristorante, stelle, testo, risposta) VALUES ('mario.rossi', 103, 5, 'Risotto alla milanese ottimo e personale gentilissimo.', 'Grazie Mario, ti aspettiamo presto!');
+INSERT INTO Recensioni (cliente, ristorante, stelle, testo, risposta) VALUES ('giulia.bianchi', 103, 4, 'Buona cucina e porzioni abbondanti, ma abbiamo aspettato mezz''ora per il tavolo.', NULL);
+INSERT INTO Recensioni (cliente, ristorante, stelle, testo, risposta) VALUES ('luca.verdi', 103, 3, NULL, NULL);
+INSERT INTO Recensioni (cliente, ristorante, stelle, testo, risposta) VALUES ('mario.rossi', 56, 5, 'Sushi eccezionale, un''esperienza da ripetere.', NULL);
+INSERT INTO Recensioni (cliente, ristorante, stelle, testo, risposta) VALUES ('luca.verdi', 56, 4, 'Pesce freschissimo, prezzi però molto alti.', NULL);
+INSERT INTO Recensioni (cliente, ristorante, stelle, testo, risposta) VALUES ('giulia.bianchi', 56, 3, 'Locale molto piccolo, bisogna prenotare con largo anticipo.', NULL);
+INSERT INTO Recensioni (cliente, ristorante, stelle, testo, risposta) VALUES ('mario.rossi', 102, 4, 'Buon sushi in pieno centro, servizio veloce.', NULL);
+
+INSERT INTO Preferiti (cliente, ristorante) VALUES ('mario.rossi', 56);
+INSERT INTO Preferiti (cliente, ristorante) VALUES ('mario.rossi', 102);
+INSERT INTO Preferiti (cliente, ristorante) VALUES ('mario.rossi', 36);
