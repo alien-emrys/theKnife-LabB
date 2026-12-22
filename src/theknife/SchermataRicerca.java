@@ -168,7 +168,6 @@ public class SchermataRicerca extends PannelloStile {
 		add(checkPrenotazione);
 
 		JLabel lblCucine = new JLabel("cucine (CTRL+clic per più di una)");
-		lblCucine.setToolTipText("Premi NESSUNA per cercare senza filtro sulla cucina");
 		lblCucine.setBounds(780, 85, 323, 30);
 		stileScritta(lblCucine);
 		add(lblCucine);
@@ -186,18 +185,15 @@ public class SchermataRicerca extends PannelloStile {
 		scrollCucine.setBounds(780, 120, 323, 140);
 		add(scrollCucine);
 		
-		JButton btnNessunaCucina = new JButton("NESSUNA");
-		btnNessunaCucina.setBounds(780, 272, 125, 43);
-		stilePulsante(btnNessunaCucina, VERDE);
-		btnNessunaCucina.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				listaCucine.clearSelection(); 
-			}
-		});
-		add(btnNessunaCucina);
+		JLabel lblTogli = new JLabel("<html>per togliere una cucina già scelta,<br>fai di nuovo CTRL+clic su di essa.</html>");
+		lblTogli.setVerticalAlignment(SwingConstants.TOP);
+		lblTogli.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 15));
+		lblTogli.setForeground(VERDE);
+		lblTogli.setBounds(780, 268, 323, 45);
+		add(lblTogli);
 		
 		JButton btnCerca = new JButton("CERCA");
-		btnCerca.setBounds(918, 272, 185, 43);
+		btnCerca.setBounds(569, 262, 185, 43);
 		stilePulsante(btnCerca, ARANCIONE);
 		btnCerca.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
