@@ -267,6 +267,8 @@ public class PannelloStile extends JPanel {
 
 	/**
 	 * Dà a una tabella l'aspetto usato in tutte le schermate.
+	 * Se il testo di una cella è lungo, tenendo fermo il mouse sulla cella
+	 * compare un riquadro che lo mostra per intero.
 	 *
 	 * @param tabella la tabella da modificare
 	 * @param scroll il pannello con la barra di scorrimento che contiene la tabella
@@ -285,6 +287,7 @@ public class PannelloStile extends JPanel {
 		tabella.setIntercellSpacing(new Dimension(0, 1));
 
 		tabella.setFillsViewportHeight(true);
+		ToolTipManager.sharedInstance().setDismissDelay(20000);
 
 		tabella.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
 			private static final long serialVersionUID = 1L;
@@ -294,6 +297,12 @@ public class PannelloStile extends JPanel {
 					boolean selezionata, boolean focus, int riga, int colonna) {
 				super.getTableCellRendererComponent(tabella, valore, selezionata, false, riga, colonna);
 				setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
+				String testo = String.valueOf(valore);
+				if (testo.length() > 30) {
+					setToolTipText("<html><p width='350'>" + testo + "</p></html>");
+				} else {
+					setToolTipText(null);
+				}
 				return this;
 			}
 		});
