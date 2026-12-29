@@ -12,6 +12,22 @@
  * accesso, ricerca, recensioni, preferiti e gestione dei ristoranti, e la finestra con i dettagli
  * di un ristorante.
  *
+ * @see theknife.client.schermate.DialogDettagliRistorante
+ * @see theknife.client.schermate.MenuCliente
+ * @see theknife.client.schermate.MenuIniziale
+ * @see theknife.client.schermate.MenuRistoratore
+ * @see theknife.client.schermate.SchermataAccedi
+ * @see theknife.client.schermate.SchermataMieRecensioni
+ * @see theknife.client.schermate.SchermataMieiRistoranti
+ * @see theknife.client.schermate.SchermataNuovoRistorante
+ * @see theknife.client.schermate.SchermataOspite
+ * @see theknife.client.schermate.SchermataPreferiti
+ * @see theknife.client.schermate.SchermataRecensioni
+ * @see theknife.client.schermate.SchermataRegistrazione
+ * @see theknife.client.schermate.SchermataRicerca
+ * @see theknife.client.schermate.SchermataRistorantiVicini
+ * @see theknife.client.schermate.SchermataScriviRecensione
+ *
  * @author Giuseppina Salvati
  * @author Emily Loffredo
  * @author Alberto Beretta

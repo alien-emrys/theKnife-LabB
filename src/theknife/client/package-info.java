@@ -13,6 +13,10 @@
  * {@link theknife.client.PannelloStile} raccoglie lo sfondo, i colori e i metodi comuni a tutte
  * le schermate, che si trovano nel package {@link theknife.client.schermate}.
  *
+ * @see theknife.client.ClientTK
+ * @see theknife.client.FinestraPrincipale
+ * @see theknife.client.PannelloStile
+ *
  * @author Giuseppina Salvati
  * @author Emily Loffredo
  * @author Alberto Beretta

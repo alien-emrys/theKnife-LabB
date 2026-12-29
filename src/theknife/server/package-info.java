@@ -13,6 +13,11 @@
  * connessione al database e la cifratura delle password; l'accesso alle tabelle è nel package
  * {@link theknife.server.dao}.
  *
+ * @see theknife.server.ServerTK
+ * @see theknife.server.TheKnifeServiceImpl
+ * @see theknife.server.DatabaseConnection
+ * @see theknife.server.CifraPassword
+ *
  * @author Giuseppina Salvati
  * @author Emily Loffredo
  * @author Alberto Beretta
